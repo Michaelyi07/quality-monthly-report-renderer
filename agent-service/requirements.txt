@@ -1,0 +1,5 @@
+# 依赖保持最小：服务本身只依赖标准库（Pillow 仅用于 visual_observation 的真·像素分析）
+Pillow>=10.0.0
+
+# 仅测试用
+pytest>=8.0.0

@@ -1,0 +1,259 @@
+{
+  "outdir": "examples\\delivery",
+  "files": [
+    {
+      "path": "cleaned_orders.xlsx",
+      "bytes": "13984",
+      "description": "清洗后主表（Excel）"
+    },
+    {
+      "path": "cleaned_orders.csv",
+      "bytes": "13291",
+      "description": "清洗后主表（CSV）"
+    },
+    {
+      "path": "exceptions.xlsx",
+      "bytes": "10664",
+      "description": "异常/未决事项分表（Excel）"
+    },
+    {
+      "path": "exceptions.csv",
+      "bytes": "14440",
+      "description": "异常/未决事项分表（CSV）"
+    },
+    {
+      "path": "raw_archive.xlsx",
+      "bytes": "15292",
+      "description": "原始数据只读留档（Excel，工作表已保护）"
+    },
+    {
+      "path": "raw_archive.csv",
+      "bytes": "15773",
+      "description": "原始数据只读留档（CSV）"
+    },
+    {
+      "path": "change_log.csv",
+      "bytes": "42675",
+      "description": "逐格变更审计流水（CSV）"
+    },
+    {
+      "path": "PROCESSING_NOTE.md",
+      "bytes": "5440",
+      "description": "处理说明（Markdown）"
+    },
+    {
+      "path": "VERIFICATION_REPORT.md",
+      "bytes": "3038",
+      "description": "校验报告（Markdown）"
+    }
+  ],
+  "stats": {
+    "source_file": "examples\\dirty_orders.xlsx",
+    "source_encoding": "xlsx/binary",
+    "sheet": "订单导出",
+    "sheets_available": [
+      "订单导出",
+      "Sheet2"
+    ],
+    "rows_scanned": 125,
+    "blank_rows_removed": 5,
+    "ingested_rows": 120,
+    "main_rows": 98,
+    "quarantined_rows": 22,
+    "field_exceptions": 37,
+    "changed_cells": 432,
+    "merged_ranges": [
+      "B12:B13",
+      "A1:K1",
+      "B60:B61"
+    ],
+    "per_column": {
+      "order_id": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 3,
+        "invalid": 0,
+        "changed": 0
+      },
+      "customer_name": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 0,
+        "invalid": 0,
+        "changed": 18
+      },
+      "phone": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 12,
+        "invalid": 6,
+        "changed": 25
+      },
+      "email": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 0,
+        "invalid": 5,
+        "changed": 18
+      },
+      "order_date": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 3,
+        "invalid": 2,
+        "changed": 115
+      },
+      "amount": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 2,
+        "invalid": 4,
+        "changed": 116
+      },
+      "status": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 0,
+        "invalid": 0,
+        "changed": 69
+      },
+      "receiver": {
+        "evaluated": 120,
+        "filled": 0,
+        "missing": 9,
+        "invalid": 0,
+        "changed": 0
+      },
+      "note": {
+        "evaluated": 120,
+        "filled": 20,
+        "missing": 20,
+        "invalid": 0,
+        "changed": 60
+      }
+    },
+    "outlier_notes": [
+      {
+        "column": "amount",
+        "method": "iqr",
+        "action": "quarantine",
+        "sample_size": 109,
+        "status": "applied",
+        "bounds": [
+          -7152.42,
+          12442.26
+        ],
+        "hits": 3
+      }
+    ],
+    "deduplication": {
+      "enabled": true,
+      "keys": [
+        "order_id"
+      ],
+      "keep": "last",
+      "groups": 10,
+      "duplicates_dropped": 10,
+      "rows_with_missing_key": 0,
+      "drop_disposition": "quarantine"
+    },
+    "column_mapping": {
+      "order_id": [
+        "订单号"
+      ],
+      "customer_name": [
+        "客户姓名"
+      ],
+      "phone": [
+        "手机号"
+      ],
+      "email": [
+        "Email"
+      ],
+      "order_date": [
+        "下单日期"
+      ],
+      "amount": [
+        "金额",
+        "金额__2"
+      ],
+      "status": [
+        "订单状态"
+      ],
+      "receiver": [
+        "收货人"
+      ],
+      "note": [
+        "备注"
+      ]
+    },
+    "unmapped_sources": [
+      "内部标签"
+    ]
+  },
+  "verification": {
+    "passed": true,
+    "generated_at": "2026-09-19 09:50:37",
+    "counts": {
+      "total": 9,
+      "passed": 8,
+      "failed": 1
+    },
+    "checks": [
+      {
+        "name": "行数守恒",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "摄入 120 行 = 主表 98 行 + 隔离 22 行（另剔除全空行 5 行，单独计数）"
+      },
+      {
+        "name": "字段完整性",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "目标字段 9 个；缺失 无；多余 无"
+      },
+      {
+        "name": "规则覆盖率",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "9 个目标字段均在 120 行上完成评估；未覆盖：无"
+      },
+      {
+        "name": "类型符合性",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "复核 838 个有效取值，不符合目标类型的：无"
+      },
+      {
+        "name": "异常清单完整性",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "隔离条目 22 条 = 隔离行 22 行；字段级未决 37 条；孤儿条目 无"
+      },
+      {
+        "name": "去重有效性",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "主表在去重键 order_id 上的重复：无"
+      },
+      {
+        "name": "抽样比对",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "随机抽样 30 行（seed=20260301），比对 270 个单元格原始值，差异 0 处"
+      },
+      {
+        "name": "溯源完整性",
+        "status": "PASS",
+        "severity": "BLOCKER",
+        "detail": "发生变更的单元格 421 个（对应 432 条审计记录），全部具备规则名与来源引用；异常：无"
+      },
+      {
+        "name": "来源列覆盖",
+        "status": "WARN",
+        "severity": "WARNING",
+        "detail": "以下来源列未映射到任何目标字段，未进入主表：['内部标签']"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "combo_sku": "CB-1001",
+    "combo_name": "304不锈钢餐具套装12件",
+    "items": [
+      {
+        "sub_sku": "S-001",
+        "sub_name": "不锈钢餐刀",
+        "material": "不锈钢",
+        "use": "餐具",
+        "qty_per_set": 4,
+        "unit": "件"
+      },
+      {
+        "sub_sku": "S-002",
+        "sub_name": "不锈钢餐叉",
+        "material": "不锈钢",
+        "use": "餐具",
+        "qty_per_set": 4,
+        "unit": "件"
+      },
+      {
+        "sub_sku": "S-003",
+        "sub_name": "不锈钢汤勺",
+        "material": "不锈钢",
+        "use": "餐具",
+        "qty_per_set": 4,
+        "unit": "件"
+      }
+    ]
+  }
+]

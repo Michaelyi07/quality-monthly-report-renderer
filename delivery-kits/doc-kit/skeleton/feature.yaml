@@ -1,0 +1,39 @@
+# 文档骨架配置。换一个 feature 时只改这个文件，三个模板的章节结构不用动。
+
+feature:
+  name: "电影爱好者功能"
+  name_en: "Movie Lovers Feature"
+  version: "v0.1.0"
+  status: "可演示"
+  updated_at: "2026-09-19"
+  one_line: "面向电影爱好者的个性化推荐、片单与观影记录三件套。"
+
+modules:
+  - name: "api"
+    role: "请求处理、鉴权、参数校验，不写业务逻辑"
+  - name: "domain"
+    role: "片单与观影记录的领域规则，纯 Python 可单测"
+  - name: "recsys"
+    role: "推荐计算，离线跑，产出相似度矩阵"
+
+deliverables:
+  - "README.md"
+  - "USER_GUIDE.md"
+  - "SETUP.md"
+  - "TERMS.md"
+  - "DOC_QC_REPORT.md"
+
+# 写完后执行：python doc-qc.py --docs . --terms TERMS.md
+qc:
+  terms_file: "TERMS.md"
+  docs: ["README.md", "USER_GUIDE.md", "SETUP.md"]
+  report: "DOC_QC_REPORT.md"
+  min_terms: 20
+  forbidden_emoji: true
+  required_readme_sections:
+    - "功能"
+    - "架构"
+    - "数据模型"
+    - "接口"
+    - "性能"
+    - "限制"

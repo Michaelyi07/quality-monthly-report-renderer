@@ -1,0 +1,7 @@
+# 运行依赖：仅标准库 + openpyxl（读取/写出 xlsx）
+# 规则配置若使用 YAML，需要 pyyaml；改用 JSON 配置则不强依赖
+openpyxl>=3.1
+PyYAML>=6.0
+
+# 开发/测试依赖
+pytest>=8.0

@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:06,000
+Every clip starts with a rights check
+
+2
+00:00:06,000 --> 00:00:12,000
+The timeline is script driven
+
+3
+00:00:12,000 --> 00:00:18,000
+Captions checked by script
+
+4
+00:00:18,000 --> 00:00:24,000
+One build, three aspect ratios

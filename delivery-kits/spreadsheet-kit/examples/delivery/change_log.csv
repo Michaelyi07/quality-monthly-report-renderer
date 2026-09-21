@@ -1,0 +1,433 @@
+﻿row_id,source_ref,column,rule,before,after,note
+R00001,订单导出!B3,customer_name,normalize, 陈艳 ,陈艳,按配置的 normalize 链规范化
+R00001,订单导出!E3,order_date,coerce:date,2026-03-01,2026-03-01,按类型 date 强制转换
+R00001,订单导出!F3,amount,coerce:number,"¥1,837.46",1837.46,按类型 number 强制转换
+R00001,订单导出!H3,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00002,订单导出!E4,order_date,coerce:date,2026/03/02,2026-03-02,按类型 date 强制转换
+R00002,订单导出!F4,amount,coerce:number,"$4,147.41",4147.41,按类型 number 强制转换
+R00002,订单导出!H4,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00003,订单导出!E5,order_date,coerce:date,2026年03月03日,2026-03-03,按类型 date 强制转换
+R00003,订单导出!F5,amount,coerce:number,"$4,986.09",4986.09,按类型 number 强制转换
+R00003,订单导出!J5,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00004,订单导出!E6,order_date,coerce:date,04/03/2026,2026-03-04,按类型 date 强制转换
+R00004,订单导出!F6,amount,coerce:number,"¥2,762.54",2762.54,按类型 number 强制转换
+R00005,订单导出!E7,order_date,coerce:date,2026-03-05,2026-03-05,按类型 date 强制转换
+R00005,订单导出!F7,amount,coerce:number,"€1,135.56",1135.56,按类型 number 强制转换
+R00005,订单导出!H7,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00005,订单导出!J7,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00006,订单导出!E8,order_date,coerce:date,2026/03/06,2026-03-06,按类型 date 强制转换
+R00006,订单导出!J8,note,missing:fill,,,按配置填充默认值 ''
+R00007,订单导出!E10,order_date,coerce:date,2026年03月07日,2026-03-07,按类型 date 强制转换
+R00007,订单导出!H10,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00008,订单导出!B11,customer_name,normalize, 卫军 ,卫军,按配置的 normalize 链规范化
+R00008,订单导出!E11,order_date,coerce:date,08/03/2026,2026-03-08,按类型 date 强制转换
+R00008,订单导出!F11,amount,coerce:number,"￥2,787.41",2787.41,按类型 number 强制转换
+R00008,订单导出!H11,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00009,订单导出!E12,order_date,coerce:date,2026-03-09,2026-03-09,按类型 date 强制转换
+R00009,订单导出!F12,amount,coerce:number,"¥3,856.77",3856.77,按类型 number 强制转换
+R00009,订单导出!H12,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00009,订单导出!J12,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00010,订单导出!E13,order_date,coerce:date,2026/03/10,2026-03-10,按类型 date 强制转换
+R00010,订单导出!F13,amount,coerce:number,¥951.97,951.97,按类型 number 强制转换
+R00011,订单导出!D14,email,coerce:email,USER010@EXAMPLE.COM,user010@example.com,按类型 email 强制转换
+R00011,订单导出!E14,order_date,coerce:date,2026年03月11日,2026-03-11,按类型 date 强制转换
+R00011,订单导出!F14,amount,coerce:number,"¥4,123.99",4123.99,按类型 number 强制转换
+R00011,订单导出!J14,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00012,订单导出!D15,email,coerce:email,USER011@TEST.CN,user011@test.cn,按类型 email 强制转换
+R00012,订单导出!E15,order_date,coerce:date,12/03/2026,2026-03-12,按类型 date 强制转换
+R00012,订单导出!F15,amount,coerce:number,"￥3,947.74",3947.74,按类型 number 强制转换
+R00012,订单导出!H15,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00012,订单导出!J15,note,missing:fill,,,按配置填充默认值 ''
+R00013,订单导出!D16,email,coerce:email,USER012@EXAMPLE.COM,user012@example.com,按类型 email 强制转换
+R00013,订单导出!E16,order_date,coerce:date,2026-03-13,2026-03-13,按类型 date 强制转换
+R00014,订单导出!D17,email,coerce:email,USER013@TEST.CN,user013@test.cn,按类型 email 强制转换
+R00014,订单导出!E17,order_date,coerce:date,2026/03/14,2026-03-14,按类型 date 强制转换
+R00014,订单导出!F17,amount,coerce:number,"￥2,976.85",2976.85,按类型 number 强制转换
+R00014,订单导出!H17,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00015,订单导出!B18,customer_name,normalize, 杨伟 ,杨伟,按配置的 normalize 链规范化
+R00015,订单导出!D18,email,coerce:email,USER014@MAIL.EXAMPLE.ORG,user014@mail.example.org,按类型 email 强制转换
+R00015,订单导出!E18,order_date,coerce:date,2026年03月15日,2026-03-15,按类型 date 强制转换
+R00015,订单导出!F18,amount,coerce:number,€215.31,215.31,按类型 number 强制转换
+R00015,订单导出!H18,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00015,订单导出!J18,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00016,订单导出!D19,email,coerce:email,USER015@MAIL.EXAMPLE.ORG,user015@mail.example.org,按类型 email 强制转换
+R00016,订单导出!E19,order_date,coerce:date,16/03/2026,2026-03-16,按类型 date 强制转换
+R00016,订单导出!F19,amount,coerce:number,"€4,971.18",4971.18,按类型 number 强制转换
+R00016,订单导出!H19,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00017,订单导出!D20,email,coerce:email,USER016@EXAMPLE.COM,user016@example.com,按类型 email 强制转换
+R00017,订单导出!E20,order_date,coerce:date,2026-03-17,2026-03-17,按类型 date 强制转换
+R00017,订单导出!F20,amount,coerce:number,$244.72,244.72,按类型 number 强制转换
+R00017,订单导出!J20,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00018,订单导出!D21,email,coerce:email,USER017@MAIL.EXAMPLE.ORG,user017@mail.example.org,按类型 email 强制转换
+R00018,订单导出!E21,order_date,coerce:date,2026/03/18,2026-03-18,按类型 date 强制转换
+R00018,订单导出!F21,amount,coerce:number,"¥1,172.23",1172.23,按类型 number 强制转换
+R00018,订单导出!J21,note,missing:fill,,,按配置填充默认值 ''
+R00019,订单导出!D22,email,coerce:email,USER018@MAIL.EXAMPLE.ORG,user018@mail.example.org,按类型 email 强制转换
+R00019,订单导出!E22,order_date,coerce:date,2026年03月19日,2026-03-19,按类型 date 强制转换
+R00019,订单导出!F22,amount,coerce:number,"$2,452.61",2452.61,按类型 number 强制转换
+R00019,订单导出!H22,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00020,订单导出!D23,email,coerce:email,USER019@EXAMPLE.COM,user019@example.com,按类型 email 强制转换
+R00020,订单导出!E23,order_date,coerce:date,20/03/2026,2026-03-20,按类型 date 强制转换
+R00020,订单导出!F23,amount,coerce:number,￥708.75,708.75,按类型 number 强制转换
+R00021,订单导出!E24,order_date,coerce:date,2026-03-21,2026-03-21,按类型 date 强制转换
+R00021,订单导出!F24,amount,coerce:number,"$1,875.27",1875.27,按类型 number 强制转换
+R00021,订单导出!H24,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00021,订单导出!J24,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00022,订单导出!B25,customer_name,normalize, 王伟 ,王伟,按配置的 normalize 链规范化
+R00022,订单导出!C25,phone,normalize,１２３４５,12345,按配置的 normalize 链规范化
+R00022,订单导出!E25,order_date,coerce:date,2026/03/22,2026-03-22,按类型 date 强制转换
+R00022,订单导出!F25,amount,coerce:number,"$1,120.53",1120.53,按类型 number 强制转换
+R00022,订单导出!H25,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00023,订单导出!E27,order_date,coerce:date,2026年03月23日,2026-03-23,按类型 date 强制转换
+R00023,订单导出!F27,amount,coerce:number,"￥3,349.49",3349.49,按类型 number 强制转换
+R00023,订单导出!H27,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00023,订单导出!J27,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00024,订单导出!E28,order_date,coerce:date,24/03/2026,2026-03-24,按类型 date 强制转换
+R00024,订单导出!F28,amount,coerce:number,"€2,123.43",2123.43,按类型 number 强制转换
+R00024,订单导出!J28,note,missing:fill,,,按配置填充默认值 ''
+R00025,订单导出!E29,order_date,coerce:date,2026-03-25,2026-03-25,按类型 date 强制转换
+R00026,订单导出!D30,email,normalize,  user025@example.com ,user025@example.com,按配置的 normalize 链规范化
+R00026,订单导出!E30,order_date,coerce:date,2026/03/26,2026-03-26,按类型 date 强制转换
+R00026,订单导出!F30,amount,coerce:number,"￥4,391.12",4391.12,按类型 number 强制转换
+R00026,订单导出!H30,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00027,订单导出!D31,email,normalize,  user026@test.cn ,user026@test.cn,按配置的 normalize 链规范化
+R00027,订单导出!E31,order_date,coerce:date,2026年03月27日,2026-03-27,按类型 date 强制转换
+R00027,订单导出!F31,amount,coerce:number,"￥3,039.60",3039.60,按类型 number 强制转换
+R00027,订单导出!J31,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00028,订单导出!D32,email,normalize,  user027@example.com ,user027@example.com,按配置的 normalize 链规范化
+R00028,订单导出!E32,order_date,coerce:date,28/03/2026,2026-03-28,按类型 date 强制转换
+R00028,订单导出!F32,amount,coerce:number,"€1,115.66",1115.66,按类型 number 强制转换
+R00028,订单导出!H32,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00029,订单导出!B33,customer_name,normalize, 王伟 ,王伟,按配置的 normalize 链规范化
+R00029,订单导出!D33,email,normalize,  user028@mail.example.org ,user028@mail.example.org,按配置的 normalize 链规范化
+R00029,订单导出!E33,order_date,coerce:date,2026-03-01,2026-03-01,按类型 date 强制转换
+R00029,订单导出!F33,amount,coerce:number,￥903.08,903.08,按类型 number 强制转换
+R00029,订单导出!H33,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00029,订单导出!J33,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00030,订单导出!D34,email,normalize,  user029@test.cn ,user029@test.cn,按配置的 normalize 链规范化
+R00030,订单导出!E34,order_date,coerce:date,2026/03/02,2026-03-02,按类型 date 强制转换
+R00030,订单导出!F34,amount,coerce:number,"￥1,247.50",1247.50,按类型 number 强制转换
+R00030,订单导出!H34,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00030,订单导出!J34,note,missing:fill,,,按配置填充默认值 ''
+R00031,订单导出!D35,email,normalize,  user030@test.cn ,user030@test.cn,按配置的 normalize 链规范化
+R00031,订单导出!E35,order_date,coerce:date,2026年03月03日,2026-03-03,按类型 date 强制转换
+R00031,订单导出!F35,amount,coerce:number,3978.38,3978.38,按类型 number 强制转换
+R00032,订单导出!D36,email,normalize,  user031@example.com ,user031@example.com,按配置的 normalize 链规范化
+R00032,订单导出!E36,order_date,coerce:date,04/03/2026,2026-03-04,按类型 date 强制转换
+R00032,订单导出!F36,amount,coerce:number,4449.87,4449.87,按类型 number 强制转换
+R00033,订单导出!D37,email,normalize,  user032@mail.example.org ,user032@mail.example.org,按配置的 normalize 链规范化
+R00033,订单导出!E37,order_date,coerce:date,2026-03-05,2026-03-05,按类型 date 强制转换
+R00033,订单导出!F37,amount,coerce:number,2138.28,2138.28,按类型 number 强制转换
+R00033,订单导出!H37,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00033,订单导出!J37,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00034,订单导出!E38,order_date,coerce:date,2026/03/06,2026-03-06,按类型 date 强制转换
+R00034,订单导出!F38,amount,coerce:number,230.57,230.57,按类型 number 强制转换
+R00035,订单导出!E39,order_date,coerce:date,2026年03月07日,2026-03-07,按类型 date 强制转换
+R00035,订单导出!F39,amount,coerce:number,2677.91,2677.91,按类型 number 强制转换
+R00035,订单导出!H39,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00035,订单导出!J39,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00036,订单导出!B40,customer_name,normalize, 褚芳 ,褚芳,按配置的 normalize 链规范化
+R00036,订单导出!E40,order_date,coerce:date,08/03/2026,2026-03-08,按类型 date 强制转换
+R00036,订单导出!F40,amount,coerce:number,2340.99,2340.99,按类型 number 强制转换
+R00036,订单导出!H40,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00036,订单导出!J40,note,missing:fill,,,按配置填充默认值 ''
+R00037,订单导出!E41,order_date,coerce:date,2026-03-09,2026-03-09,按类型 date 强制转换
+R00037,订单导出!F41,amount,coerce:number,2170.10,2170.10,按类型 number 强制转换
+R00037,订单导出!H41,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00038,订单导出!E42,order_date,coerce:date,2026/03/10,2026-03-10,按类型 date 强制转换
+R00038,订单导出!F42,amount,coerce:number,826.63,826.63,按类型 number 强制转换
+R00039,订单导出!E43,order_date,coerce:date,2026年03月11日,2026-03-11,按类型 date 强制转换
+R00039,订单导出!F43,amount,coerce:number,2603.70,2603.70,按类型 number 强制转换
+R00039,订单导出!J43,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00040,订单导出!E44,order_date,coerce:date,12/03/2026,2026-03-12,按类型 date 强制转换
+R00040,订单导出!F44,amount,coerce:number,893.30,893.30,按类型 number 强制转换
+R00040,订单导出!H44,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00041,订单导出!F45,amount,coerce:number,3963.89,3963.89,按类型 number 强制转换
+R00041,订单导出!J45,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00042,订单导出!F46,amount,coerce:number,2926.26,2926.26,按类型 number 强制转换
+R00042,订单导出!H46,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00042,订单导出!J46,note,missing:fill,,,按配置填充默认值 ''
+R00043,订单导出!B47,customer_name,normalize, 蒋勇 ,蒋勇,按配置的 normalize 链规范化
+R00043,订单导出!F47,amount,coerce:number,475.47,475.47,按类型 number 强制转换
+R00043,订单导出!H47,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00044,订单导出!F48,amount,coerce:number,2355.90,2355.90,按类型 number 强制转换
+R00044,订单导出!H48,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00045,订单导出!F50,amount,coerce:number,2307.18,2307.18,按类型 number 强制转换
+R00045,订单导出!J50,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00046,订单导出!E51,order_date,coerce:date,2026/03/18,2026-03-18,按类型 date 强制转换
+R00046,订单导出!F51,amount,coerce:number,4233.86,4233.86,按类型 number 强制转换
+R00047,订单导出!E52,order_date,coerce:date,2026年03月19日,2026-03-19,按类型 date 强制转换
+R00047,订单导出!F52,amount,coerce:number,3848.44,3848.44,按类型 number 强制转换
+R00047,订单导出!H52,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00047,订单导出!J52,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00048,订单导出!E53,order_date,coerce:date,20/03/2026,2026-03-20,按类型 date 强制转换
+R00048,订单导出!F53,amount,coerce:number,2315.15,2315.15,按类型 number 强制转换
+R00048,订单导出!J53,note,missing:fill,,,按配置填充默认值 ''
+R00049,订单导出!E54,order_date,coerce:date,2026-03-21,2026-03-21,按类型 date 强制转换
+R00049,订单导出!F54,amount,coerce:number,3210.91,3210.91,按类型 number 强制转换
+R00049,订单导出!H54,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00050,订单导出!B55,customer_name,normalize, 褚艳 ,褚艳,按配置的 normalize 链规范化
+R00050,订单导出!E55,order_date,coerce:date,2026/03/22,2026-03-22,按类型 date 强制转换
+R00050,订单导出!F55,amount,coerce:number,745.84,745.84,按类型 number 强制转换
+R00050,订单导出!H55,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00051,订单导出!E56,order_date,coerce:date,2026年03月23日,2026-03-23,按类型 date 强制转换
+R00051,订单导出!F56,amount,coerce:number,1419.25,1419.25,按类型 number 强制转换
+R00051,订单导出!H56,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00051,订单导出!J56,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00052,订单导出!E57,order_date,coerce:date,24/03/2026,2026-03-24,按类型 date 强制转换
+R00052,订单导出!F57,amount,coerce:number,2207.91,2207.91,按类型 number 强制转换
+R00053,订单导出!E58,order_date,coerce:date,2026-03-25,2026-03-25,按类型 date 强制转换
+R00053,订单导出!F58,amount,coerce:number,2353.75,2353.75,按类型 number 强制转换
+R00053,订单导出!J58,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00054,订单导出!E59,order_date,coerce:date,2026/03/26,2026-03-26,按类型 date 强制转换
+R00054,订单导出!F59,amount,coerce:number,1507.33,1507.33,按类型 number 强制转换
+R00054,订单导出!H59,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00054,订单导出!J59,note,missing:fill,,,按配置填充默认值 ''
+R00055,订单导出!E60,order_date,coerce:date,2026年03月27日,2026-03-27,按类型 date 强制转换
+R00055,订单导出!F60,amount,coerce:number,1630.22,1630.22,按类型 number 强制转换
+R00056,订单导出!E61,order_date,coerce:date,28/03/2026,2026-03-28,按类型 date 强制转换
+R00056,订单导出!F61,amount,coerce:number,2344.15,2344.15,按类型 number 强制转换
+R00056,订单导出!H61,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00057,订单导出!B62,customer_name,normalize, 钱磊 ,钱磊,按配置的 normalize 链规范化
+R00057,订单导出!E62,order_date,coerce:date,2026-03-01,2026-03-01,按类型 date 强制转换
+R00057,订单导出!F62,amount,coerce:number,4119.48,4119.48,按类型 number 强制转换
+R00057,订单导出!H62,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00057,订单导出!J62,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00058,订单导出!E63,order_date,coerce:date,2026/03/02,2026-03-02,按类型 date 强制转换
+R00058,订单导出!F63,amount,coerce:number,2099.22,2099.22,按类型 number 强制转换
+R00058,订单导出!H63,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00059,订单导出!E64,order_date,coerce:date,2026年03月03日,2026-03-03,按类型 date 强制转换
+R00059,订单导出!F64,amount,coerce:number,3483.42,3483.42,按类型 number 强制转换
+R00059,订单导出!J64,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00060,订单导出!E65,order_date,coerce:date,04/03/2026,2026-03-04,按类型 date 强制转换
+R00060,订单导出!F65,amount,coerce:number,4704.97,4704.97,按类型 number 强制转换
+R00060,订单导出!J65,note,missing:fill,,,按配置填充默认值 ''
+R00061,订单导出!E66,order_date,coerce:date,2026-03-05,2026-03-05,按类型 date 强制转换
+R00061,订单导出!F66,amount,coerce:number,4294.38,4294.38,按类型 number 强制转换
+R00061,订单导出!H66,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00062,订单导出!E67,order_date,coerce:date,2026/03/06,2026-03-06,按类型 date 强制转换
+R00062,订单导出!F67,amount,coerce:number,1635.20,1635.20,按类型 number 强制转换
+R00063,订单导出!E68,order_date,coerce:date,2026年03月07日,2026-03-07,按类型 date 强制转换
+R00063,订单导出!F68,amount,coerce:number,76.93,76.93,按类型 number 强制转换
+R00063,订单导出!H68,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00063,订单导出!J68,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00064,订单导出!B69,customer_name,normalize, 褚芳 ,褚芳,按配置的 normalize 链规范化
+R00064,订单导出!E69,order_date,coerce:date,08/03/2026,2026-03-08,按类型 date 强制转换
+R00064,订单导出!F69,amount,coerce:number,1287.63,1287.63,按类型 number 强制转换
+R00064,订单导出!H69,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00065,订单导出!E70,order_date,coerce:date,2026-03-09,2026-03-09,按类型 date 强制转换
+R00065,订单导出!F70,amount,coerce:number,2527.61,2527.61,按类型 number 强制转换
+R00065,订单导出!H70,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00065,订单导出!J70,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00066,订单导出!E71,order_date,coerce:date,2026/03/10,2026-03-10,按类型 date 强制转换
+R00066,订单导出!F71,amount,coerce:number,1404.82,1404.82,按类型 number 强制转换
+R00066,订单导出!J71,note,missing:fill,,,按配置填充默认值 ''
+R00067,订单导出!E72,order_date,coerce:date,2026年03月11日,2026-03-11,按类型 date 强制转换
+R00067,订单导出!F72,amount,coerce:number,3439.49,3439.49,按类型 number 强制转换
+R00068,订单导出!E74,order_date,coerce:date,12/03/2026,2026-03-12,按类型 date 强制转换
+R00068,订单导出!F74,amount,coerce:number,3220.46,3220.46,按类型 number 强制转换
+R00068,订单导出!H74,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00069,订单导出!E75,order_date,coerce:date,2026-03-13,2026-03-13,按类型 date 强制转换
+R00069,订单导出!F75,amount,coerce:number,2907.99,2907.99,按类型 number 强制转换
+R00069,订单导出!J75,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00070,订单导出!E76,order_date,coerce:date,2026/03/14,2026-03-14,按类型 date 强制转换
+R00070,订单导出!F76,amount,coerce:number,4482.45,4482.45,按类型 number 强制转换
+R00070,订单导出!H76,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00071,订单导出!B77,customer_name,normalize, 沈娜 ,沈娜,按配置的 normalize 链规范化
+R00071,订单导出!C77,phone,normalize,１９０６７９９６４７９,19067996479,按配置的 normalize 链规范化
+R00071,订单导出!E77,order_date,coerce:date,2026年03月15日,2026-03-15,按类型 date 强制转换
+R00071,订单导出!F77,amount,coerce:number,2770.75,2770.75,按类型 number 强制转换
+R00071,订单导出!H77,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00071,订单导出!J77,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00072,订单导出!C78,phone,normalize,１３６７１６３４０９３,13671634093,按配置的 normalize 链规范化
+R00072,订单导出!E78,order_date,coerce:date,16/03/2026,2026-03-16,按类型 date 强制转换
+R00072,订单导出!F78,amount,coerce:number,4649.03,4649.03,按类型 number 强制转换
+R00072,订单导出!H78,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00072,订单导出!J78,note,missing:fill,,,按配置填充默认值 ''
+R00073,订单导出!C79,phone,normalize,１３１４１９６４６１８,13141964618,按配置的 normalize 链规范化
+R00073,订单导出!E79,order_date,coerce:date,2026-03-17,2026-03-17,按类型 date 强制转换
+R00073,订单导出!F79,amount,coerce:number,4321.10,4321.10,按类型 number 强制转换
+R00074,订单导出!C80,phone,normalize,１７８０７８７９５４７,17807879547,按配置的 normalize 链规范化
+R00074,订单导出!E80,order_date,coerce:date,2026/03/18,2026-03-18,按类型 date 强制转换
+R00074,订单导出!F80,amount,coerce:number,4725.70,4725.70,按类型 number 强制转换
+R00075,订单导出!C81,phone,normalize,１５７８８７４５４１７,15788745417,按配置的 normalize 链规范化
+R00075,订单导出!E81,order_date,coerce:date,2026年03月19日,2026-03-19,按类型 date 强制转换
+R00075,订单导出!F81,amount,coerce:number,4967.97,4967.97,按类型 number 强制转换
+R00075,订单导出!H81,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00075,订单导出!J81,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00076,订单导出!C82,phone,normalize,１５６９０８７３４６４,15690873464,按配置的 normalize 链规范化
+R00076,订单导出!E82,order_date,coerce:date,20/03/2026,2026-03-20,按类型 date 强制转换
+R00076,订单导出!F82,amount,coerce:number,4607.07,4607.07,按类型 number 强制转换
+R00077,订单导出!C83,phone,normalize,１８４５８３５１４１３,18458351413,按配置的 normalize 链规范化
+R00077,订单导出!E83,order_date,coerce:date,2026-03-21,2026-03-21,按类型 date 强制转换
+R00077,订单导出!F83,amount,coerce:number,4145.70,4145.70,按类型 number 强制转换
+R00077,订单导出!H83,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00077,订单导出!J83,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00078,订单导出!B84,customer_name,normalize, 沈军 ,沈军,按配置的 normalize 链规范化
+R00078,订单导出!C84,phone,normalize,１９７９８９９４６５１,19798994651,按配置的 normalize 链规范化
+R00078,订单导出!E84,order_date,coerce:date,2026/03/22,2026-03-22,按类型 date 强制转换
+R00078,订单导出!F84,amount,coerce:number,1844.19,1844.19,按类型 number 强制转换
+R00078,订单导出!H84,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00078,订单导出!J84,note,missing:fill,,,按配置填充默认值 ''
+R00079,订单导出!E85,order_date,coerce:date,2026年03月23日,2026-03-23,按类型 date 强制转换
+R00079,订单导出!F85,amount,coerce:number,4720.57,4720.57,按类型 number 强制转换
+R00079,订单导出!H85,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00080,订单导出!E86,order_date,coerce:date,24/03/2026,2026-03-24,按类型 date 强制转换
+R00080,订单导出!F86,amount,coerce:number,3027.78,3027.78,按类型 number 强制转换
+R00081,订单导出!C87,phone,coerce:phone,152-9798-6668,15297986668,按类型 phone 强制转换
+R00081,订单导出!E87,order_date,coerce:date,2026-03-25,2026-03-25,按类型 date 强制转换
+R00081,订单导出!F87,amount,coerce:number,4735.94,4735.94,按类型 number 强制转换
+R00081,订单导出!J87,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00082,订单导出!C88,phone,coerce:phone,150-0066-9044,15000669044,按类型 phone 强制转换
+R00082,订单导出!E88,order_date,coerce:date,2026/03/26,2026-03-26,按类型 date 强制转换
+R00082,订单导出!F88,amount,coerce:number,3347.96,3347.96,按类型 number 强制转换
+R00082,订单导出!H88,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00083,订单导出!C89,phone,coerce:phone,191-6069-1004,19160691004,按类型 phone 强制转换
+R00083,订单导出!E89,order_date,coerce:date,2026年03月27日,2026-03-27,按类型 date 强制转换
+R00083,订单导出!F89,amount,coerce:number,253.18,253.18,按类型 number 强制转换
+R00083,订单导出!J89,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00084,订单导出!C90,phone,coerce:phone,146-9161-2409,14691612409,按类型 phone 强制转换
+R00084,订单导出!E90,order_date,coerce:date,28/03/2026,2026-03-28,按类型 date 强制转换
+R00084,订单导出!F90,amount,coerce:number,4779.15,4779.15,按类型 number 强制转换
+R00084,订单导出!H90,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00084,订单导出!J90,note,missing:fill,,,按配置填充默认值 ''
+R00085,订单导出!B91,customer_name,normalize, 钱敏 ,钱敏,按配置的 normalize 链规范化
+R00085,订单导出!C91,phone,coerce:phone,141-7408-2282,14174082282,按类型 phone 强制转换
+R00085,订单导出!E91,order_date,coerce:date,2026-03-01,2026-03-01,按类型 date 强制转换
+R00085,订单导出!F91,amount,coerce:number,4044.54,4044.54,按类型 number 强制转换
+R00085,订单导出!H91,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00086,订单导出!C92,phone,coerce:phone,132-7898-4561,13278984561,按类型 phone 强制转换
+R00086,订单导出!E92,order_date,coerce:date,2026/03/02,2026-03-02,按类型 date 强制转换
+R00086,订单导出!F92,amount,coerce:number,1921.09,1921.09,按类型 number 强制转换
+R00086,订单导出!H92,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00087,订单导出!C93,phone,coerce:phone,195-0985-6488,19509856488,按类型 phone 强制转换
+R00087,订单导出!E93,order_date,coerce:date,2026年03月03日,2026-03-03,按类型 date 强制转换
+R00087,订单导出!F93,amount,coerce:number,3506.69,3506.69,按类型 number 强制转换
+R00087,订单导出!J93,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00088,订单导出!C94,phone,coerce:phone,189-9646-4445,18996464445,按类型 phone 强制转换
+R00088,订单导出!E94,order_date,coerce:date,04/03/2026,2026-03-04,按类型 date 强制转换
+R00088,订单导出!F94,amount,coerce:number,4059.82,4059.82,按类型 number 强制转换
+R00089,订单导出!C95,phone,coerce:phone,140-6232-3429,14062323429,按类型 phone 强制转换
+R00089,订单导出!E95,order_date,coerce:date,2026-03-05,2026-03-05,按类型 date 强制转换
+R00089,订单导出!F95,amount,coerce:number,278.76,278.76,按类型 number 强制转换
+R00089,订单导出!H95,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00089,订单导出!J95,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00090,订单导出!C97,phone,coerce:phone,162-0466-2198,16204662198,按类型 phone 强制转换
+R00090,订单导出!E97,order_date,coerce:date,2026/03/06,2026-03-06,按类型 date 强制转换
+R00090,订单导出!F97,amount,coerce:number,1911.15,1911.15,按类型 number 强制转换
+R00090,订单导出!J97,note,missing:fill,,,按配置填充默认值 ''
+R00091,订单导出!E98,order_date,coerce:date,2026年03月07日,2026-03-07,按类型 date 强制转换
+R00091,订单导出!F98,amount,coerce:number,1399.92,1399.92,按类型 number 强制转换
+R00091,订单导出!H98,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00092,订单导出!B99,customer_name,normalize, 杨芳 ,杨芳,按配置的 normalize 链规范化
+R00092,订单导出!E99,order_date,coerce:date,08/03/2026,2026-03-08,按类型 date 强制转换
+R00092,订单导出!F99,amount,coerce:number,2171.62,2171.62,按类型 number 强制转换
+R00092,订单导出!H99,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00093,订单导出!E100,order_date,coerce:date,2026-03-09,2026-03-09,按类型 date 强制转换
+R00093,订单导出!F100,amount,coerce:number,4634.46,4634.46,按类型 number 强制转换
+R00093,订单导出!H100,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00093,订单导出!J100,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00094,订单导出!E101,order_date,coerce:date,2026/03/10,2026-03-10,按类型 date 强制转换
+R00094,订单导出!F101,amount,coerce:number,1864.96,1864.96,按类型 number 强制转换
+R00095,订单导出!E102,order_date,coerce:date,2026年03月11日,2026-03-11,按类型 date 强制转换
+R00095,订单导出!F102,amount,coerce:number,1141.44,1141.44,按类型 number 强制转换
+R00095,订单导出!J102,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00096,订单导出!C103,phone,coerce:phone,+86 15825240604,15825240604,按类型 phone 强制转换
+R00096,订单导出!E103,order_date,coerce:date,12/03/2026,2026-03-12,按类型 date 强制转换
+R00096,订单导出!F103,amount,coerce:number,4373.39,4373.39,按类型 number 强制转换
+R00096,订单导出!H103,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00096,订单导出!J103,note,missing:fill,,,按配置填充默认值 ''
+R00097,订单导出!C104,phone,coerce:phone,+86 16256431138,16256431138,按类型 phone 强制转换
+R00097,订单导出!E104,order_date,coerce:date,2026-03-13,2026-03-13,按类型 date 强制转换
+R00097,订单导出!F104,amount,coerce:number,1245.30,1245.30,按类型 number 强制转换
+R00098,订单导出!C105,phone,coerce:phone,+86 17087709631,17087709631,按类型 phone 强制转换
+R00098,订单导出!E105,order_date,coerce:date,2026/03/14,2026-03-14,按类型 date 强制转换
+R00098,订单导出!F105,amount,coerce:number,49.89,49.89,按类型 number 强制转换
+R00098,订单导出!H105,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00099,订单导出!B106,customer_name,normalize, 孙杰 ,孙杰,按配置的 normalize 链规范化
+R00099,订单导出!C106,phone,coerce:phone,+86 16652783286,16652783286,按类型 phone 强制转换
+R00099,订单导出!E106,order_date,coerce:date,2026年03月15日,2026-03-15,按类型 date 强制转换
+R00099,订单导出!F106,amount,coerce:number,1728.33,1728.33,按类型 number 强制转换
+R00099,订单导出!H106,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00099,订单导出!J106,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00100,订单导出!C107,phone,coerce:phone,+86 14747851385,14747851385,按类型 phone 强制转换
+R00100,订单导出!E107,order_date,coerce:date,16/03/2026,2026-03-16,按类型 date 强制转换
+R00100,订单导出!F107,amount,coerce:number,2110.01,2110.01,按类型 number 强制转换
+R00100,订单导出!H107,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00101,订单导出!C108,phone,coerce:phone,+86 17921009444,17921009444,按类型 phone 强制转换
+R00101,订单导出!E108,order_date,coerce:date,2026-03-17,2026-03-17,按类型 date 强制转换
+R00101,订单导出!F108,amount,normalize,１５１８．３５,1518.35,按配置的 normalize 链规范化
+R00101,订单导出!F108,amount,coerce:number,1518.35,1518.35,按类型 number 强制转换
+R00101,订单导出!J108,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00102,订单导出!E109,order_date,coerce:date,2026/03/18,2026-03-18,按类型 date 强制转换
+R00102,订单导出!F109,amount,normalize,５９７．０２,597.02,按配置的 normalize 链规范化
+R00102,订单导出!F109,amount,coerce:number,597.02,597.02,按类型 number 强制转换
+R00102,订单导出!J109,note,missing:fill,,,按配置填充默认值 ''
+R00103,订单导出!E110,order_date,coerce:date,2026年03月19日,2026-03-19,按类型 date 强制转换
+R00103,订单导出!F110,amount,normalize,５０８．１７,508.17,按配置的 normalize 链规范化
+R00103,订单导出!F110,amount,coerce:number,508.17,508.17,按类型 number 强制转换
+R00103,订单导出!H110,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00104,订单导出!E111,order_date,coerce:date,20/03/2026,2026-03-20,按类型 date 强制转换
+R00104,订单导出!F111,amount,normalize,４９４２．８２,4942.82,按配置的 normalize 链规范化
+R00104,订单导出!F111,amount,coerce:number,4942.82,4942.82,按类型 number 强制转换
+R00105,订单导出!E112,order_date,coerce:date,2026-03-21,2026-03-21,按类型 date 强制转换
+R00105,订单导出!F112,amount,normalize,３０７５．８１,3075.81,按配置的 normalize 链规范化
+R00105,订单导出!F112,amount,coerce:number,3075.81,3075.81,按类型 number 强制转换
+R00105,订单导出!H112,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00105,订单导出!J112,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00106,订单导出!B113,customer_name,normalize, 吴洋 ,吴洋,按配置的 normalize 链规范化
+R00106,订单导出!E113,order_date,coerce:date,2026/03/22,2026-03-22,按类型 date 强制转换
+R00106,订单导出!F113,amount,normalize,２４５１．５８,2451.58,按配置的 normalize 链规范化
+R00106,订单导出!F113,amount,coerce:number,2451.58,2451.58,按类型 number 强制转换
+R00106,订单导出!H113,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00107,订单导出!E114,order_date,coerce:date,2026年03月23日,2026-03-23,按类型 date 强制转换
+R00107,订单导出!F114,amount,normalize,２７３０．８０,2730.80,按配置的 normalize 链规范化
+R00107,订单导出!F114,amount,coerce:number,2730.80,2730.80,按类型 number 强制转换
+R00107,订单导出!H114,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00107,订单导出!J114,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00108,订单导出!E115,order_date,coerce:date,24/03/2026,2026-03-24,按类型 date 强制转换
+R00108,订单导出!F115,amount,normalize,１２３８．４６,1238.46,按配置的 normalize 链规范化
+R00108,订单导出!F115,amount,coerce:number,1238.46,1238.46,按类型 number 强制转换
+R00108,订单导出!J115,note,missing:fill,,,按配置填充默认值 ''
+R00109,订单导出!E116,order_date,coerce:date,2026-03-25,2026-03-25,按类型 date 强制转换
+R00109,订单导出!F116,amount,coerce:number,"(3,867.15)",-3867.15,按类型 number 强制转换
+R00110,订单导出!E117,order_date,coerce:date,2026/03/26,2026-03-26,按类型 date 强制转换
+R00110,订单导出!F117,amount,coerce:number,"(4,324.73)",-4324.73,按类型 number 强制转换
+R00110,订单导出!H117,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00111,订单导出!E118,order_date,coerce:date,2026年03月27日,2026-03-27,按类型 date 强制转换
+R00111,订单导出!F118,amount,coerce:number,"(2,006.08)",-2006.08,按类型 number 强制转换
+R00111,订单导出!J118,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00112,订单导出!E119,order_date,coerce:date,28/03/2026,2026-03-28,按类型 date 强制转换
+R00112,订单导出!F119,amount,coerce:number,3054.17,3054.17,按类型 number 强制转换
+R00112,订单导出!H119,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00113,订单导出!B120,customer_name,normalize, 孙娜 ,孙娜,按配置的 normalize 链规范化
+R00113,订单导出!E120,order_date,coerce:date,2026-03-01,2026-03-01,按类型 date 强制转换
+R00113,订单导出!F120,amount,coerce:number,999999.00,999999.00,按类型 number 强制转换
+R00113,订单导出!H120,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00113,订单导出!J120,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00114,订单导出!E121,order_date,coerce:date,2026/03/02,2026-03-02,按类型 date 强制转换
+R00114,订单导出!F121,amount,coerce:number,999999.00,999999.00,按类型 number 强制转换
+R00114,订单导出!H121,status,coerce:enum,PAID,已支付,按类型 enum 强制转换
+R00114,订单导出!J121,note,missing:fill,,,按配置填充默认值 ''
+R00115,订单导出!E122,order_date,coerce:date,2026年03月03日,2026-03-03,按类型 date 强制转换
+R00115,订单导出!F122,amount,coerce:number,999999.00,999999.00,按类型 number 强制转换
+R00116,订单导出!E123,order_date,coerce:date,04/03/2026,2026-03-04,按类型 date 强制转换
+R00116,订单导出!G123,amount,column-merge,,129.19,目标字段匹配到多个来源列，已取首个非空列 '金额__2'
+R00116,订单导出!G123,amount,coerce:number,129.19,129.19,按类型 number 强制转换
+R00117,订单导出!E124,order_date,coerce:date,2026-03-05,2026-03-05,按类型 date 强制转换
+R00117,订单导出!G124,amount,column-merge,,438.78,目标字段匹配到多个来源列，已取首个非空列 '金额__2'
+R00117,订单导出!G124,amount,coerce:number,438.78,438.78,按类型 number 强制转换
+R00117,订单导出!H124,status,coerce:enum,REFUNDED,已退款,按类型 enum 强制转换
+R00117,订单导出!J124,note,normalize,（全角括号备注）,(全角括号备注),按配置的 normalize 链规范化
+R00118,订单导出!E125,order_date,coerce:date,2026/03/06,2026-03-06,按类型 date 强制转换
+R00118,订单导出!G125,amount,column-merge,,225.50,目标字段匹配到多个来源列，已取首个非空列 '金额__2'
+R00118,订单导出!G125,amount,coerce:number,225.50,225.50,按类型 number 强制转换
+R00119,订单导出!E126,order_date,coerce:date,2026年03月07日,2026-03-07,按类型 date 强制转换
+R00119,订单导出!G126,amount,column-merge,,,目标字段匹配到多个来源列，已取首个非空列 '金额__2'
+R00119,订单导出!H126,status,coerce:enum,shipped,已发货,按类型 enum 强制转换
+R00119,订单导出!J126,note,normalize,　全角空格开头,全角空格开头,按配置的 normalize 链规范化
+R00120,订单导出!B127,customer_name,normalize, 李杰 ,李杰,按配置的 normalize 链规范化
+R00120,订单导出!E127,order_date,coerce:date,08/03/2026,2026-03-08,按类型 date 强制转换
+R00120,订单导出!G127,amount,column-merge,,,目标字段匹配到多个来源列，已取首个非空列 '金额__2'
+R00120,订单导出!H127,status,coerce:enum,paid,已支付,按类型 enum 强制转换
+R00120,订单导出!J127,note,missing:fill,,,按配置填充默认值 ''

@@ -1,0 +1,74 @@
+[
+  {
+    "record_id": "R101",
+    "customs_name": "不锈钢餐刀",
+    "hs_code": "8215.9900",
+    "quantity": 12,
+    "unit": "件",
+    "unit_price": 1.2,
+    "amount": 14.4,
+    "fba_no": "FBA-1",
+    "shipment_batch": "B1",
+    "source_of_goods": "一般贸易"
+  },
+  {
+    "record_id": "R102",
+    "customs_name": "不锈钢餐刀",
+    "hs_code": "8215.9900",
+    "quantity": 12,
+    "unit": "件",
+    "unit_price": 1.2,
+    "amount": 14.4,
+    "fba_no": "FBA-2",
+    "shipment_batch": "B2",
+    "source_of_goods": "一般贸易"
+  },
+  {
+    "record_id": "R103",
+    "customs_name": "不锈钢餐叉",
+    "hs_code": "8215.9900",
+    "quantity": 12,
+    "unit": "件",
+    "unit_price": 1.1,
+    "amount": 13.2,
+    "fba_no": "FBA-1",
+    "shipment_batch": "B1",
+    "source_of_goods": "一般贸易"
+  },
+  {
+    "record_id": "R104",
+    "customs_name": "不锈钢汤勺",
+    "hs_code": "8215.9900",
+    "quantity": 12,
+    "unit": "件",
+    "unit_price": 1.0,
+    "amount": 12.0,
+    "fba_no": "FBA-1",
+    "shipment_batch": "B1",
+    "source_of_goods": "一般贸易"
+  },
+  {
+    "record_id": "R105",
+    "customs_name": "便携塑料收纳盒",
+    "hs_code": "3924.9090",
+    "quantity": 24,
+    "unit": "个",
+    "unit_price": 0.45,
+    "amount": 10.8,
+    "fba_no": "FBA-3",
+    "shipment_batch": "B3",
+    "source_of_goods": "一般贸易"
+  },
+  {
+    "record_id": "R106",
+    "customs_name": "玻璃保温杯",
+    "hs_code": "7013.3700",
+    "quantity": 6,
+    "unit": "个",
+    "unit_price": 3.0,
+    "amount": 18.0,
+    "fba_no": "FBA-4",
+    "shipment_batch": "B4",
+    "source_of_goods": "一般贸易"
+  }
+]

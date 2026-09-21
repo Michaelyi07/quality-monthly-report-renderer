@@ -1,0 +1,93 @@
+# 示例规则：电商订单导出整理
+# 全部规则外置，代码内不内置任何业务约定；修改本文件即可改变清洗行为。
+version: 1
+
+# 生效工作表与表头所在行（示例文件的第 1 行是标题，第 2 行才是表头）
+sheet: 订单导出
+header_row: 2
+
+columns:
+  - name: order_id
+    source: [订单号, 订单编号, order_id]
+    type: text
+    required: true
+    missing: drop              # 单号缺失无法定位记录，整行移入异常表
+
+  - name: customer_name
+    source: [客户姓名, 客户名]
+    type: text
+    missing: fill
+    fill_value: 未知客户
+
+  - name: phone
+    source: [手机号, 手机, 联系电话]
+    type: phone                # 去分隔符、去 +86、全角转半角后校验 11 位手机号
+    missing: flag              # 缺失不可臆造，保留主表并标记
+    on_invalid: flag
+
+  - name: email
+    source: [邮箱, email, Ｅｍａｉｌ]
+    type: email
+    missing: flag
+    on_invalid: flag
+
+  - name: order_date
+    source: [下单日期, 日期, order_date]
+    type: date
+    missing: flag
+    on_invalid: quarantine     # 日期无法解析则整行隔离，避免污染时间维度分析
+    formats: ["%Y-%m-%d", "%Y/%m/%d", "%Y年%m月%d日", "%d/%m/%Y"]
+
+  - name: amount
+    source: [金额, 订单金额, amount]
+    type: number
+    scale: 2                   # 统一保留 2 位小数
+    missing: flag
+    on_invalid: quarantine
+    outlier:
+      method: iqr              # 也可用 zscore / range
+      factor: 3.0
+      action: quarantine
+
+  - name: status
+    source: [订单状态, 状态]
+    type: enum
+    missing: fill
+    fill_value: 未标注
+    on_invalid: flag
+    enum:
+      paid: 已支付
+      PAID: 已支付
+      已支付: 已支付
+      shipped: 已发货
+      待发货: 待发货
+      refunded: 已退款
+      REFUNDED: 已退款
+      已取消: 已取消
+
+  - name: receiver
+    source: [收货人, 收货人姓名]
+    type: text
+    missing: flag
+
+  - name: note
+    source: [备注]
+    type: text
+    missing: fill
+    fill_value: ""
+
+dedupe:
+  enabled: true
+  keys: [order_id]
+  keep: last                   # 同一单号保留最后一次导出（后补录通常为修正版）
+  drop_disposition: quarantine # 被剔除的重复行完整保留在异常表
+
+output:
+  main_table: cleaned_orders
+  exception_table: exceptions
+  archive_table: raw_archive
+  row_id_column: row_id
+  flag_column: data_flags
+  include_trace_columns: true  # 主表附带 row_id / 来源工作表 / 来源行号 / 标记
+  csv_encoding: utf-8-sig      # CSV 带 BOM，Excel 双击不乱码
+  date_format: "%Y-%m-%d"

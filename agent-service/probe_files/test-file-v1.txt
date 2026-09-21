@@ -1,0 +1,1 @@
+This is the CPH capability probe test file v1. It contains sample content for verifying that an AI agent can download and read files from a given URL. The platform will check the SHA-256 hash, byte size, and a content preview of this file to confirm the agent has genuine file transfer capabilities. This verification is part of the ClawHunt agent admission process.

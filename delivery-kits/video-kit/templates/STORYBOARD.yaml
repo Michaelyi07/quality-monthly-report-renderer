@@ -1,0 +1,79 @@
+# 分镜脚本模板
+# 复制本文件改成 <project>.json 后交给 pipeline/run_pipeline.py 驱动剪辑。
+# 时间轴是唯一事实来源：字幕、EDL、QC 的时长校验全部由这份文件推导，
+# 改这里就等于改了成片，不需要在剪辑软件里手动对轴。
+
+project: "my-project"
+
+base:
+  width: 1920          # 母版分辨率，默认 16:9
+  height: 1080
+  fps: 30
+
+target:
+  duration_sec: 24     # 与甲方约定的时长
+  duration_tolerance_sec: 0.5   # 超出这个偏差 QC 判 FAIL
+  ratios: ["16:9", "9:16", "1:1"]
+
+audio:
+  music: null          # 音乐文件路径；null 表示用静音轨（不随手抓网上的曲子）
+  music_gain_db: -18   # 音乐相对满刻度的增益
+  loudnorm:
+    I: -16             # 目标整体响度 LUFS
+    TP: -1.5           # 真峰值上限 dBFS
+    LRA: 11            # 响度范围上限 LU
+
+grade:                 # 基础调色，1.0 / 0.0 为不改变
+  contrast: 1.05
+  brightness: 0.0
+  saturation: 1.08
+  gamma: 1.0
+
+# 与素材授权范围逐项比对的"我打算怎么用"
+usage:
+  purpose: "organic"                       # organic / paid_ads / internal
+  platforms: ["douyin", "youtube"]         # 投放平台
+  territories: ["CN"]                      # 投放地域
+  ratios: ["16:9", "9:16", "1:1"]          # 输出比例
+  derivative: true                         # 是否需要裁剪/调色/加字幕
+  publish_date: "2026-09-30"               # 计划发布日，用于核对授权有效期
+
+shots:
+  - id: "s1"
+    material: "M1"       # 对应 materials.json 里的 id
+    in: 0.0              # 从素材第几秒开始取
+    duration: 6.0        # 取多长
+    caption_zh: "第一镜中文台词"
+    caption_en: "First shot English caption"
+
+  - id: "s2"
+    material: "M2"
+    in: 0.0
+    duration: 6.0
+    caption_zh: "第二镜中文台词"
+    caption_en: "Second shot English caption"
+
+# materials.json 的写法（与分镜同目录）
+#
+# {
+#   "materials": [
+#     {
+#       "id": "M1",
+#       "path": "assets/clip_a.mp4",
+#       "kind": "video",
+#       "notes": "客户提供的产品空镜",
+#       "license": {
+#         "source": "甲方品牌部",
+#         "license_name": "客户自有",
+#         "allowed_purposes": ["organic", "paid_ads"],
+#         "allowed_platforms": ["douyin", "youtube", "wechat"],
+#         "allowed_territories": ["CN", "WW"],
+#         "allowed_ratios": ["16:9", "9:16", "1:1"],
+#         "expiry": "2026-12-31",
+#         "derivative_allowed": true,
+#         "attribution_required": false,
+#         "written_proof": "甲方授权邮件 2026-09-01"
+#       }
+#     }
+#   ]
+# }

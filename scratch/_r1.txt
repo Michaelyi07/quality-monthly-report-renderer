@@ -1,0 +1,21 @@
+=== logs dir ===
+total 850
+drwxr-xr-x 1 Administrator 197121      0 Sep 19 09:49 .
+drwxr-xr-x 1 Administrator 197121      0 Sep 19 10:52 ..
+-rw-r--r-- 1 Administrator 197121  24195 Sep 19 10:36 app.out.log
+-rw-r--r-- 1 Administrator 197121    156 Sep 19 09:35 app2.log
+-rw-r--r-- 1 Administrator 197121    257 Sep 19 09:45 app3.log
+-rw-r--r-- 1 Administrator 197121    624 Sep 19 09:58 app_final.log
+-rw-r--r-- 1 Administrator 197121   8847 Sep 19 09:47 final_tunnel.log
+-rw-r--r-- 1 Administrator 197121   8837 Sep 19 09:58 final_tunnel2.log
+-rw-r--r-- 1 Administrator 197121 189188 Sep 19 10:46 inbound.jsonl
+-rw-r--r-- 1 Administrator 197121   2430 Sep 19 08:42 selftest_app.log
+-rw-r--r-- 1 Administrator 197121  33673 Sep 19 10:46 service.log
+-rw-r--r-- 1 Administrator 197121   9200 Sep 19 09:43 sup_run2.log
+-rw-r--r-- 1 Administrator 197121 551652 Sep 19 10:36 supervisor.log
+-rw-r--r-- 1 Administrator 197121   2075 Sep 19 09:05 supervisor_run.log
+-rw-r--r-- 1 Administrator 197121      0 Sep 19 10:36 tunnel.log
+=== files containing benchmark_test ===
+logs/inbound.jsonl
+=== inbound*.jsonl counts ===
+252 logs/inbound.jsonl

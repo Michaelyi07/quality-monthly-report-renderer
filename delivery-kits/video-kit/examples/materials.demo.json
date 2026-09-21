@@ -1,0 +1,174 @@
+{
+  "materials": [
+    {
+      "id": "M1",
+      "path": "assets/clip_gradient_blue.mp4",
+      "kind": "video",
+      "notes": "由 ffmpeg lavfi 测试源在本机从零合成，无第三方版权",
+      "license": {
+        "source": "本方自制（ffmpeg lavfi 合成）",
+        "license_name": "自制素材，权利归本方",
+        "allowed_purposes": [
+          "organic",
+          "paid_ads",
+          "internal"
+        ],
+        "allowed_platforms": [
+          "douyin",
+          "youtube",
+          "wechat",
+          "bilibili"
+        ],
+        "allowed_territories": [
+          "CN",
+          "WW"
+        ],
+        "allowed_ratios": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "expiry": "2030-12-31",
+        "derivative_allowed": true,
+        "attribution_required": false,
+        "written_proof": "examples/make_assets.py 生成记录"
+      }
+    },
+    {
+      "id": "M2",
+      "path": "assets/clip_testsrc.mp4",
+      "kind": "video",
+      "notes": "由 ffmpeg lavfi 测试源在本机从零合成，无第三方版权",
+      "license": {
+        "source": "本方自制（ffmpeg lavfi 合成）",
+        "license_name": "自制素材，权利归本方",
+        "allowed_purposes": [
+          "organic",
+          "paid_ads",
+          "internal"
+        ],
+        "allowed_platforms": [
+          "douyin",
+          "youtube",
+          "wechat",
+          "bilibili"
+        ],
+        "allowed_territories": [
+          "CN",
+          "WW"
+        ],
+        "allowed_ratios": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "expiry": "2030-12-31",
+        "derivative_allowed": true,
+        "attribution_required": false,
+        "written_proof": "examples/make_assets.py 生成记录"
+      }
+    },
+    {
+      "id": "M3",
+      "path": "assets/clip_gradient_warm.mp4",
+      "kind": "video",
+      "notes": "由 ffmpeg lavfi 测试源在本机从零合成，无第三方版权",
+      "license": {
+        "source": "本方自制（ffmpeg lavfi 合成）",
+        "license_name": "自制素材，权利归本方",
+        "allowed_purposes": [
+          "organic",
+          "paid_ads",
+          "internal"
+        ],
+        "allowed_platforms": [
+          "douyin",
+          "youtube",
+          "wechat",
+          "bilibili"
+        ],
+        "allowed_territories": [
+          "CN",
+          "WW"
+        ],
+        "allowed_ratios": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "expiry": "2030-12-31",
+        "derivative_allowed": true,
+        "attribution_required": false,
+        "written_proof": "examples/make_assets.py 生成记录"
+      }
+    },
+    {
+      "id": "M4",
+      "path": "assets/clip_gradient_green.mp4",
+      "kind": "video",
+      "notes": "由 ffmpeg lavfi 测试源在本机从零合成，无第三方版权",
+      "license": {
+        "source": "本方自制（ffmpeg lavfi 合成）",
+        "license_name": "自制素材，权利归本方",
+        "allowed_purposes": [
+          "organic",
+          "paid_ads",
+          "internal"
+        ],
+        "allowed_platforms": [
+          "douyin",
+          "youtube",
+          "wechat",
+          "bilibili"
+        ],
+        "allowed_territories": [
+          "CN",
+          "WW"
+        ],
+        "allowed_ratios": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "expiry": "2030-12-31",
+        "derivative_allowed": true,
+        "attribution_required": false,
+        "written_proof": "examples/make_assets.py 生成记录"
+      }
+    },
+    {
+      "id": "M5",
+      "path": "assets/music_bed.wav",
+      "kind": "audio",
+      "notes": "由 ffmpeg lavfi 测试源在本机从零合成，无第三方版权",
+      "license": {
+        "source": "本方自制（ffmpeg lavfi 合成）",
+        "license_name": "自制素材，权利归本方",
+        "allowed_purposes": [
+          "organic",
+          "paid_ads",
+          "internal"
+        ],
+        "allowed_platforms": [
+          "douyin",
+          "youtube",
+          "wechat",
+          "bilibili"
+        ],
+        "allowed_territories": [
+          "CN",
+          "WW"
+        ],
+        "allowed_ratios": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "expiry": "2030-12-31",
+        "derivative_allowed": true,
+        "attribution_required": false,
+        "written_proof": "examples/make_assets.py 生成记录"
+      }
+    }
+  ]
+}

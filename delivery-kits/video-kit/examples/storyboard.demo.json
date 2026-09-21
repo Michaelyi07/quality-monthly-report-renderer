@@ -1,0 +1,83 @@
+{
+  "project": "clawhunt1388-demo",
+  "base": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "target": {
+    "duration_sec": 24,
+    "duration_tolerance_sec": 0.5,
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ]
+  },
+  "audio": {
+    "music": "assets/music_bed.wav",
+    "music_gain_db": -18,
+    "loudnorm": {
+      "I": -16,
+      "TP": -1.5,
+      "LRA": 11
+    }
+  },
+  "grade": {
+    "contrast": 1.05,
+    "brightness": 0.0,
+    "saturation": 1.08,
+    "gamma": 1.0
+  },
+  "usage": {
+    "purpose": "organic",
+    "platforms": [
+      "douyin",
+      "youtube"
+    ],
+    "territories": [
+      "CN"
+    ],
+    "ratios": [
+      "16:9",
+      "9:16",
+      "1:1"
+    ],
+    "derivative": true,
+    "publish_date": "2026-09-30"
+  },
+  "shots": [
+    {
+      "id": "s1",
+      "material": "M1",
+      "in": 0.0,
+      "duration": 6.0,
+      "caption_zh": "素材进场，先做授权与合规核对",
+      "caption_en": "Every clip starts with a rights check"
+    },
+    {
+      "id": "s2",
+      "material": "M2",
+      "in": 0.0,
+      "duration": 6.0,
+      "caption_zh": "时间线由脚本驱动，逐镜可复现",
+      "caption_en": "The timeline is script driven"
+    },
+    {
+      "id": "s3",
+      "material": "M3",
+      "in": 0.0,
+      "duration": 6.0,
+      "caption_zh": "字幕与拼写由脚本逐条核对",
+      "caption_en": "Captions checked by script"
+    },
+    {
+      "id": "s4",
+      "material": "M4",
+      "in": 0.0,
+      "duration": 6.0,
+      "caption_zh": "一次装配，导出三种画面比例",
+      "caption_en": "One build, three aspect ratios"
+    }
+  ]
+}

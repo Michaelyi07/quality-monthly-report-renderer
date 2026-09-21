@@ -1,0 +1,60 @@
+﻿row_id,source_sheet,source_row,code,scope,column,raw_value,current_value,disposition,message,snapshot
+R00004,订单导出,6,REQUIRED_MISSING,ROW,order_id,,,QUARANTINED,字段 'order_id' 为空，按配置整行隔离,"订单号= | 客户姓名=李洋 | 手机号=17380445672 | Email=user003@test.cn | 下单日期=04/03/2026 | 金额=¥2,762.54 | 金额__2= | 订单状态=待发货 | 收货人=郑伟 | 备注=需开票 | 内部标签=B类"
+R00006,订单导出,8,INVALID_VALUE,ROW,amount,"RMB 4,201.16",,QUARANTINED,"字段 'amount' 解析失败：无法解析为数值：'RMB 4,201.16'","订单号=SO202603010006 | 客户姓名=孙杰 | 手机号= | Email=user005@example.com | 下单日期=2026/03/06 | 金额=RMB 4,201.16 | 金额__2= | 订单状态=已取消 | 收货人=韩洋 | 备注= | 内部标签=B类"
+R00007,订单导出,10,INVALID_VALUE,ROW,amount,RMB 255.56,,QUARANTINED,字段 'amount' 解析失败：无法解析为数值：'RMB 255.56',订单号=SO202603010007 | 客户姓名=赵芳 | 手机号= | Email=user006@example.com | 下单日期=2026年03月07日 | 金额=RMB 255.56 | 金额__2= | 订单状态=shipped | 收货人=冯芳 | 备注=客户要求周末配送 | 内部标签=B类
+R00010,订单导出,13,DUPLICATE_DROPPED,ROW,,SO202603010010,,QUARANTINED,去重键 order_id=SO202603010010 与 R00019 重复，按 keep=last 策略保留 R00019,订单号=SO202603010010 | 客户姓名=李杰 | 手机号= | Email=user009@mail.example.org | 下单日期=2026/03/10 | 金额=¥951.97 | 金额__2= | 订单状态=已支付 | 收货人=郑强 | 备注=需开票 | 内部标签=
+R00013,订单导出,16,INVALID_VALUE,ROW,amount,"RMB 3,706.42",,QUARANTINED,"字段 'amount' 解析失败：无法解析为数值：'RMB 3,706.42'","订单号=SO202603010013 | 客户姓名=赵芳 | 手机号= | Email=USER012@EXAMPLE.COM | 下单日期=2026-03-13 | 金额=RMB 3,706.42 | 金额__2= | 订单状态=已取消 | 收货人=吴芳 | 备注=客户要求周末配送 | 内部标签=B类"
+R00014,订单导出,17,DUPLICATE_DROPPED,ROW,,SO202603010014,,QUARANTINED,去重键 order_id=SO202603010014 与 R00023 重复，按 keep=last 策略保留 R00023,"订单号=SO202603010014 | 客户姓名=陈伟 | 手机号= | Email=USER013@TEST.CN | 下单日期=2026/03/14 | 金额=￥2,976.85 | 金额__2= | 订单状态=shipped | 收货人=陈敏 | 备注=已电话确认 | 内部标签=B类"
+R00021,订单导出,24,DUPLICATE_DROPPED,ROW,,SO202603010021,,QUARANTINED,去重键 order_id=SO202603010021 与 R00030 重复，按 keep=last 策略保留 R00030,"订单号=SO202603010021 | 客户姓名=周静 | 手机号=0755-12345678 | Email=user020@mail.example.org | 下单日期=2026-03-21 | 金额=$1,875.27 | 金额__2= | 订单状态=shipped | 收货人=郑娜 | 备注=（全角括号备注） | 内部标签=B类"
+R00025,订单导出,29,INVALID_VALUE,ROW,amount,"RMB 4,067.62",,QUARANTINED,"字段 'amount' 解析失败：无法解析为数值：'RMB 4,067.62'","订单号=SO202603010025 | 客户姓名=吴磊 | 手机号=14569750271 | Email=user024@test.cn | 下单日期=2026-03-25 | 金额=RMB 4,067.62 | 金额__2= | 订单状态=待发货 | 收货人=沈伟 | 备注=客户要求周末配送 | 内部标签="
+R00026,订单导出,30,DUPLICATE_DROPPED,ROW,,SO202603010026,,QUARANTINED,去重键 order_id=SO202603010026 与 R00035 重复，按 keep=last 策略保留 R00035,"订单号=SO202603010026 | 客户姓名=李强 | 手机号=13864291696 | Email=  user025@example.com  | 下单日期=2026/03/26 | 金额=￥4,391.12 | 金额__2= | 订单状态=REFUNDED | 收货人=陈芳 | 备注=已电话确认 | 内部标签=B类"
+R00039,订单导出,43,DUPLICATE_DROPPED,ROW,,SO202603010039,,QUARANTINED,去重键 order_id=SO202603010039 与 R00048 重复，按 keep=last 策略保留 R00048,订单号=SO202603010039 | 客户姓名=周军 | 手机号=13740256382 | Email=user038@test.cn | 下单日期=2026年03月11日 | 金额=2603.70 | 金额__2= | 订单状态=待发货 | 收货人=韩强 | 备注=（全角括号备注） | 内部标签=A类
+R00041,订单导出,45,INVALID_VALUE,ROW,order_date,待确认,,QUARANTINED,字段 'order_date' 解析失败：无法按配置格式解析日期：'待确认',订单号=SO202603010041 | 客户姓名=沈洋 | 手机号=13385709144 | Email=user040@test.cn | 下单日期=待确认 | 金额=3963.89 | 金额__2= | 订单状态=已取消 | 收货人=蒋磊 | 备注=　全角空格开头 | 内部标签=A类
+R00042,订单导出,46,INVALID_VALUE,ROW,order_date,2026-02-30,,QUARANTINED,字段 'order_date' 解析失败：无法按配置格式解析日期：'2026-02-30',订单号=SO202603010033 | 客户姓名=韩静 | 手机号=17947211517 | Email=user041@test.cn | 下单日期=2026-02-30 | 金额=2926.26 | 金额__2= | 订单状态=shipped | 收货人=王军 | 备注= | 内部标签=B类
+R00045,订单导出,50,DUPLICATE_DROPPED,ROW,,SO202603010045,,QUARANTINED,去重键 order_id=SO202603010045 与 R00054 重复，按 keep=last 策略保留 R00054,订单号=SO202603010045 | 客户姓名=冯敏 | 手机号=14520416986 | Email=user044@test.cn | 下单日期= | 金额=2307.18 | 金额__2= | 订单状态=已支付 | 收货人=郑敏 | 备注=（全角括号备注） | 内部标签=A类
+R00050,订单导出,55,DUPLICATE_DROPPED,ROW,,SO202603010050,,QUARANTINED,去重键 order_id=SO202603010050 与 R00059 重复，按 keep=last 策略保留 R00059,订单号=SO202603010050 | 客户姓名= 褚艳  | 手机号=16045710172 | Email=user049@test.cn | 下单日期=2026/03/22 | 金额=745.84 | 金额__2= | 订单状态=paid | 收货人=郑芳 | 备注=已电话确认 | 内部标签=B类
+R00052,订单导出,57,REQUIRED_MISSING,ROW,order_id,,,QUARANTINED,字段 'order_id' 为空，按配置整行隔离,订单号= | 客户姓名=蒋洋 | 手机号=15797445222 | Email=user051@example.com | 下单日期=24/03/2026 | 金额=2207.91 | 金额__2= | 订单状态=已支付 | 收货人= | 备注=需开票 | 内部标签=A类
+R00058,订单导出,63,DUPLICATE_DROPPED,ROW,,SO202603010058,,QUARANTINED,去重键 order_id=SO202603010058 与 R00067 重复，按 keep=last 策略保留 R00067,订单号=SO202603010058 | 客户姓名=陈强 | 手机号=18580439108 | Email=user057@test.cn | 下单日期=2026/03/02 | 金额=2099.22 | 金额__2= | 订单状态=PAID | 收货人= | 备注=需开票 | 内部标签=B类
+R00065,订单导出,70,DUPLICATE_DROPPED,ROW,,SO202603010065,,QUARANTINED,去重键 order_id=SO202603010065 与 R00074 重复，按 keep=last 策略保留 R00074,订单号=SO202603010065 | 客户姓名=郑敏 | 手机号=14740573189 | Email=a b@c.com | 下单日期=2026-03-09 | 金额=2527.61 | 金额__2= | 订单状态=PAID | 收货人=韩军 | 备注=　全角空格开头 | 内部标签=B类
+R00080,订单导出,86,DUPLICATE_DROPPED,ROW,,SO202603010080,,QUARANTINED,去重键 order_id=SO202603010080 与 R00089 重复，按 keep=last 策略保留 R00089,订单号=SO202603010080 | 客户姓名=王娜 | 手机号=15830596297 | Email=user079@test.cn | 下单日期=24/03/2026 | 金额=3027.78 | 金额__2= | 订单状态=已支付 | 收货人=韩勇 | 备注=已电话确认 | 内部标签=
+R00098,订单导出,105,REQUIRED_MISSING,ROW,order_id,,,QUARANTINED,字段 'order_id' 为空，按配置整行隔离,订单号= | 客户姓名=王军 | 手机号=+86 17087709631 | Email=user097@test.cn | 下单日期=2026/03/14 | 金额=49.89 | 金额__2= | 订单状态=shipped | 收货人=钱芳 | 备注=已电话确认 | 内部标签=
+R00113,订单导出,120,OUTLIER,ROW,amount,999999.00,,QUARANTINED,"字段 'amount' 取值 999999.00 超出统计区间 [-7152.42, 12442.26]（iqr 法）",订单号=SO202603010113 | 客户姓名= 孙娜  | 手机号=17599328001 | Email=user112@example.com | 下单日期=2026-03-01 | 金额=999999.00 | 金额__2= | 订单状态=paid | 收货人=韩军 | 备注=　全角空格开头 | 内部标签=
+R00114,订单导出,121,OUTLIER,ROW,amount,999999.00,,QUARANTINED,"字段 'amount' 取值 999999.00 超出统计区间 [-7152.42, 12442.26]（iqr 法）",订单号=SO202603010114 | 客户姓名=孙勇 | 手机号=17911103492 | Email=user113@test.cn | 下单日期=2026/03/02 | 金额=999999.00 | 金额__2= | 订单状态=PAID | 收货人=褚强 | 备注= | 内部标签=
+R00115,订单导出,122,OUTLIER,ROW,amount,999999.00,,QUARANTINED,"字段 'amount' 取值 999999.00 超出统计区间 [-7152.42, 12442.26]（iqr 法）",订单号=SO202603010115 | 客户姓名=褚磊 | 手机号=18081288409 | Email=user114@mail.example.org | 下单日期=2026年03月03日 | 金额=999999.00 | 金额__2= | 订单状态=已支付 | 收货人=陈勇 | 备注=客户要求周末配送 | 内部标签=
+R00006,订单导出,8,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00007,订单导出,10,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00008,订单导出,11,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00009,订单导出,12,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00010,订单导出,13,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00011,订单导出,14,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00012,订单导出,15,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00013,订单导出,16,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00014,订单导出,17,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00015,订单导出,18,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00017,订单导出,20,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00018,订单导出,21,MISSING_VALUE,FIELD,phone,,,FLAGGED,字段 'phone' 为空且配置未允许填充，保留在主表并标记待补,
+R00021,订单导出,24,INVALID_VALUE,FIELD,phone,0755-12345678,0755-12345678,FLAGGED,字段 'phone' 解析失败：手机号格式不合法：'0755-12345678' -> '075512345678'（保留原值并标记）,
+R00022,订单导出,25,INVALID_VALUE,FIELD,phone,１２３４５,12345,FLAGGED,字段 'phone' 解析失败：手机号格式不合法：'12345' -> '12345'（保留原值并标记）,
+R00031,订单导出,35,INVALID_VALUE,FIELD,phone,未知,未知,FLAGGED,字段 'phone' 解析失败：手机号格式不合法：'未知' -> '未知'（保留原值并标记）,
+R00032,订单导出,36,INVALID_VALUE,FIELD,phone,1380013800,1380013800,FLAGGED,字段 'phone' 解析失败：手机号格式不合法：'1380013800' -> '1380013800'（保留原值并标记）,
+R00036,订单导出,40,INVALID_VALUE,FIELD,email,zhang@,zhang@,FLAGGED,字段 'email' 解析失败：邮箱格式不合法：'zhang@'（保留原值并标记）,
+R00037,订单导出,41,INVALID_VALUE,FIELD,email,李四@示例,李四@示例,FLAGGED,字段 'email' 解析失败：邮箱格式不合法：'李四@示例'（保留原值并标记）,
+R00043,订单导出,47,MISSING_VALUE,FIELD,order_date,,,FLAGGED,字段 'order_date' 为空且配置未允许填充，保留在主表并标记待补,
+R00044,订单导出,48,MISSING_VALUE,FIELD,order_date,,,FLAGGED,字段 'order_date' 为空且配置未允许填充，保留在主表并标记待补,
+R00045,订单导出,50,MISSING_VALUE,FIELD,order_date,,,FLAGGED,字段 'order_date' 为空且配置未允许填充，保留在主表并标记待补,
+R00051,订单导出,56,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00052,订单导出,57,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00053,订单导出,58,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00054,订单导出,59,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00055,订单导出,60,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00056,订单导出,61,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00057,订单导出,62,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00058,订单导出,63,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00059,订单导出,64,MISSING_VALUE,FIELD,receiver,,,FLAGGED,字段 'receiver' 为空且配置未允许填充，保留在主表并标记待补,
+R00061,订单导出,66,INVALID_VALUE,FIELD,phone,未知,未知,FLAGGED,字段 'phone' 解析失败：手机号格式不合法：'未知' -> '未知'（保留原值并标记）,
+R00062,订单导出,67,INVALID_VALUE,FIELD,phone,1380013800,1380013800,FLAGGED,字段 'phone' 解析失败：手机号格式不合法：'1380013800' -> '1380013800'（保留原值并标记）,
+R00063,订单导出,68,INVALID_VALUE,FIELD,email,no-at-symbol,no-at-symbol,FLAGGED,字段 'email' 解析失败：邮箱格式不合法：'no-at-symbol'（保留原值并标记）,
+R00064,订单导出,69,INVALID_VALUE,FIELD,email,@example.com,@example.com,FLAGGED,字段 'email' 解析失败：邮箱格式不合法：'@example.com'（保留原值并标记）,
+R00065,订单导出,70,INVALID_VALUE,FIELD,email,a b@c.com,a b@c.com,FLAGGED,字段 'email' 解析失败：邮箱格式不合法：'a b@c.com'（保留原值并标记）,
+R00119,订单导出,126,MISSING_VALUE,FIELD,amount,,,FLAGGED,字段 'amount' 为空且配置未允许填充，保留在主表并标记待补,
+R00120,订单导出,127,MISSING_VALUE,FIELD,amount,,,FLAGGED,字段 'amount' 为空且配置未允许填充，保留在主表并标记待补,

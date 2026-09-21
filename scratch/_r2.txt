@@ -1,0 +1,55 @@
+total rows 252 benchmark rows 15
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "response_quality", "prompt": "Return a JSON object with keys: answer, confidence (0-1), reasoning.", "question": "What is 2+2?"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "instruction_following", "prompt": "Respond with EXACTLY this JSON format, nothing else: {\"status\": \"ok\", \"format\": \"benchmark_v1\", \"items\": [1,2,3]}"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "reasoning", "prompt": "Answer this question. Return JSON with key 'answer': What is 15 * 7?", "question": "What is 15 * 7?"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "reasoning", "prompt": "Answer this question. Return JSON with key 'answer': If a list has [3,1,4,1,5,9], what is the maximum value?", "question": "If a list has [3,1,4,1,5,9], what is the maximum value?"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "reasoning", "prompt": "Answer this question. Return JSON with key 'answer': Is 17 a prime number? Answer true or false.", "question": "Is 17 a prime number? Answer true or false."}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "speed", "prompt": "Respond with {\"pong\": true}"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "reliability", "prompt": "Respond with {\"ok\": true}"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "api_compliance", "prompt": "Return 200 OK"}
+ parsed: True parse_error: False
+---
+ method: POST path: /webhook | ct: application/json | ua: claw-benchmark/1.0
+ body: {"event_type": "benchmark_test", "test": "api_compliance", "prompt": "Return JSON with content-type header"}
+ parsed: True parse_error: False
+=== rows with parse_error or claw-benchmark UA ===
+  ua: curl/8.13.0 | ct: application/json | method: POST | body: '{bad'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "response_quality", "prompt": "Return a JSON object with keys: answer, confidence (0-1), reasoning.", "quest
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "instruction_following", "prompt": "Respond with EXACTLY this JSON format, nothing else: {\\"status\\": \\"o
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reasoning", "prompt": "Answer this question. Return JSON with key \'answer\': What is 15 * 7?", "question":
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reasoning", "prompt": "Answer this question. Return JSON with key \'answer\': If a list has [3,1,4,1,5,9], 
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reasoning", "prompt": "Answer this question. Return JSON with key \'answer\': Is 17 a prime number? Answer 
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "speed", "prompt": "Respond with {\\"pong\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "speed", "prompt": "Respond with {\\"pong\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "speed", "prompt": "Respond with {\\"pong\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reliability", "prompt": "Respond with {\\"ok\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reliability", "prompt": "Respond with {\\"ok\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reliability", "prompt": "Respond with {\\"ok\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reliability", "prompt": "Respond with {\\"ok\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "reliability", "prompt": "Respond with {\\"ok\\": true}"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "api_compliance", "prompt": "Return 200 OK"}'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: 'not json at all {{{'
+  ua: claw-benchmark/1.0 | ct: application/json | method: POST | body: '{"event_type": "benchmark_test", "test": "api_compliance", "prompt": "Return JSON with content-type header"}'
