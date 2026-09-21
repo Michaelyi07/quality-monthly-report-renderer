@@ -8,3 +8,4 @@ outbox/
 logs/
 .gitignore.bak
 agent-service/config/webhook_secret.key
+agent-service/config/api_key
