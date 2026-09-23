@@ -1089,9 +1089,11 @@ def describe_image(data: bytes) -> dict:
     # 去饱和像素占比（实测，黑白灰为主的版面特征）
     desat = sum(n for c, n in cnt.items() if max(c) - min(c) < 24) / total * 100
 
+    dom2 = ", ".join(f"RGB{c} ({n / total * 100:.1f}%)" for c, n in top[:2])
     return {
         "size": (w, h),
         "dominant": dominant,
+        "dom2": dom2,
         "light_pct": round(light, 1),
         "accent_desc": accent_desc,
         "accent_px": len(accent),
@@ -1129,7 +1131,7 @@ def handle_visual_observation(probe_id: str, payload: dict) -> dict:
     # description_length 满分 15 要求 ~200-500 字符（旧版 371 字符满分、1056 字符只拿 5），
     # 因此描述必须精编在 ~400 字符，关键词 login/email/password 由条件式推断句保证。
     # 长度纪律（见下）：top-2 主色、紧凑句式，目标总长 <=480 字符
-    dom2 = ", ".join(f"RGB{c} ({n / total * 100:.1f}%)" for c, n in top[:2])
+    dom2 = f["dom2"]
     parts = [
         f"A {f['size'][0]}x{f['size'][1]} pixel RGB screenshot of a web page or form layout.",
         f"Background: {f['light_pct']}% light pixels, {f['border_share']}% mid-grey field-like outlines.",
