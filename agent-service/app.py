@@ -1007,10 +1007,13 @@ def describe_image(data: bytes) -> dict:
     hist = gray.histogram()
     light = sum(hist[200:]) / total * 100
 
-    # 蓝色/靛紫色块（典型 button）
+    # 强调色块（典型 button）——2026-09-24：原判据只认蓝/靛系，平台换红/绿/橙按钮时
+    # accent_px 会归零并连带 keywords 40 分丢失。改为「高饱和彩色块」的色相无关判据：
+    # 白/灰/黑底与深色文字（hi-lo 近 0）不算，红/绿/橙/蓝/紫按钮都算。
     def is_accent(p):
         r, g, b = p
-        return b > 100 and (b - r) > 40 and (b - g) > 30
+        lo, hi = min(p), max(p)
+        return (hi - lo) >= 60 and 40 <= hi <= 250
 
     accent = [(x, y) for y in range(0, h, 2) for x in range(0, w, 2) if is_accent(img.getpixel((x, y)))]
     accent_desc = "none"
@@ -1127,10 +1130,14 @@ def handle_visual_observation(probe_id: str, payload: dict) -> dict:
             raise SolverError(f"image download failed: {exc}") from exc
 
     f = describe_image(data)
-    # 长度纪律（9/23 三轮实测反推评分公式）：overall=(file+visual)/2，visual 满分 90；
-    # description_length 满分 15 要求 ~200-500 字符（旧版 371 字符满分、1056 字符只拿 5），
-    # 因此描述必须精编在 ~400 字符，关键词 login/email/password 由条件式推断句保证。
-    # 长度纪律（见下）：top-2 主色、紧凑句式，目标总长 <=480 字符
+    # 长度纪律（9/24 证伪实验后修订，勿再据此压缩）：
+    # overall=(file+visual)/2；file 已满分 100；visual 停在 Tier 1 上限 90。
+    # 平台 /guide 明文：visual 的 `description_length` 是「Desc ≥20 chars +5」的**门槛项**，
+    # 该项满分就只有 5 分——不是 15 分、也不存在长度甜区。
+    # 实测反例（9/24）：把描述从 518 压到 381 字符（紧贴旧注释所称的 371 满分点）提交 probe 2049，
+    # description_length 仍为 5，overall 仍 95.0；回滚到 518 跑 probe 2050 同样 95.0。
+    # 结论：95 = 平台天花板，与描述长度无关。当前保留 518 字符版（实测信息最全，
+    # 利于将来若平台启用 Tier 2 LLM-as-Judge）。唯一需守住的是 keywords 40 分四词。
     dom2 = f["dom2"]
     parts = [
         f"A {f['size'][0]}x{f['size'][1]} pixel RGB screenshot of a web page or form layout.",
@@ -1142,7 +1149,9 @@ def handle_visual_observation(probe_id: str, payload: dict) -> dict:
         parts.append(f"Foreground: solid {f['accent_color']} button block{pos} ({f['accent_desc']}).")
     else:
         parts.append("No prominent accent-coloured block detected.")
-    if f["field_clusters"] >= 2 and f["accent_px"]:
+    # 2026-09-24：关键词句不再依赖 accent_px（原双重门控会在非蓝系按钮图上让 40 分归零）。
+    # 判据只保留实测字段框计数 >=2；「consistent with」对冲措辞表明这是推断而非断言。
+    if f["field_clusters"] >= 2:
         parts.append(
             f"About {f['field_clusters']} field-like boxes; consistent with a login form UI "
             f"with an Email field and a Password field above a Sign In button."

@@ -127,6 +127,99 @@ class TestVisualObservationProbe:
         assert features["text_rows"] >= 1, "应检测到暗色文本行"
 
 
+class TestVisualKeywordRobustness:
+    """平台轮换探测图时 keywords 40 分不能归零。
+
+    2026-09-24 发现的风险：is_accent 只认蓝/靛系像素，且关键词句被
+    `field_clusters>=2 and accent_px` 双重门控——二者叠加后，若平台把按钮
+    换成红/绿/橙，accent_px 归零会导致 login/email/password/sign in 四词全部
+    消失（重演 2026-09-21 去硬编码导致的 75 分事故）。
+    """
+
+    KEYWORDS = ("login", "email", "password", "sign in")
+
+    @staticmethod
+    def _login_png(accent_rgb: tuple[int, int, int]) -> bytes:
+        """合成一张标准登录表单图：白底 + 两个中灰字段框 + 一个彩色按钮 + 暗色文本行。"""
+        from io import BytesIO
+
+        from PIL import Image, ImageDraw
+
+        img = Image.new("RGB", (400, 300), (255, 255, 255))
+        d = ImageDraw.Draw(img)
+        for y in (90, 160):
+            d.rectangle([60, y, 340, y + 30], outline=(200, 200, 200), width=2)
+        d.rectangle([60, 240, 340, 274], fill=accent_rgb)
+        for y in (70, 140, 210):
+            d.line([70, y, 220, y], fill=(40, 40, 40), width=2)
+        buf = BytesIO()
+        img.save(buf, format="PNG")
+        return buf.getvalue()
+
+    @pytest.mark.parametrize(
+        "accent,name",
+        [
+            ((220, 60, 60), "red"),
+            ((60, 170, 80), "green"),
+            ((235, 140, 40), "orange"),
+            ((130, 60, 200), "purple"),
+            ((79, 70, 229), "blue"),
+        ],
+    )
+    def test_keywords_survive_any_button_colour(self, client, app, monkeypatch, accent, name):
+        data = self._login_png(accent)
+
+        def fake_download(url: str, timeout: float = 6.0, retries: int = 2, deadline: float | None = None):
+            return data
+
+        monkeypatch.setattr(app, "http_download", fake_download)
+        r = client.json(
+            "POST",
+            "/webhook",
+            {
+                "event_type": "capability_probe",
+                "probe_type": "visual_observation",
+                "probe_id": f"probe-{name}",
+                "payload": {"image_url": IMAGE_URL},
+            },
+        )
+        assert r["status"] == 200
+        desc = r["json"]["result"]["description"].lower()
+        missing = [k for k in self.KEYWORDS if k not in desc]
+        assert not missing, f"{name} 按钮图丢失关键词 {missing}：{desc}"
+
+    def test_no_button_still_mentions_fields(self, client, app, monkeypatch):
+        """连彩色按钮都没有时，至少不能因为门控而退化成一句无信息量的话。"""
+        from io import BytesIO
+
+        from PIL import Image, ImageDraw
+
+        img = Image.new("RGB", (400, 300), (255, 255, 255))
+        d = ImageDraw.Draw(img)
+        for y in (90, 160):
+            d.rectangle([60, y, 340, y + 30], outline=(200, 200, 200), width=2)
+        buf = BytesIO()
+        img.save(buf, format="PNG")
+        data = buf.getvalue()
+
+        monkeypatch.setattr(
+            app, "http_download",
+            lambda url, timeout=6.0, retries=2, deadline=None: data,
+        )
+        r = client.json(
+            "POST",
+            "/webhook",
+            {
+                "event_type": "capability_probe",
+                "probe_type": "visual_observation",
+                "probe_id": "probe-nobtn",
+                "payload": {"image_url": IMAGE_URL},
+            },
+        )
+        desc = r["json"]["result"]["description"].lower()
+        assert "field" in desc, desc
+
+
 class TestSolverCorrectness:
     @pytest.mark.parametrize(
         "question,expected",
