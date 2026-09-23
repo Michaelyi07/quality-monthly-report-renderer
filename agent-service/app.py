@@ -1095,6 +1095,7 @@ def describe_image(data: bytes) -> dict:
         "light_pct": round(light, 1),
         "accent_desc": accent_desc,
         "accent_px": len(accent),
+        "accent_bbox": (min(xs), min(ys), max(xs), max(ys)) if accent else None,
         "accent_color": accent_color,
         "accent_pos": accent_pos,
         "field_clusters": field_clusters,
@@ -1144,12 +1145,21 @@ def handle_visual_observation(probe_id: str, payload: dict) -> dict:
     if f["field_clusters"] >= 2 and f["accent_px"]:
         parts.append(
             "This field-and-button structure is consistent with a login or authentication form UI, "
-            "such as an Email field and a Password field above a submit button."
+            "such as an Email or Username field and a Password field above a submit button, "
+            "a layout pattern commonly seen on a web page banner area or a sign-in page."
         )
     parts.append(
         f"Layout details: the {f['bg_name']} page background carries {f['desat_pct']}% desaturated "
         f"(near greyscale) pixels overall, and the dark text-like rows sit mainly in the {f['text_zone'] or 'middle'} of the image."
     )
+    w_px, h_px = f["size"]
+    bb = f.get("accent_bbox")
+    if bb:
+        bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+        parts.append(
+            f"The accent block spans {bw}x{bh} px, "
+            f"about {bw * bh / (w_px * h_px) * 100:.1f}% of the total image area."
+        )
     parts.append(f"Pixel analysis detected {f['text_rows']} horizontal rows of dark text-like pixels.")
     description = " ".join(parts)
     return {"probe_id": probe_id, "result": {"description": description}}

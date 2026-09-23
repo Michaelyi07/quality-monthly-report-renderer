@@ -28,7 +28,14 @@ echo "step2 URL=$URL"
 curl -s -X POST -H "Authorization: Bearer $KEY" -H "Content-Type: application/json" \
   -d "{\"webhook_url\":\"$URL/webhook\"}" "$BASE/api/v1/webhook" | head -c 100; echo
 sleep 5
-curl -s -X POST -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/run" | head -c 150; echo
+TR=$(curl -s -X POST -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/run")
+echo "$TR" | head -c 150; echo
+if echo "$TR" | grep -q "rate limited"; then
+  W=$(echo "$TR" | grep -aoE "Wait [0-9]+" | grep -aoE "[0-9]+")
+  echo "rate limited, sleeping ${W}s then retrying..."
+  sleep $((W + 5))
+  curl -s -X POST -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/run" | head -c 150; echo
+fi
 
 for i in 1 2 3 4 5 6; do
   sleep 20
