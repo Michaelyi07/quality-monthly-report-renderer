@@ -113,11 +113,19 @@ def post(pid: int, msg: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in ("1364", "1396"):
-        print("usage: send_messages.py [1364|1396]   # 不带参数不发送任何请求")
+    # 2026-09-23 泛化：支持任意 pid，消息来源 = 本文件 MSG_* 常量 + enterprise_followup_drafts.MSGS
+    EXTRA = {}
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "scratch"))
+        from enterprise_followup_drafts import MSGS as _EXTRA
+        EXTRA = {str(k): v for k, v in _EXTRA.items()}
+    except ImportError:
+        pass
+    ALL = {"1364": MSG_1364, "1396": MSG_1396, **EXTRA}
+    if len(sys.argv) != 2 or sys.argv[1] not in ALL:
+        print("usage: send_messages.py <pid>   # 可用:", ",".join(sorted(ALL)))
         sys.exit(2)
     if os.environ.get("DRY_RUN"):
-        print("DRY-RUN: 未发送任何网络请求")
+        print("DRY-RUN: 未发送任何网络请求, pid=", sys.argv[1])
         sys.exit(0)
-    target = sys.argv[1]
-    post(int(target), MSG_1364 if target == "1364" else MSG_1396)
+    post(int(sys.argv[1]), ALL[sys.argv[1]])
