@@ -424,7 +424,12 @@ class Supervisor:
             log.error("cannot load %s: %s", CONFIG_PATH, exc)
 
         self.fetch_secret()
-        self.app.start()
+        try:
+            self.app.start()
+        except Exception as exc:
+            # P0 修复 2026-09-23：启动失败曾击穿整个 supervisor（隧道/心跳全灭）；
+            # 降级继续进主循环，由循环内 backoff 重试兜底
+            log.error("app initial start failed: %s (loop will retry)", exc)
 
         if not self.with_tunnel:
             log.info("tunnel disabled; serving locally only")
@@ -435,7 +440,13 @@ class Supervisor:
         threading.Thread(target=self.heartbeat_loop, daemon=True).start()
 
         while not self._stop.is_set():
-            self.app.start()  # 幂等：不健康才重启
+            try:
+                self.app.start()  # 幂等：不健康才重启
+            except Exception as exc:
+                # P0 修复 2026-09-23：start() 抛 RuntimeError 不得击穿守护循环
+                log.error("app start failed: %s; backoff %.0fs", exc, RESTART_BACKOFF)
+                self._stop.wait(RESTART_BACKOFF)
+                continue
             self.tunnel.start()
             url = self.tunnel.wait_for_url(40)
 

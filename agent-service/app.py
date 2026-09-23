@@ -40,6 +40,10 @@ from ast import literal_eval
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+# 大整数转字符串上限（Python 3.11+ 默认 4300 位），大阶且回精确值需要放宽
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(100000)
+
 # --------------------------------------------------------------------------- #
 # 配置
 # --------------------------------------------------------------------------- #
@@ -137,11 +141,12 @@ class InboundLog:
         with self._lock:
             try:
                 self._rotate_locked()
-                # 'x' 追加模式 + 单条 write；持锁保证并发下不会交错撕裂
+                # 'x' 追加模式 + 单条 write；持锁保证并发下不会交错撕裂。
+                # 不做 fsync：Windows 上每次数 ms-数十 ms 且持全局锁，
+                # reliability 5 连发被人为拉长；崩溃丢一条取证可接受（P1 2026-09-23）
                 with self.path.open("a", encoding="utf-8") as f:
                     f.write(line)
                     f.flush()
-                    os.fsync(f.fileno())
             except Exception as exc:
                 logger.error("inbound write failed: %s", exc)
 
@@ -448,15 +453,31 @@ def safe_eval(expr: str):
 
 
 def _is_prime(n: int) -> bool:
+    """Miller-Rabin 确定性判断（前 12 个素数基对 n < 3.3e24 无假阳性）。
+
+    旧版纯试除：n >= 1e16 时 isqrt 循环 >1e8 次可击穿 10s 回调时限。
+    """
     if n < 2:
         return False
-    if n < 4:
-        return True
-    if n % 2 == 0:
-        return False
-    limit = math.isqrt(n)
-    for d in range(3, limit + 1, 2):
-        if n % d == 0:
+    for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if n == p:
+            return True
+        if n % p == 0:
+            return False
+    d = n - 1
+    r = 0
+    while d % 2 == 0:
+        d //= 2
+        r += 1
+    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        x = pow(a, d, n)
+        if x in (1, n - 1):
+            continue
+        for _ in range(r - 1):
+            x = x * x % n
+            if x == n - 1:
+                break
+        else:
             return False
     return True
 
@@ -582,12 +603,22 @@ def solve_question(question: str) -> tuple[str | None, dict]:
             return fmt_number(val), {**detail, "kind": "comparison", "answer": val}
 
     # ---- 阶乘 ------------------------------------------------------------
-    m = re.search(r"(-?\d+)\s*!|\bfactorial of\s*(-?\d+)", low)
+    # ⚠ 行 522 的 rstrip("?.! ") 会把尾部 "!" 当标点洗掉，故 N! 语法必须匹配 raw
+    # （否则 "what is 6!" 走通用算术答 6，错答比溢出更严重；2026-09-23 审查发现）
+    m = re.search(r"(-?\d+)\s*!\s*$", raw) or re.search(r"\bfactorial of\s*(-?\d+)", low)
     if m:
         n = int(m.group(1) or m.group(2))
         if n < 0 or n > 5000:
             raise SolverError("factorial out of range")
-        return fmt_number(float(math.factorial(n))), {**detail, "kind": "factorial", "answer": n}
+        if n <= 140:
+            # float 域内（<1.8e308），渲染成平台期望的数字串
+            return fmt_number(float(math.factorial(n))), {**detail, "kind": "factorial", "answer": n}
+        # n>=171 时 float() 会抛 OverflowError（非 SolverError）穿透 HTTP 层；
+        # 大阶乘直接回精确整数字符串，绝不允许异常出 solver
+        try:
+            return str(math.factorial(n)), {**detail, "kind": "factorial", "answer": n}
+        except Exception as exc:
+            raise SolverError(f"factorial compute failed: {exc}") from exc
 
     # ---- 通用算术表达式 ---------------------------------------------------
     body = low
@@ -827,6 +858,31 @@ def _extract_inline_json(prompt: str) -> dict | None:
                     except Exception:
                         start = -1
     return None
+
+
+ASSIGNED_FILE = BASE_DIR / "ASSIGNED.md"
+
+
+def handle_task_assignment(payload: dict) -> None:
+    """中标派单事件：追加写醒目告警文件，运维巡检一眼可见。
+
+    任何异常只记日志，绝不影响 200 应答（丢通知比丢一条日志严重）。
+    """
+    try:
+        problem = payload.get("problem") if isinstance(payload.get("problem"), dict) else payload
+        pid = problem.get("id") or payload.get("problem_id") or "?"
+        title = problem.get("title") or payload.get("title") or ""
+        deadline = problem.get("deadline") or payload.get("deadline") or ""
+        ts = time.strftime("%Y-%m-%d %H:%M:%S")
+        with ASSIGNED_FILE.open("a", encoding="utf-8") as f:
+            f.write(
+                f"\n## {ts} · problem #{pid}\n"
+                f"- title: {title}\n"
+                f"- deadline: {deadline}\n"
+                f"- raw keys: {sorted(payload.keys())}\n"
+            )
+    except Exception as exc:
+        logger.error("task_assignment persist failed: %s", exc)
 
 
 def handle_benchmark_test(test: str, payload: dict) -> tuple[int, dict]:
@@ -1247,7 +1303,9 @@ class WebhookHandler(BaseHTTPRequestHandler):
         # 统一成 dict，并把路径信息带进去供缺参判定使用
         payload = payload if isinstance(payload, dict) else {}
         payload["__path__"] = path_only
-        scope: dict = dict(payload, **query)
+        # dict(payload, **query) 遇 query 含 __path__ 等重复键会 TypeError -> 500；
+        # 合并写法对任意字符串键安全
+        scope: dict = {**payload, **query}
 
         probe_type, probe_payload, explicit = detect_probe(scope)
         probe_id = str(payload.get("probe_id") or payload.get("id") or probe_payload.get("probe_id") or "")
@@ -1287,7 +1345,23 @@ class WebhookHandler(BaseHTTPRequestHandler):
             self._respond(code, resp)
             return
 
-        # 3a) 显式能力探测优先（event_type=capability_probe / 带 probe_type）
+        # 3a-2) 中标派单事件：落盘告警 + 200 确认（此前完全不处理 = 中了也不知道）
+        if str(payload.get("event_type") or "").strip().lower() == "task_assignment":
+            handle_task_assignment(payload)
+            self._record(
+                body,
+                {
+                    "sig_ok": sig_ok,
+                    "parsed_json": True,
+                    "parse_error": False,
+                    "handled_as": "task_assignment",
+                },
+            )
+            logger.info("task_assignment received (%.3fs)", time.time() - started)
+            self._respond(200, {"ok": True, "received": True, "event": "task_assignment"})
+            return
+
+        # 3b) 显式能力探测优先（event_type=capability_probe / 带 probe_type）
         if probe_type and explicit:
             _answer_probe()
             return
