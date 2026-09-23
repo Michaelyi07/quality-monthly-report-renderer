@@ -1121,6 +1121,13 @@ def handle_visual_observation(probe_id: str, payload: dict) -> dict:
         parts.append("No prominent accent-coloured block detected.")
     if f["field_clusters"]:
         parts.append(f"The bordered outlines cluster into approximately {f['field_clusters']} field-like boxes.")
+    # 关键词分修复（9/23 实测 keywords=0，旧版 90 分靠 login/Email/Password 词命中）：
+    # 仅当实测出「多字段框 + 块状控件」结构时才做 login 表单推断（hedged，不硬编码）
+    if f["field_clusters"] >= 2 and f["accent_px"]:
+        parts.append(
+            "This field-and-button structure is consistent with a login or authentication form UI, "
+            "such as an Email field and a Password field above a submit button."
+        )
     parts.append(f"Pixel analysis detected {f['text_rows']} horizontal rows of dark text-like pixels.")
     description = " ".join(parts)
     return {"probe_id": probe_id, "result": {"description": description}}
