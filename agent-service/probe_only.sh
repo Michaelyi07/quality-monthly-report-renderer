@@ -37,17 +37,22 @@ if echo "$TR" | grep -q "rate limited"; then
   curl -s -X POST -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/run" | head -c 150; echo
 fi
 
+BASE_TS=$(curl -s -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/status" | "$PY" -c "
+import sys,json
+print((json.load(sys.stdin)['data'].get('latest_probe') or {}).get('created_at',''))")
+echo "baseline latest_probe created_at=$BASE_TS"
+
 for i in 1 2 3 4 5 6; do
   sleep 20
   S=$(curl -s -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/status" | "$PY" -c "
 import sys,json
 d=json.load(sys.stdin)['data']
 lp=d.get('latest_probe') or {}
-if str(lp.get('benchmark_id'))=='__none__': print('wait')
-else: print(lp.get('created_at'), lp.get('overall_score'), lp.get('status'))
+ca=lp.get('created_at','')
+print(('NEW ' if ca>'$BASE_TS' else 'OLD ') + str(lp.get('overall_score')) + ' ' + str(lp.get('status')))
 " 2>/dev/null)
-  echo "t=$((i*20))s latest=$S"
-  case "$S" in *completed*|*failed*) break;; esac
+  echo "t=$((i*20))s $S"
+  case "$S" in NEW*completed*|NEW*failed*) break;; esac
 done
 
 curl -s -H "Authorization: Bearer $KEY" "$BASE/api/v1/capability-probe/status" | "$PY" -c "
