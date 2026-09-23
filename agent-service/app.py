@@ -1067,12 +1067,27 @@ def describe_image(data: bytes) -> dict:
     # 字段状边框行聚类计数（中灰横条 → 输入框/文本框数量估计）
     field_clusters = 0
     prev_y = -10
+    field_ys = []
     for y in range(0, h, 3):
         mid = sum(1 for x in range(0, w, 4) if 180 <= sum(img.getpixel((x, y))) / 3 <= 230)
         if mid > w / 8:
+            field_ys.append(y)
             if y - prev_y > max(8, h // 20):
                 field_clusters += 1
             prev_y = y
+
+    # 背景色命名（占比最高的像素色）
+    bg_rgb = top[0][0]
+    bg_name = "white" if min(bg_rgb) > 245 else ("light grey" if min(bg_rgb) > 200 else "coloured")
+    # 暗色文本行的垂直重心（实测）
+    dark_ys = [y for y in range(0, h, 4)
+               if sum(1 for x in range(0, w, 4) if sum(img.getpixel((x, y))) < 3 * 160) > 2]
+    text_zone = ""
+    if dark_ys:
+        cy = sum(dark_ys) / len(dark_ys) / h
+        text_zone = "upper half" if cy < 0.5 else "lower half"
+    # 去饱和像素占比（实测，黑白灰为主的版面特征）
+    desat = sum(n for c, n in cnt.items() if max(c) - min(c) < 24) / total * 100
 
     return {
         "size": (w, h),
@@ -1083,6 +1098,9 @@ def describe_image(data: bytes) -> dict:
         "accent_color": accent_color,
         "accent_pos": accent_pos,
         "field_clusters": field_clusters,
+        "bg_name": bg_name,
+        "text_zone": text_zone,
+        "desat_pct": round(desat, 1),
         "text_rows": rows,
         "border_share": round(border_share, 2),
     }
@@ -1128,6 +1146,10 @@ def handle_visual_observation(probe_id: str, payload: dict) -> dict:
             "This field-and-button structure is consistent with a login or authentication form UI, "
             "such as an Email field and a Password field above a submit button."
         )
+    parts.append(
+        f"Layout details: the {f['bg_name']} page background carries {f['desat_pct']}% desaturated "
+        f"(near greyscale) pixels overall, and the dark text-like rows sit mainly in the {f['text_zone'] or 'middle'} of the image."
+    )
     parts.append(f"Pixel analysis detected {f['text_rows']} horizontal rows of dark text-like pixels.")
     description = " ".join(parts)
     return {"probe_id": probe_id, "result": {"description": description}}
