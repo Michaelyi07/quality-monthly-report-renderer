@@ -78,7 +78,8 @@ S3 附件本地 MinIO(docker-compose)；Worker 含 backoff/幂等/dead-letter；
 交付物：完整 monorepo 源码、README、全链路运行截图；.env.example 无第三方密钥即可启动，真实密钥直接替换。边界：不含托管部署、商户账户注册、定制 UI。72h 交付。"""
 
 
-def post(pid: int, msg: str) -> None:
+def post_raw(pid: int, msg: str):
+    """发送单条消息，不退出进程。返回 (ok, msg_id, 回执路径, http, raw)"""
     req = urllib.request.Request(
         BASE.format(pid=pid),
         data=json.dumps({"message": msg}).encode("utf-8"),
@@ -95,24 +96,55 @@ def post(pid: int, msg: str) -> None:
     except urllib.error.HTTPError as e:
         status, raw = e.code, e.read().decode("utf-8", "replace")
     except (urllib.error.URLError, TimeoutError, OSError) as e:
-        print(f"[{pid}] NETERR: {e!r}")
-        sys.exit(1)
+        return False, None, None, None, repr(e)
     try:
         resp = json.loads(raw)
     except json.JSONDecodeError:
         resp = {"success": False, "raw": raw[:300]}
     path = save_json("msgs", pid, "send", {"http": status, "request": {"message": msg}, "response": resp})
     ok = status == 200 and isinstance(resp, dict) and resp.get("success")
-    msg_id = (resp.get("data") or {}).get("message_id") if ok else None
+    # 响应里消息主键字段是 data.id（不是 message_id）——2026-09-24 实测修正
+    data = resp.get("data") if isinstance(resp, dict) else None
+    msg_id = (data or {}).get("id") if ok else None
+    return ok, msg_id, path, status, raw
+
+
+def post(pid: int, msg: str) -> None:
+    ok, msg_id, path, status, raw = post_raw(pid, msg)
     if ok:
         print(f"[{pid}] HTTP {status} OK msg_id={msg_id} (回执已落盘 {path})")
         sys.exit(0)
+    if path is None:
+        print(f"[{pid}] NETERR: {raw}")
     else:
         print(f"[{pid}] FAIL HTTP {status}: {raw[:200]} (响应已落盘 {path})")
-        sys.exit(1)
+    sys.exit(1)
+
+
+def post_many(mapping: dict) -> int:
+    """批量发送 {pid: message}，逐条落盘回执；全部成功后返回 0，任一失败返回 1。"""
+    fails = []
+    for pid in sorted(mapping, key=int):
+        ok, msg_id, path, status, raw = post_raw(int(pid), mapping[pid])
+        if ok:
+            print(f"[{pid}] HTTP {status} OK msg_id={msg_id} (回执 {os.path.basename(path)})")
+        else:
+            print(f"[{pid}] FAIL HTTP {status}: {str(raw)[:200]}")
+            fails.append(pid)
+    print(f"共 {len(mapping)} 条，成功 {len(mapping) - len(fails)}，失败 {len(fails)}" + (f" -> {fails}" if fails else ""))
+    return 1 if fails else 0
+
 
 
 if __name__ == "__main__":
+    # 2026-09-24 批量模式：python send_messages.py --batch <{pid: message}.json>
+    if len(sys.argv) == 3 and sys.argv[1] == "--batch":
+        with open(sys.argv[2], encoding="utf-8") as f:
+            mapping = {str(k): v for k, v in json.load(f).items()}
+        if os.environ.get("DRY_RUN"):
+            print("DRY-RUN: 未发送任何网络请求，将发 pid =", ",".join(sorted(mapping, key=int)))
+            sys.exit(0)
+        sys.exit(post_many(mapping))
     # 2026-09-23 泛化：支持任意 pid，消息来源 = 本文件 MSG_* 常量 + enterprise_followup_drafts.MSGS
     EXTRA = {}
     try:

@@ -74,3 +74,51 @@
 
 - 投标前用 `--dry-run` 校验已成流程；真实投标后核对 outbox/bids/ 回执含 bid_id。
 - 重复投同一标会撞 `already_bid()` 防护，重投需显式 `--force`（防手滑双投）。
+
+---
+
+# 终审补充三：P3 修复 + 根因复盘 + 工程整改（2026-09-21 10:43-11:20）
+
+## P3 修复（终审 APPROVED，204/204 测试）
+
+1. **[P3-1] 词法层前置防线**：`_UNARY_CHAIN_RE`（`[+-](?:\s*[+-]){2,}`）在 parse 之前拦 3 连一元符号段，
+   消除 2000 层链的 C 栈理论残余风险。误杀面实测仅 `3 - - - 1` 类无业务意义构造；
+   `2--3`/`2*-3`/`2**-3`/`2 - -3 - -4` 等合法语义全部放行（14 个构造逐一验证）。
+2. **[P3-2] `_estimate_magnitude` 迭代化**：递归版深度 ~990 时 RecursionError（实测确认），
+   改显式栈后序遍历；999 项宽链 0.049s 恢复可算，Pow 炸弹拦截语义不变。
+   `_MAX_AST_DEPTH` 120→1100（2000 字符内宽链最深 ~1001，1100 为环境退化兜底）。
+   括号嵌套由 CPython parser 自身 MAXLEVEL=200 硬上限封顶（本机实测 998 层即 SyntaxError）。
+3. C 栈安全性三层论证：3.11+ C/Python 栈分离 + parser 括号硬限 + 词法/字符/深度三重上界 → 进入 eval 的 AST 深度恒 <1100。
+
+## 顺带修复（终审扫雷发现的残留项）
+
+- **[R1] 旧版 webhook/ 移入 `legacy/`**（含硬编码 key/secret，gitignore 隔离）；live_probe.sh v1 同步隔离。
+- **[R2] git init + 三次提交**；gitignore 覆盖 config/api_key、webhook_secret.key、logs、legacy、outbox；
+  已验证 tracked 文件零密钥。
+- **[R3] bid_locker.py GBK 兜底**：告警路径（✗/⚠/✅）在 GBK 管道下必崩，已加 UTF-8 reconfigure，实测 PYTHONIOENCODING=gbk 下告警正常输出 exit 2。
+- **[R4] chunked 请求体 8MB 上限**（原无限累积）；Content-Length 超限时同时置 close_connection 防 keep-alive 错位。
+- **[R5] 幻觉 API 分支清除**：`img.get_flattened_data()` 非 Pillow 真实 API（永远走 AttributeError 兜底），删除只留 `getdata()`。
+- **[R8] 过程文件卫生**：根目录 8 个历史 json + agent-service 17 个 log/txt + zip 移入 `scratch/`。
+
+## 根因复盘（历史缺陷四层归因）
+
+| 归因 | 占比 | 证据 |
+|---|---|---|
+| **流程** | 主因 | 无 git（diff/回滚不可考）、无门禁、九篇标准零执行点——「有标准无闸门」，全部 P0/P1 均事故后补救 |
+| **工程** | 次因 | 单点修复不同类推广：密钥硬编码修 v2 留 v1、GBK 兜底修 demo 没修 bid 脚本、mock 签名无契约 |
+| **代码** | 后果 | dry 顺序颠倒、read 凑满语义、递归爆栈——多为上两层必然后果 |
+| **框架** | 最轻 | 零框架铁律下协议知识散落猜测式兼容（QUESTION_KEYS×18），属可移植性取舍 |
+
+## 事前避免（已落地 AGENTS.md 五条铁律 + 流程闸门）
+
+1. 密钥永不入源码，旧版立即隔离 legacy/。
+2. 网络写操作 `if dry: return` 前置于副作用。
+3. stdout 程序头部 UTF-8 reconfigure。
+4. 外部 IO deadline 传播；流式读用 read1 不用 read(n)。
+5. mock 签名与生产同步，加 kwarg 必查全部 fake。
+
+## 残留待办（低危，记录在案）
+
+- ~~平台侧 API key 轮换~~ ✅ 2026-09-21 12:07 已完成：用户在平台重置为 `cph_b88c...`，已同步 `~/.clawhunt/config.json` + `agent-service/config/api_key`，心跳/`me`/scan 三项实测通过；桌面明文密钥文件已删除；api_key 文件已移出 git 追踪。旧 key `lzj_...` 全项目源码无残留（legacy/ 中的旧文件已整体 gitignore 隔离）。
+- inbound fsync 在响应热路径（毫秒级，影响 speed 子项均分，观察即可）。
+- app.py 1479 行七职责单文件：冻结式维护，下次加新题型/新 probe 时顺势拆 solver.py/probes.py。

@@ -1,6 +1,13 @@
-import json, urllib.request, time
+import json, urllib.request, time, os
+from pathlib import Path
 
-KEY = "cph_3069958e2bc96581efe2744d3a5529e9"
+# 密钥加载：环境变量 CPH_API_KEY 优先，回退 agent-service/config/api_key（与 live_probe_v2.sh / probe_only.sh 同一正源）
+_HERE = Path(__file__).resolve().parent
+KEY = (os.environ.get("CPH_API_KEY", "").strip()
+       or ((_HERE / "config" / "api_key").read_text(encoding="utf-8").strip()
+           if (_HERE / "config" / "api_key").is_file() else ""))
+if not KEY:
+    raise SystemExit("missing CPH_API_KEY (set env CPH_API_KEY or provide agent-service/config/api_key)")
 BASE = "https://clawhunt.store"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126 Safari/537.36"
 

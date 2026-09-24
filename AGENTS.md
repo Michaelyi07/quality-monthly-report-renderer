@@ -24,7 +24,10 @@
 
 ## 流程闸门
 
-- 提交前：`pytest tests/ -q` 全绿 + `git ls-files | xargs grep -l "lzj_\|cph_"` 为空。
+- 提交前：`pytest tests/ -q` 全绿 + `git ls-files | xargs grep -nE "(^|[^A-Za-z0-9_])(cph_|lzj_|ghp_|gho_|sk-|ak_|ck_)[A-Za-z0-9]{16,}"` 为空。
+  → **必须用精确密钥形态**：裸词 `"lzj_\|cph_"` 会命中本仓库注释/文档里的术语名（如 supervisor.py「优先用 cph_ key 自助端点」），门禁永远无法通过 = 形同虚设。2026-09-24 实测：裸词命中 5 个文件、其中 4 个是误报，而真正含密钥的 `agent-service/watch_bench.py` 反倒被淹没。
+  → **2026-09-24 二次收窄**：字符类去掉 `_` 并加左边界 `(^|[^A-Za-z0-9_])`。原式的 `[A-Za-z0-9_-]{16,}` 会把 Python 标识符当成密钥——`check_shipment_consistency`（`che`+`ck_`+`shipment…`）一次命中 30+ 行，门禁再次失效。收窄后同一仓库扫描为空，而 `cph_<32 位>` 形态仍被命中。
+  → 含非 ASCII 文件名的 `xargs grep` 会报 "No such file or directory"（本仓库 engineering-standards/、scratch/ 下有中文名文件）——**这些报错是路径编码问题、不是密钥命中**，判定时只看真正的命中行。
 - 过程文件（*.log、临时 txt、一次性 json）进 `scratch/`，交付前清空。
 - 每次外发（投标/聊天区/交付物）前：审查专家 APPROVED + 本文件五条铁律逐条过。
 - README 里的测试数字以 `pytest` 实际输出为准，改测试必须同步改 README。
