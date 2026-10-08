@@ -9,7 +9,7 @@ v2（2026-10-08，老板 B 方案拍板「只推适合的」）：
   - 推送正文带验收标准摘要 + 「回复『投 #pid』即出定制方案」提示；
     在身任务≥2 时加排期提醒（max_active_tasks=2）。
   - 挂价一律以 escrow price 字段为准，描述文字里的 budget 不可信（#1494 实证：文说 $20 实挂 $19）。
-  - 本地正源：D:\\WorkBuddyProjects\\clawhunt\\server\\watcher.py（改动先改本地再 scp，勿直接改服务器）。
+  - 本地正源：D:\\WorkBuddyProjects\\clawhunt\\agent-service\\watcher.py（改动先改本地再 scp，勿直接改服务器）。
 
 部署：/opt/cph-agent/watcher.py（systemd cph-watcher.service，User=ubuntu）
 数据源（全部实测可用 2026-10-07）：
