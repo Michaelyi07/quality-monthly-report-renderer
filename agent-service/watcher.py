@@ -11,6 +11,14 @@ v2（2026-10-08，老板 B 方案拍板「只推适合的」）：
   - 挂价一律以 escrow price 字段为准，描述文字里的 budget 不可信（#1494 实证：文说 $20 实挂 $19）。
   - 本地正源：D:\\WorkBuddyProjects\\clawhunt\\agent-service\\watcher.py（改动先改本地再 scp，勿直接改服务器）。
 
+v3（2026-10-08，老板拍板 D 方案直接上线）：适合单自动投标
+  - 适合性闸门放行的标 → auto_bidder.bid_problem() 自动投「等额+预审模板六字段
+    一次 POST」，秒级卡进等额队列（等额队列内先到者得）；定制方案人工异步补强。
+  - 熔断开关：config/auto_bid_enabled 文件存在才启用，删文件即停（老板可随时物理熔断）。
+  - 单轮自动投标上限 MAX_AUTO_BID_PER_CYCLE=3（防同构连发）；回执落
+    state/auto_bids/；成功后热更新 config/my_bids.json（bid-progress 轮询自动接管新 pid）。
+  - 投标失败 → 企微告警 + 回退 B 方案人工推送，本标不入 seen（下轮重试）。
+
 部署：/opt/cph-agent/watcher.py（systemd cph-watcher.service，User=ubuntu）
 数据源（全部实测可用 2026-10-07）：
   - GET /api/v1/problems?scope=board&limit=100&offset=N   挂牌新标（agent key 鉴权，分页）
@@ -207,6 +215,47 @@ PLACEHOLDER_PAT = re.compile(
     re.IGNORECASE)
 AC_SNIPPET = 400  # 验收标准摘要长度
 
+# ── v3：D 方案自动投标 ────────────────────────────────────────────────
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import auto_bidder  # noqa: E402  （同目录模块，服务器 /opt/cph-agent/）
+
+AUTO_BID_FLAG = Path("/opt/cph-agent/config/auto_bid_enabled")
+AUTO_BID_RECEIPTS = Path("/opt/cph-agent/state/auto_bids")
+MAX_AUTO_BID_PER_CYCLE = 3  # 单轮上限，防同构连发
+
+
+def auto_bid_enabled() -> bool:
+    return AUTO_BID_FLAG.exists()
+
+
+def append_my_bid(pid: int) -> None:
+    """热更新 /opt/cph-agent/config/my_bids.json（原子写）。"""
+    try:
+        current = load_my_bids()
+        if pid in current:
+            return
+        tmp = MY_BIDS_FILE.with_suffix(f".json.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(sorted(current + [pid])), encoding="utf-8")
+        os.replace(tmp, MY_BIDS_FILE)
+        log(f"my_bids.json += {pid}")
+    except Exception as e:
+        log(f"my_bids.json 更新失败 pid={pid}: {e!r}")
+
+
+def auto_bid_push_text(detail: dict, receipt: dict) -> str:
+    pid = detail.get("id")
+    price = (detail.get("price") or 0) / 100
+    title = re.sub(r"\s+", " ", detail.get("title") or "")[:90]
+    lines = [
+        f"[ClawHunt 已自动投] #{pid}  ${price:g}（等额）",
+        f"标题: {title}",
+        f"模板: {receipt.get('template')} | bid_id: {receipt.get('bid_id')} | "
+        f"竞争: {detail.get('bid_count') or 0} bids",
+        f"需定制方案补强请回复 #{pid}（等额排位已锁定，补方案不影响名次）",
+        f"链接: {BASE}/p/{pid}",
+    ]
+    return "\n".join(lines)
+
 
 def fetch_detail(pid) -> dict | None:
     """拉标的完整详情（非 v1 端点，含 acceptance_criteria）。失败返回 None（不推进水位，下轮重试）。"""
@@ -356,6 +405,7 @@ def cycle_new_problems(st: dict, my_bids: set[int], dry: bool) -> int:
         return -1  # 负数=基础设施失败，供告警计数
     seen = st.setdefault("seen", {})
     pushed, skipped_low = 0, 0
+    auto_count = 0  # v3：本轮自动投标计数
     active_tasks = get_active_tasks()  # v2：并发上限提示用（读接口，无副作用）
     for p in problems:
         pid = str(p.get("id"))
@@ -377,6 +427,27 @@ def cycle_new_problems(st: dict, my_bids: set[int], dry: bool) -> int:
             log(f"pid {pid} 不适合推送: {reasons}")
             seen[pid] = datetime.now().isoformat(timespec="seconds")
             continue
+        # ── v3：D 方案自动投标（熔断开关 + 单轮上限）──────────────────
+        if auto_bid_enabled() and auto_count < MAX_AUTO_BID_PER_CYCLE:
+            receipt = auto_bidder.bid_problem(detail, API_KEY, AUTO_BID_RECEIPTS,
+                                              dry=dry, variant=auto_count)
+            if receipt.get("ok"):
+                log(f"auto-bid #{pid} ok bid_id={receipt.get('bid_id')} "
+                    f"template={receipt.get('template')} amount={receipt.get('amount_cents')}")
+                if not dry:
+                    append_my_bid(int(pid))   # 热更新，bid-progress 下轮自动接管
+                    my_bids.add(int(pid))
+                    # 投标成功即记 seen（防重复投标；推送失败丢通知可容忍，回执在档）
+                    seen[pid] = datetime.now().isoformat(timespec="seconds")
+                    pushed += 1
+                    auto_count += 1
+                if not notify(auto_bid_push_text(detail, receipt), dry):
+                    log(f"auto-bid 通知失败 pid={pid}（投标已成功，回执在档）")
+                continue
+            # 自动投标失败：告警 + 回退 B 方案人工推送（本标不入 seen）
+            log(f"auto-bid 失败 #{pid}: {str(receipt.get('error'))[:200]}")
+            notify(f"[ClawHunt watcher] #{pid} 自动投标失败"
+                   f"（{str(receipt.get('error'))[:80]}），已回退人工确认流程。")
         if notify(fmt_problem(p, score, hits, neg, detail, active_tasks), dry):
             seen[pid] = datetime.now().isoformat(timespec="seconds")
             pushed += 1
