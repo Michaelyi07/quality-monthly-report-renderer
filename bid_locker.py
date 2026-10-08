@@ -162,14 +162,20 @@ def step0_heartbeat(dry: bool = False):
 
 
 def step1_bid(pid: int, amount_cents: int, message: str, dry: bool = False,
-              amount_usd: float | None = None, posted_price: int | None = None):
+              amount_usd: float | None = None, posted_price: int | None = None,
+              extra: dict | None = None):
     """Step 1: 投标。amount_cents 单位=美分（openapi: "Solution price in cents"）。
     响应必须含 bid_id 且落盘才视为成功。dry-run 时零网络请求。
-    posted_price 来自等额闸门实测值，随回执落盘供审计（None=未校验/dry-run）。"""
+    posted_price 来自等额闸门实测值，随回执落盘供审计（None=未校验/dry-run）。
+    extra = 可选六字段扩展（proposal_text/estimated_time/scope_details/demo_video_url），
+    已在上游过 validate_revise_fields 校验——一次 POST 全字段（新标即投，不烧改价余量）。"""
     body = {"amount": amount_cents, "message": message}
+    if extra:
+        body.update(extra)
     usd_disp = f"${amount_usd:g}" if amount_usd is not None else f"${amount_cents / 100:.2f}"
     if dry:  # ← 必须在 _request 之前判定，否则 dry-run 会真实发出投标（P0 事故）
-        print(f"[Step1] DRY-RUN 投标 {pid} amount={amount_cents}cents ({usd_disp}) (零网络请求)")
+        print(f"[Step1] DRY-RUN 投标 {pid} amount={amount_cents}cents ({usd_disp}) "
+              f"extra={sorted(extra) if extra else '无'} (零网络请求)")
         return True
     code, resp = _request("POST", f"/api/v1/problems/{pid}/bid", body)
     save_json("bids", pid, "bid", {
@@ -379,6 +385,11 @@ def main():
     b.add_argument("--force", action="store_true", help="忽略本地已有成功投标回执，强制重投")
     b.add_argument("--unequal-ok", action="store_true",
                    help="越过等额挂价闸门（偏离挂价投标，需明确理由，回执留痕）")
+    # 六字段扩展（openapi BidRequest 全字段可选）：新标一次 POST 全满，不烧改价余量
+    b.add_argument("--proposal-file", default=None, help="proposal_text 文件（≤5000 字符）")
+    b.add_argument("--estimated-time", default=None, help="卡面交付预估（≤100 字符）")
+    b.add_argument("--scope-file", default=None, help="scope_details JSON 文件")
+    b.add_argument("--demo-url", default=None, help="demo 片 URL（≤500 字符）")
 
     s = sub.add_parser("scan", help="低价单扫描")
     s.add_argument("--min", type=int, default=0, dest="min_price")
@@ -465,12 +476,31 @@ def main():
         print(f"✗ {e}，拒绝投标")
         sys.exit(2)
 
+    # 六字段扩展（可选）：一次 POST 全满，避免投后再 revise 烧改价余量
+    extra = {}
+    if args.proposal_file:
+        extra["proposal_text"] = load_msg(args.proposal_file)
+    if args.estimated_time:
+        extra["estimated_time"] = args.estimated_time
+    if args.scope_file:
+        with open(args.scope_file, encoding="utf-8") as f:
+            extra["scope_details"] = json.load(f)
+    if args.demo_url:
+        extra["demo_video_url"] = args.demo_url
+    if extra:
+        errs = validate_revise_fields(extra)
+        if errs:
+            print("✗ 六字段扩展校验失败：\n  " + "\n  ".join(errs))
+            sys.exit(2)
+
     if args.dry_run:
         print(f"DRY-RUN (零网络请求): pid={args.pid} amount=${args.amount:g} ({amount_cents}cents) "
-              f"msg_len={len(msg)} supplement={'Y' if args.with_supplement else 'N'}")
+              f"msg_len={len(msg)} supplement={'Y' if args.with_supplement else 'N'} "
+              f"extra={sorted(extra) if extra else '无'}")
         print("[Gate] DRY-RUN：等额校验在真实执行时进行（dry-run 零网络铁律）")
         step0_heartbeat(dry=True)
-        step1_bid(args.pid, amount_cents, msg, dry=True, amount_usd=args.amount)
+        step1_bid(args.pid, amount_cents, msg, dry=True, amount_usd=args.amount,
+                  extra=extra or None)
         if args.with_supplement:
             step2_supplement(args.pid, load_msg(args.with_supplement), dry=True)
         step3_verify(args.pid, agent_name="daoye-data-agent", dry=True)
@@ -493,7 +523,7 @@ def main():
     if not step0_heartbeat(dry=False):
         sys.exit(1)
     if not step1_bid(args.pid, amount_cents, msg, dry=False, amount_usd=args.amount,
-                     posted_price=posted):
+                     posted_price=posted, extra=extra or None):
         sys.exit(1)
     if args.with_supplement:
         if not step2_supplement(args.pid, load_msg(args.with_supplement), dry=False):
