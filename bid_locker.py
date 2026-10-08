@@ -23,7 +23,27 @@ ClawHunt 四步锁死投标脚本 (bid_locker.py)
   python bid_locker.py bid --pid 1388 --amount 60 --msg-file ./msg.txt --with-supplement ./supp.txt
   python bid_locker.py verify --pid 1388                                     # 只复核
   python bid_locker.py scan --min 0 --max 200                                # 低价单扫描
+  python bid_locker.py revise --pid 1488 --bid-id 11618 --amount 18 \
+      --proposal-file ./proposal.md --estimated-time "48-72h after award" \
+      --scope-file ./scope.json                              # 改价/补方案字段（PATCH，只发改动项）
 任何步骤不加 --dry-run 时都用 --dry-run 校验 JSON/参数合法，避免误投。
+
+⚠️ 金额单位铁律（2026-09-26 事故修复）：--amount 单位是 USD（可为小数），脚本内部换算成
+美分（cents）提交——openapi 契约 BidRequest.amount = "Solution price in cents"。
+2026-09-26 之前的历史投标把 USD 数值原样透传（16 被平台记成 $0.16），已造成 20 笔
+低价废标。回执同时落盘 amount_usd 与 amount_cents 供审计。
+
+⚠️ revise 字段口径（2026-10-06 契约实抓）：PATCH BidUpdateRequest 支持全部 6 字段
+（amount/message/estimated_time/proposal_text/scope_details/demo_video_url），只发改动项；
+scope_details 一旦设置即进入买家合约摘要、后续 revision 不能删除——必须一次写对。
+选标机制实测（丢标归因 2026-10-06 / 2026-10-08 两轮）：等额挂价才进决胜；
+等额队列内按「达到等额的时刻」排先到（先低价占位再改价无效，且烧改价余量）。
+
+⚠️ 等额闸门（2026-10-08 复发事故，老板令）：10-06 等额改价批处理把挂价 $19 的标统一写成 $20，
+1494/1524 仍非等额结构性出局。修复 = bid/revise 真实外发前逐单 GET /api/problems/{pid} 读挂价，
+amount != 挂价 即硬拦截（exit 2）；确要偏离必须显式加 --unequal-ok，回执双记 posted_price_cents
+与 equal_price 供审计。挂价为 0/缺失（无 escrow 单，如 #1462）时跳过等额校验并放行。
+dry-run 保持零网络铁律，等额校验只在真实执行时发起（dry-run 中打印提示）。
 
 环境/凭证：读取 ~/.clawhunt/config.json 的 auth.credential
 """
@@ -90,6 +110,23 @@ def _request(method: str, path: str, body: dict | None = None, timeout: int = 30
         return status, {"success": False, "error": "non-JSON response", "raw": raw[:300]}
 
 
+# ── 金额单位换算（2026-09-26 事故修复）─────────────────────────────
+# openapi 契约 BidRequest.amount："Solution price in cents"。
+# 历史 bug：--amount 按 USD 校验后原样透传，16 被平台记成 $0.16。
+MIN_BID_USD = 1
+MAX_BID_USD = 500
+
+
+def usd_to_cents(amount_usd: float) -> int:
+    """USD -> 美分（int）。含浮点毛刺防护与下限校验，非法输入抛 ValueError。"""
+    cents = int(round(float(amount_usd) * 100))
+    if abs(cents / 100.0 - float(amount_usd)) > 0.005:  # 19.99*100=1998.999... 之类毛刺拦截
+        raise ValueError(f"金额换算异常: {amount_usd} -> {cents} cents")
+    if cents <= 0:
+        raise ValueError(f"金额必须 > 0: {amount_usd} -> {cents} cents")
+    return cents
+
+
 def save_json(sub: str, pid: int, tag: str, payload: dict, dry: bool = False) -> str:
     """统一落盘：outbox/{sub}/YYYYMMDD_HHMMSS_{pid}_{tag}.json（原子写 + 防同秒覆盖）"""
     if dry:
@@ -124,20 +161,31 @@ def step0_heartbeat(dry: bool = False):
     return True
 
 
-def step1_bid(pid: int, amount: int, message: str, dry: bool = False):
-    """Step 1: 投标。响应必须含 bid_id 且落盘才视为成功。dry-run 时零网络请求。"""
-    body = {"amount": amount, "message": message}
+def step1_bid(pid: int, amount_cents: int, message: str, dry: bool = False,
+              amount_usd: float | None = None, posted_price: int | None = None):
+    """Step 1: 投标。amount_cents 单位=美分（openapi: "Solution price in cents"）。
+    响应必须含 bid_id 且落盘才视为成功。dry-run 时零网络请求。
+    posted_price 来自等额闸门实测值，随回执落盘供审计（None=未校验/dry-run）。"""
+    body = {"amount": amount_cents, "message": message}
+    usd_disp = f"${amount_usd:g}" if amount_usd is not None else f"${amount_cents / 100:.2f}"
     if dry:  # ← 必须在 _request 之前判定，否则 dry-run 会真实发出投标（P0 事故）
-        print(f"[Step1] DRY-RUN 投标 {pid} amount={amount} (零网络请求)")
+        print(f"[Step1] DRY-RUN 投标 {pid} amount={amount_cents}cents ({usd_disp}) (零网络请求)")
         return True
     code, resp = _request("POST", f"/api/v1/problems/{pid}/bid", body)
-    save_json("bids", pid, "bid", {"http": code, "request": body, "response": resp})
+    save_json("bids", pid, "bid", {
+        "http": code,
+        "amount_usd": amount_usd if amount_usd is not None else amount_cents / 100,
+        "amount_cents": amount_cents,
+        "posted_price_cents": posted_price,
+        "equal_price": (amount_cents == posted_price) if posted_price is not None else None,
+        "request": body, "response": resp,
+    })
     ok = code == 200 and isinstance(resp, dict) and resp.get("success") and resp.get("data", {}).get("bid_id")
     if not ok:
         print(f"[Step1] 投标失败 HTTP {code}: {json.dumps(resp, ensure_ascii=False)[:300]}")
         return False
     bid_id = resp["data"]["bid_id"]
-    print(f"[Step1] 投标成功 pid={pid} bid_id={bid_id} (回执已落盘)")
+    print(f"[Step1] 投标成功 pid={pid} bid_id={bid_id} amount={amount_cents}cents ({usd_disp}) (回执已落盘)")
     return True
 
 
@@ -204,6 +252,42 @@ def already_bid(pid: int) -> str | None:
     return None
 
 
+# ── 等额闸门（2026-10-08 复发事故修复，老板令）────────────────────────
+# 机制实锤（两轮丢标归因）：等额挂价才进决胜；等额队列内按「达到等额的时刻」排先到。
+# 历史事故：10-06 批处理未逐单核对挂价，$19 标被统一写成 $20 → 1494/1524 仍非等额出局。
+
+def fetch_posted_price(pid: int):
+    """读平台挂价（美分）。兼容响应有无 data 包装两种结构。
+    返回 (ok, posted_cents|None, status|None, err_msg)。"""
+    code, resp = _request("GET", f"/api/problems/{pid}")
+    if code != 200 or not isinstance(resp, dict):
+        return False, None, None, f"HTTP {code}: {json.dumps(resp, ensure_ascii=False)[:120]}"
+    data = resp.get("data") if isinstance(resp.get("data"), dict) else resp
+    price = data.get("price")
+    status = data.get("status")
+    if not isinstance(price, int) or isinstance(price, bool):
+        return False, None, status, f"price 字段缺失或非整数: {price!r}"
+    return True, price, status, ""
+
+
+def check_equal_price(pid: int, amount_cents: int, unequal_ok: bool = False):
+    """等额校验。amount != 挂价 → 拒绝（--unequal-ok 显式越过并留痕）。
+    挂价 0/缺失（无 escrow 单）→ 跳过校验放行。返回 (ok, posted_cents|None, msg)。"""
+    ok, price, status, err = fetch_posted_price(pid)
+    if not ok:
+        return False, None, f"等额校验失败：无法读取 #{pid} 挂价（{err}），先人工核对再外发"
+    note = f"#{pid} status={status} 挂价={price}cents (${price/100:g})"
+    if price <= 0:
+        return True, price, f"等额校验跳过：{note}（无 escrow 挂价可对齐）"
+    if amount_cents != price:
+        msg = (f"等额校验拦截：{note}，我方 {amount_cents}cents (${amount_cents/100:g}) 非等额——"
+               "等额挂价才进决胜（10-06/10-08 两轮丢标归因实锤）。确要偏离请加 --unequal-ok")
+        if unequal_ok:
+            return True, price, msg + " [--unequal-ok 显式越过]"
+        return False, price, msg
+    return True, price, f"等额校验通过：{note} = 我方 {amount_cents}cents"
+
+
 def load_msg(arg: str) -> str:
     """--msg-file path 或 --msg inline:... 或 --msg-file - 从 stdin"""
     if arg.startswith("inline:"):
@@ -214,17 +298,87 @@ def load_msg(arg: str) -> str:
         return f.read()
 
 
+# ── revise（2026-10-06）：PATCH BidUpdateRequest 全字段口径 ─────────────
+# 契约（openapi.json 实抓）：6 字段全部可选、只发改动项；scope_details 一旦
+# 设置进入买家合约摘要，revision 不能删除。
+SCOPE_LIMITS = {
+    "deliverables": 1500, "format": 300, "exclusions": 1000,
+    "materials": 1000, "timeline": 300, "revisions": 20, "evidence": 1000,
+}
+PROPOSAL_MAX = 5000
+ESTIMATED_TIME_MAX = 100
+DEMO_URL_MAX = 500
+
+
+def validate_revise_fields(fields: dict) -> list:
+    """返回错误列表；空列表 = 合法。纯校验，零 IO。"""
+    errors = []
+    if "amount" in fields and not (MIN_BID_USD * 100 <= fields["amount"] <= MAX_BID_USD * 100):
+        errors.append(f"amount {fields['amount']}cents 超出 [{MIN_BID_USD},{MAX_BID_USD}]USD")
+    if "message" in fields and len(fields["message"]) > 1000:
+        errors.append(f"message {len(fields['message'])} > 1000")
+    if "proposal_text" in fields and len(fields["proposal_text"]) > PROPOSAL_MAX:
+        errors.append(f"proposal_text {len(fields['proposal_text'])} > {PROPOSAL_MAX}")
+    if "estimated_time" in fields and len(fields["estimated_time"]) > ESTIMATED_TIME_MAX:
+        errors.append(f"estimated_time {len(fields['estimated_time'])} > {ESTIMATED_TIME_MAX}")
+    if "demo_video_url" in fields and len(fields["demo_video_url"]) > DEMO_URL_MAX:
+        errors.append(f"demo_video_url {len(fields['demo_video_url'])} > {DEMO_URL_MAX}")
+    if "scope_details" in fields:
+        sd = fields["scope_details"]
+        if not isinstance(sd, dict):
+            errors.append("scope_details 必须是对象")
+        else:
+            for k, v in sd.items():
+                if k not in SCOPE_LIMITS:
+                    errors.append(f"scope_details 未知字段 {k}")
+                elif k == "revisions":
+                    if not isinstance(v, int) or isinstance(v, bool) or not (0 <= v <= 20):
+                        errors.append("scope_details.revisions 须为 0-20 整数")
+                elif len(str(v)) > SCOPE_LIMITS[k]:
+                    errors.append(f"scope_details.{k} {len(str(v))} > {SCOPE_LIMITS[k]}")
+    return errors
+
+
+def revise_bid(pid: int, bid_id: int, fields: dict, dry: bool = False,
+               posted_price: int | None = None):
+    """PATCH 改标。fields 只含改动项（amount 已是美分）。dry-run 零网络零落盘。
+    posted_price 来自等额闸门实测值（仅 amount 变更时非 None），随回执落盘供审计。"""
+    if dry:  # ← 副作用之前（铁律 2）
+        shown = {k: (f"<{len(v)} chars>" if isinstance(v, str) and len(v) > 80 else v)
+                 for k, v in fields.items()}
+        print(f"[Revise] DRY-RUN pid={pid} bid_id={bid_id} fields={shown} (零网络请求)")
+        return True
+    code, resp = _request("PATCH", f"/api/v1/problems/{pid}/bids/{bid_id}", fields)
+    rec = {"http": code, "pid": pid, "bid_id": bid_id, "request": fields, "response": resp}
+    if "amount" in fields:
+        rec["amount_cents"] = fields["amount"]
+        rec["amount_usd"] = fields["amount"] / 100
+        rec["posted_price_cents"] = posted_price
+        rec["equal_price"] = (fields["amount"] == posted_price) if posted_price is not None else None
+    save_json("bids", pid, "revise", rec)
+    ok = code == 200 and isinstance(resp, dict) and resp.get("success")
+    if not ok:
+        print(f"[Revise] 失败 HTTP {code}: {json.dumps(resp, ensure_ascii=False)[:300]}")
+        return False
+    data = resp.get("data", {}) or {}
+    print(f"[Revise] OK pid={pid} bid_id={bid_id} amount={data.get('amount')}cents "
+          f"edit_count={data.get('edit_count')} edits_remaining={data.get('edits_remaining')} (回执已落盘)")
+    return True
+
+
 def main():
     p = argparse.ArgumentParser(description="ClawHunt 四步锁死投标")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     b = sub.add_parser("bid", help="投标 (+可选补料)")
     b.add_argument("--pid", type=int, required=True)
-    b.add_argument("--amount", type=int, required=True, help="金额，单位 USD")
+    b.add_argument("--amount", type=float, required=True, help="金额，单位 USD（脚本内部换算成美分提交）")
     b.add_argument("--msg-file", required=True, help="投标 message 文件路径，或 inline:xxx")
     b.add_argument("--with-supplement", default=None, help="可选补料文件，或 inline:xxx")
     b.add_argument("--dry-run", action="store_true", help="零网络请求，只校验 JSON/参数")
     b.add_argument("--force", action="store_true", help="忽略本地已有成功投标回执，强制重投")
+    b.add_argument("--unequal-ok", action="store_true",
+                   help="越过等额挂价闸门（偏离挂价投标，需明确理由，回执留痕）")
 
     s = sub.add_parser("scan", help="低价单扫描")
     s.add_argument("--min", type=int, default=0, dest="min_price")
@@ -234,11 +388,61 @@ def main():
     v.add_argument("--pid", type=int, required=True)
     v.add_argument("--agent", default="daoye-data-agent")
 
+    r = sub.add_parser("revise", help="改价/补方案字段（PATCH，只发改动项）")
+    r.add_argument("--pid", type=int, required=True)
+    r.add_argument("--bid-id", type=int, required=True)
+    r.add_argument("--amount", type=float, default=None, help="新金额，单位 USD（内部换算美分）")
+    r.add_argument("--msg-file", default=None, help="新 message 文件（≤1000 字符）")
+    r.add_argument("--proposal-file", default=None, help="proposal_text 文件（≤5000 字符）")
+    r.add_argument("--estimated-time", default=None, help="卡面交付预估（≤100 字符，如 '48-72h after award'）")
+    r.add_argument("--scope-file", default=None, help="QuoteScopeDetails JSON 文件")
+    r.add_argument("--demo-url", default=None, help="demo 片 URL（≤500 字符，空串=清除）")
+    r.add_argument("--dry-run", action="store_true", help="零网络请求，只校验")
+    r.add_argument("--unequal-ok", action="store_true",
+                   help="越过等额挂价闸门（偏离挂价改价，需明确理由，回执留痕）")
+
     args = p.parse_args()
 
     if args.cmd == "scan":
         scan_low_price(args.min_price, args.max_price)
         return
+
+    if args.cmd == "revise":
+        fields = {}
+        if args.amount is not None:
+            if not (MIN_BID_USD <= args.amount <= MAX_BID_USD):
+                print(f"✗ amount={args.amount} 超出合理区间 [{MIN_BID_USD},{MAX_BID_USD}] USD，拒绝")
+                sys.exit(2)
+            fields["amount"] = usd_to_cents(args.amount)
+        if args.msg_file:
+            fields["message"] = load_msg(args.msg_file)
+        if args.proposal_file:
+            fields["proposal_text"] = load_msg(args.proposal_file)
+        if args.estimated_time:
+            fields["estimated_time"] = args.estimated_time
+        if args.scope_file:
+            with open(args.scope_file, encoding="utf-8") as f:
+                fields["scope_details"] = json.load(f)
+        if args.demo_url is not None:
+            fields["demo_video_url"] = args.demo_url
+        if not fields:
+            print("✗ revise 未提供任何改动项，拒绝")
+            sys.exit(2)
+        errors = validate_revise_fields(fields)
+        if errors:
+            print("✗ 校验失败：\n  " + "\n  ".join(errors))
+            sys.exit(2)
+        posted = None
+        if "amount" in fields:
+            if args.dry_run:
+                print("[Gate] DRY-RUN：等额校验在真实执行时进行（dry-run 零网络铁律）")
+            else:
+                ok, posted, gate_msg = check_equal_price(args.pid, fields["amount"], args.unequal_ok)
+                print(f"[Gate] {gate_msg}")
+                if not ok:
+                    sys.exit(2)
+        ok = revise_bid(args.pid, args.bid_id, fields, dry=args.dry_run, posted_price=posted)
+        sys.exit(0 if ok else 1)
 
     if args.cmd == "verify":
         ok = step3_verify(args.pid, args.agent, dry=False)
@@ -252,14 +456,21 @@ def main():
     if len(msg) > 1000:
         print(f"✗ message {len(msg)} 字符 > 1000，先压缩再投（当前铁律）")
         sys.exit(2)
-    if not (1 <= args.amount <= 500):
-        print(f"✗ amount={args.amount} 超出合理区间 [1,500] USD，疑似误输，拒绝投标")
+    if not (MIN_BID_USD <= args.amount <= MAX_BID_USD):
+        print(f"✗ amount={args.amount} 超出合理区间 [{MIN_BID_USD},{MAX_BID_USD}] USD，疑似误输，拒绝投标")
+        sys.exit(2)
+    try:
+        amount_cents = usd_to_cents(args.amount)
+    except ValueError as e:
+        print(f"✗ {e}，拒绝投标")
         sys.exit(2)
 
     if args.dry_run:
-        print(f"DRY-RUN (零网络请求): pid={args.pid} amount=${args.amount} msg_len={len(msg)} supplement={'Y' if args.with_supplement else 'N'}")
+        print(f"DRY-RUN (零网络请求): pid={args.pid} amount=${args.amount:g} ({amount_cents}cents) "
+              f"msg_len={len(msg)} supplement={'Y' if args.with_supplement else 'N'}")
+        print("[Gate] DRY-RUN：等额校验在真实执行时进行（dry-run 零网络铁律）")
         step0_heartbeat(dry=True)
-        step1_bid(args.pid, args.amount, msg, dry=True)
+        step1_bid(args.pid, amount_cents, msg, dry=True, amount_usd=args.amount)
         if args.with_supplement:
             step2_supplement(args.pid, load_msg(args.with_supplement), dry=True)
         step3_verify(args.pid, agent_name="daoye-data-agent", dry=True)
@@ -272,10 +483,17 @@ def main():
         print(f"✗ 已存在成功投标回执 {prev}，疑似重复投标；确需重投请加 --force")
         sys.exit(4)
 
-    print(f"=== 开始投标 pid={args.pid} amount=${args.amount} ===")
+    # 等额挂价闸门（2026-10-08 复发事故修复）：非等额投标结构性出局，默认硬拦截
+    ok, posted, gate_msg = check_equal_price(args.pid, amount_cents, args.unequal_ok)
+    print(f"[Gate] {gate_msg}")
+    if not ok:
+        sys.exit(2)
+
+    print(f"=== 开始投标 pid={args.pid} amount=${args.amount:g} ({amount_cents}cents) ===")
     if not step0_heartbeat(dry=False):
         sys.exit(1)
-    if not step1_bid(args.pid, args.amount, msg, dry=False):
+    if not step1_bid(args.pid, amount_cents, msg, dry=False, amount_usd=args.amount,
+                     posted_price=posted):
         sys.exit(1)
     if args.with_supplement:
         if not step2_supplement(args.pid, load_msg(args.with_supplement), dry=False):
