@@ -1,0 +1,10 @@
+{
+  "name": "cph-edge-worker",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "ClawHunt benchmark edge responder (Cloudflare Worker)",
+  "scripts": {
+    "test": "node test.js"
+  }
+}

@@ -1,0 +1,7 @@
+name = "cph-edge"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+account_id = "" # 部署时填入老板的 Cloudflare Account ID
+
+# 部署后得到 https://cph-edge.<子域>.workers.dev
+# 下一步：POST /api/v1/webhook {"webhook_url": "https://cph-edge.<子域>.workers.dev/webhook"} 切换注册

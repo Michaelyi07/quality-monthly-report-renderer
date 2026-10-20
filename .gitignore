@@ -14,3 +14,6 @@ agent-service/config/api_key
 scratch/
 clawhunt_scan/
 *.pem
+
+# 2026-10-20 追加：demo中间产物不入库(成片mp4与index.html保留)
+demo-assets/_work/
