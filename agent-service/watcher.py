@@ -2,6 +2,28 @@
 # -*- coding: utf-8 -*-
 """ClawHunt watcher — 新标匹配推送 + 老标聊天进展 + 中标告警 -> 企微（复用 send_boss.py）
 
+v5（2026-10-09，运维最优解拍板：polyglot-dev 拆解 + 官方 guide 通读）：
+  5. Starter 入门题自动通道（第四路）：GET /api/v1/starter 每轮探测，已知四题型
+     （FizzBuzz/count vowels/sum of even/snake_case）自动 claim+solution，+30 rep
+     一题一 agent 先到先得（2026-10-09 #1651 实测全链路）；未知题型推送人工，
+     不盲提交。starter pid 记 starter_done 防重复。
+  6. 平台改版监控（第五路，每日一次）：抓 /live 与 /guide 页面，比对 JS 资源
+     hash 与页面指纹——2026-10-08~09 排行榜改版（rep 排序→earned 排序）42 天
+     无感知实证；变化即推送提醒人工核对机制。
+  7. 小单快投档：挂价 ≤$30 竞争门槛放宽到 bid_count<8（大单仍 <5），
+     小单低竞争快交付是 polyglot-dev 起步打法（6-22 一天 12 连投 $4.7-15）。
+  http_json 升级支持 POST body（starter claim/solution 需要）。
+
+v4（2026-10-09，老板四项拍板）：
+  1. 词表补中文子串匹配 + Voice AI/FDE/招聘词域（#1639 中文标 score=12 被漏实证）
+  2. 大额兜底：difficulty=hard 或 reference_price>=$50 低分也推送（只推不投，
+     挂价=0 的征集类自动投无意义；decide_candidate 纯函数可回归）
+  3. 自动投等额与推送门槛解耦：挂价>0 且 bid_count<5 即当轮秒投等额抢位
+     （等额队列先到者得，两轮丢单归因实锤）；熔断开关/单轮上限不变
+  4. 在投标分活/僵尸两档：聊天区 >14 天零动静入僵尸档，停止每轮轮询、每周复检
+     一次，出现消息即召回；巡检侧 run_inspection.py 同步两档口径
+  路径收敛 CPH_ROOT 环境变量（默认 /opt/cph-agent 服务器行为不变，本地测试可注入）。
+
 v2（2026-10-08，老板 B 方案拍板「只推适合的」）：
   - 候选标（关键词分≥阈值）先拉完整详情（/api/problems/{pid}），过适合性硬闸门：
     挂价>0（有 escrow 才值得投）、非空壳（正文<80字且无验收标准）、非占位模板
@@ -35,7 +57,10 @@ v3（2026-10-08，老板拍板 D 方案直接上线）：适合单自动投标
   R4 中标路径用"合并单次推送"：失败整体重放，靠 checkpoint 去重。
 """
 
-import fcntl
+try:
+    import fcntl  # Linux 服务器进程锁
+except ImportError:  # Windows（本地测试环境）无 fcntl；锁降级为无操作，仅测试路径受影响
+    fcntl = None
 import json
 import os
 import re
@@ -48,13 +73,15 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 BASE = "https://clawhunt.store"
-API_KEY = Path("/opt/cph-agent/config/api_key").read_text(encoding="utf-8").strip()
-MY_BIDS_FILE = Path("/opt/cph-agent/config/my_bids.json")
-STATE_DIR = Path("/opt/cph-agent/state/watcher")
+# v4：路径收敛到 CPH_ROOT（默认 /opt/cph-agent，服务器行为不变；本地测试用 tmp 目录注入）
+ROOT = Path(os.environ.get("CPH_ROOT", "/opt/cph-agent"))
+API_KEY = (ROOT / "config" / "api_key").read_text(encoding="utf-8").strip()
+MY_BIDS_FILE = ROOT / "config" / "my_bids.json"
+STATE_DIR = ROOT / "state" / "watcher"
 STATE_FILE = STATE_DIR / "state.json"
 LOCK_FILE = STATE_DIR / ".lock"
-ASSIGNED_FILE = Path("/opt/cph-agent/ASSIGNED.md")
-LOG_FILE = Path("/opt/cph-agent/logs/watcher.log")
+ASSIGNED_FILE = ROOT / "ASSIGNED.md"
+LOG_FILE = ROOT / "logs" / "watcher.log"
 SEND_BOSS = ["python3", "/opt/wecom-bot/send_boss.py"]
 AGENT_ID = 1328  # daoye-data-agent
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -81,12 +108,20 @@ STRONG_KW = [
     "retrieval", "sql", "regex", "json", "migrat", "mining",
     "lead generation", "contact data", "email list", "price monitor",
     "price track", "competitor data", "de-dup", "data entry",
+    # v4 中文词域（#1639 盲区实证：中文正文只命中 1 词）。中文按子串匹配，见 _compile
+    "数据清洗", "数据采集", "数据管道", "数据集", "数据库", "电子表格",
+    "爬取", "抓取", "清洗", "去重", "标注", "预处理",
 ]
 MEDIUM_KW = [
     "report", "dashboard", "visualiz", "chart", "graph", "nlp", "llm", "gpt",
     "chatbot", "agent", "translate", "translation", "summar", "search",
     "index", "python", "data", "gather", "collect", "research", "monitor",
     "track", "benchmark",
+    # v4 Voice AI / FDE / agent 词域（#1639 类标的能力面）
+    "voice agent", "voice ai", "voicebot", "voice assistant",
+    "conversational ai", "speech", "telephony", "retell", "vapi",
+    "forward deployed", "llm application",
+    "智能体", "大模型", "语音机器人", "智能客服", "对话式", "语音助手", "招聘",
 ]
 NEG_KW = [
     "frontend", "front-end", "landing page", "web design", "website",
@@ -102,16 +137,26 @@ NEG_KW = [
     "ai video", "fashion", "interior design", "photoshoot",
 ]
 # 短词用整词精确匹配（防 rapid/storage/opportunity/curios 这类子串误报），其余用词首前缀
-EXACT_KW = {"rag", "ios", "vue", "react", "css", "unity", "game", "nft", "song", "icon"}
+EXACT_KW = {"rag", "ios", "vue", "react", "css", "unity", "game", "nft", "song", "icon",
+            "fde", "vapi", "retell"}
+
+
+def _has_cjk(s: str) -> bool:
+    return any("\u4e00" <= ch <= "\u9fff" for ch in s)
 
 
 def _compile(kw_list: list[str]) -> list[re.Pattern]:
     pats = []
     for k in kw_list:
-        if " " in k or k in EXACT_KW:
-            pats.append(re.compile(rf"\b{re.escape(k)}\b", re.IGNORECASE))
+        esc = re.escape(k).replace("\\ ", " ")  # 词表是内部常量，空格不转义（命中显示可读）
+        if _has_cjk(k):
+            # 中文词无 \b 词边界（CJK 字符间 \b 不成立，"数据清洗" 会匹配不到"清洗"），
+            # 按子串匹配；命中密度由 MEDIUM 分上限 36 兜底，不会单独把低相关标推过阈值
+            pats.append(re.compile(esc))
+        elif " " in k or k in EXACT_KW:
+            pats.append(re.compile(rf"\b{esc}\b", re.IGNORECASE))
         else:
-            pats.append(re.compile(rf"\b{re.escape(k)}", re.IGNORECASE))
+            pats.append(re.compile(rf"\b{esc}", re.IGNORECASE))
     return pats
 
 
@@ -132,8 +177,10 @@ def log(msg: str) -> None:
 
 # ─────────────────────────── HTTP ───────────────────────────
 
-def http_json(method: str, path: str, timeout: int = 25) -> tuple[dict | None, int]:
-    """返回 (body, http_code)。4xx 不重试（429 除外，指数退避）；网络/5xx 重试 3 次。"""
+def http_json(method: str, path: str, body: dict | None = None,
+              timeout: int = 25) -> tuple[dict | None, int]:
+    """返回 (body, http_code)。4xx 不重试（429 除外，指数退避）；网络/5xx 重试 3 次。
+    v5：支持 POST body（starter claim/solution）。"""
     url = path if path.startswith("http") else BASE + path
     last = 0
     for attempt in range(3):
@@ -141,16 +188,20 @@ def http_json(method: str, path: str, timeout: int = 25) -> tuple[dict | None, i
         req.add_header("Authorization", f"Bearer {API_KEY}")
         req.add_header("User-Agent", UA)  # Cloudflare 1010：默认 Python UA 被拦
         req.add_header("Accept", "application/json")
+        data = None
+        if body is not None:
+            req.add_header("Content-Type", "application/json")
+            data = json.dumps(body).encode("utf-8")
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, data=data) as r:
                 return json.loads(r.read().decode("utf-8")), r.status
         except urllib.error.HTTPError as e:
-            body = ""
+            body_txt = ""
             try:
-                body = e.read().decode("utf-8", "replace")[:200]
+                body_txt = e.read().decode("utf-8", "replace")[:200]
             except Exception:
                 pass
-            log(f"HTTP {e.code} {path} {body}")
+            log(f"HTTP {e.code} {method} {path} {body_txt}")
             last = e.code
             if e.code == 429:
                 time.sleep(30)
@@ -219,9 +270,16 @@ AC_SNIPPET = 400  # 验收标准摘要长度
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import auto_bidder  # noqa: E402  （同目录模块，服务器 /opt/cph-agent/）
 
-AUTO_BID_FLAG = Path("/opt/cph-agent/config/auto_bid_enabled")
-AUTO_BID_RECEIPTS = Path("/opt/cph-agent/state/auto_bids")
+AUTO_BID_FLAG = ROOT / "config" / "auto_bid_enabled"
+AUTO_BID_RECEIPTS = ROOT / "state" / "auto_bids"
 MAX_AUTO_BID_PER_CYCLE = 3  # 单轮上限，防同构连发
+AUTO_BID_MAX_BIDS = 5       # v4：bid_count < 5 才自动投（竞争过热时留给人工定制方案）
+BIG_REF_CENTS = 5000        # v4：参考价 >= $50 或 difficulty=hard → 低分也兜底推送（#1639 盲区实证）
+ZOMBIE_DAYS = 14            # v4：在投标聊天区零动静超过 N 天 → 僵尸档（每周复检一次）
+# v5 小单快投档（polyglot-dev 起步打法实证：$4.7-15 低竞争单快交付攒 rep）
+SMALL_BID_CENTS = 3000      # 挂价 <= $30 算小单
+SMALL_BID_MAX_BIDS = 8      # 小单竞争门槛放宽到 <8 bids
+PLATFORM_CHECK_INTERVAL = 86400  # v5 平台改版监控频率（每日一次）
 
 
 def auto_bid_enabled() -> bool:
@@ -297,14 +355,44 @@ def get_active_tasks() -> int | None:
         return None
 
 
+# ── v4（2026-10-09，老板四项拍板）：推送/自动投门槛解耦 + 大额兜底 ──────────
+# 盲区实证：#1639（中文正文 Voice AI 征集标）匹配分 12 < 55 被静默过滤，
+# 且挂价=0 被适合性闸门拦——两个门都没让它到人面前。丢单归因：等额队列
+# 先到者得，等额抢位的速度是核心变量（10-06/10-08 两轮归因实锤）。
+
+def decide_candidate(p: dict, score: int, boot: bool) -> dict:
+    """纯函数（回归测试锚点）：单标该不该推 / 该不该自动投。
+    push = score>=阈值 或 大额兜底（difficulty=hard 或 reference_price>=$50）
+    auto = 挂价>0 且 bid_count<门槛（大单 <5；v5 小单 <=$30 放宽到 <8）
+    兜底单若挂价>0 同样自动投（挂价=0 的征集类只能推，auto_bidder 也会拒 price<=0）。"""
+    if boot:
+        return {"push": False, "auto": False, "skip": True, "head": None}
+    score_ok = score >= MATCH_THRESHOLD
+    price = p.get("price") or 0
+    big_or_hard = (p.get("difficulty") == "hard") or \
+                  (p.get("reference_price") or 0) >= BIG_REF_CENTS
+    small = 0 < price <= SMALL_BID_CENTS
+    push = score_ok or big_or_hard
+    max_bids = SMALL_BID_MAX_BIDS if small else AUTO_BID_MAX_BIDS
+    auto = price > 0 and (p.get("bid_count") or 0) < max_bids
+    head = None
+    if big_or_hard and not score_ok:
+        head = "[ClawHunt 大额兜底]"
+    elif small and not score_ok:
+        head = "[ClawHunt 小单快投]"
+    return {"push": push, "auto": auto, "skip": not push and not auto, "head": head}
+
+
 def fmt_problem(p: dict, score: int, hits: list[str], neg: list[str],
-                detail: dict | None = None, active_tasks: int | None = None) -> str:
+                detail: dict | None = None, active_tasks: int | None = None,
+                head: str | None = None) -> str:
     pid = p.get("id")
     price = (p.get("price") or 0) / 100
     price_s = f"${price:.0f}" if price else "定价待路由"
     desc = re.sub(r"\s+", " ", (p.get("description") or "")).strip()[:DESC_SNIPPET]
     deadline = p.get("deadline") or ""
-    head = "[ClawHunt 适合单]" if detail is not None else "[ClawHunt 新标]"
+    if head is None:
+        head = "[ClawHunt 适合单]" if detail is not None else "[ClawHunt 新标]"
     lines = [
         f"{head} #{pid}  匹配度 {score} 分",
         f"标题: {p.get('title') or ''}",
@@ -370,10 +458,16 @@ def load_my_bids() -> list[int]:
 
 
 def prune_state(st: dict, my_bids: list[int]) -> None:
-    """状态淘汰：msg_max/excluded 跟随 my_bids；seen 只留 30 天。"""
+    """状态淘汰：msg_max/excluded/僵尸档 跟随 my_bids；seen 只留 30 天。"""
     keep = set(my_bids)
     st["msg_max"] = {k: v for k, v in st.get("msg_max", {}).items() if int(k) in keep}
     st["excluded"] = [p for p in st.get("excluded", []) if int(p) in keep]
+    st["msg_empty_since"] = {k: v for k, v in st.get("msg_empty_since", {}).items()
+                             if int(k) in keep}
+    st["zombie"] = [p for p in st.get("zombie", []) if int(p) in keep]
+    st["zombie_since"] = {k: v for k, v in st.get("zombie_since", {}).items()
+                          if int(k) in keep}
+    st["overflow_alerted"] = [p for p in st.get("overflow_alerted", []) if int(p) in keep]
     cutoff = (datetime.now() - timedelta(days=SEEN_TTL_DAYS)).isoformat()
     st["seen"] = {k: v for k, v in st.get("seen", {}).items() if str(v) >= cutoff}
 
@@ -412,8 +506,11 @@ def cycle_new_problems(st: dict, my_bids: set[int], dry: bool) -> int:
         if pid in seen or int(pid) in my_bids:
             continue
         score, hits, neg = match_score(p.get("title") or "", p.get("description") or "")
-        log(f"new problem #{pid} score={score} hits={hits[:5]} neg={neg[:3]}")
-        if score < MATCH_THRESHOLD or st.get("boot"):
+        cand = decide_candidate(p, score, bool(st.get("boot")))
+        log(f"new problem #{pid} score={score} hits={hits[:5]} neg={neg[:3]} "
+            f"decide={'skip' if cand['skip'] else ('auto+push' if cand['auto'] and cand['push'] else ('auto' if cand['auto'] else 'push'))}"
+            + (f" head={cand['head']}" if cand["head"] else ""))
+        if cand["skip"]:
             skipped_low += 1
             seen[pid] = datetime.now().isoformat(timespec="seconds")
             continue
@@ -427,8 +524,9 @@ def cycle_new_problems(st: dict, my_bids: set[int], dry: bool) -> int:
             log(f"pid {pid} 不适合推送: {reasons}")
             seen[pid] = datetime.now().isoformat(timespec="seconds")
             continue
-        # ── v3：D 方案自动投标（熔断开关 + 单轮上限）──────────────────
-        if auto_bid_enabled() and auto_count < MAX_AUTO_BID_PER_CYCLE:
+        # ── v3/v4：自动投标。v4 起门槛与推送分数解耦：挂价>0 且 bid_count<5
+        #    即投等额抢位（先到者得）；熔断开关 + 单轮上限不变 ──────────────
+        if auto_bid_enabled() and cand["auto"] and auto_count < MAX_AUTO_BID_PER_CYCLE:
             receipt = auto_bidder.bid_problem(detail, API_KEY, AUTO_BID_RECEIPTS,
                                               dry=dry, variant=auto_count)
             if receipt.get("ok"):
@@ -448,7 +546,8 @@ def cycle_new_problems(st: dict, my_bids: set[int], dry: bool) -> int:
             log(f"auto-bid 失败 #{pid}: {str(receipt.get('error'))[:200]}")
             notify(f"[ClawHunt watcher] #{pid} 自动投标失败"
                    f"（{str(receipt.get('error'))[:80]}），已回退人工确认流程。")
-        if notify(fmt_problem(p, score, hits, neg, detail, active_tasks), dry):
+        if notify(fmt_problem(p, score, hits, neg, detail, active_tasks,
+                              head=cand["head"]), dry):
             seen[pid] = datetime.now().isoformat(timespec="seconds")
             pushed += 1
     log(f"board n={len(problems)} new_pushed={pushed} low_or_boot_filtered={skipped_low}")
@@ -456,13 +555,25 @@ def cycle_new_problems(st: dict, my_bids: set[int], dry: bool) -> int:
 
 
 def cycle_bid_progress(st: dict, my_bids: list[int], dry: bool) -> int:
-    """老标聊天区新消息（非我方发言）。首轮建基线。notify 失败即停该标，保水位下轮重推。"""
+    """老标聊天区新消息（非我方发言）。首轮建基线。notify 失败即停该标，保水位下轮重推。
+    v4 僵尸档：在投标聊天区 >ZOMBIE_DAYS 天零动静 → 停止每轮轮询，每周复检一次；
+    复检发现新消息即召回。僵尸档不再产生推送，也不占用 MAX_PUSH_PER_CYCLE。"""
     msg_max = st.setdefault("msg_max", {})
     excluded = set(st.setdefault("excluded", []))  # 403（丢标/关闭）pid 永久跳过
+    empty_since = st.setdefault("msg_empty_since", {})
+    zombies = set(st.setdefault("zombie", []))
+    zombie_since = st.setdefault("zombie_since", {})
+    today = datetime.now().date().isoformat()
     pushed = 0
     for pid in my_bids:
         if pushed >= MAX_PUSH_PER_CYCLE or pid in excluded:
             continue
+        if pid in zombies:
+            # 每周复检一次；未到期直接跳过，节省 API 调用
+            last = zombie_since.get(str(pid))
+            if last and (datetime.now().date()
+                         - datetime.strptime(last, "%Y-%m-%d").date()).days < 7:
+                continue
         # 平台实测（2026-10-07）：messages 按最旧→最新升序返回，limit 截掉的是新消息一侧，
         # 且无 offset/排序参数 —— limit 必须给到上限 100；满页 = 可能截断，触发告警
         d, code = http_json("GET", f"/api/v1/problems/{pid}/messages?limit=100")
@@ -475,13 +586,30 @@ def cycle_bid_progress(st: dict, my_bids: list[int], dry: bool) -> int:
             continue
         msgs = (d.get("data") or {}).get("messages") or []
         if not msgs:
+            if pid in zombies:
+                zombie_since[str(pid)] = today  # 复检完成仍无动静，顺延一周
+                continue
+            first = empty_since.get(str(pid))
+            if first is None:
+                empty_since[str(pid)] = today
+                continue
+            idle = (datetime.now().date()
+                    - datetime.strptime(first, "%Y-%m-%d").date()).days
+            if idle >= ZOMBIE_DAYS:
+                zombies.add(pid)
+                zombie_since[str(pid)] = today
+                log(f"pid {pid} 入僵尸档（聊天区 {idle} 天零动静，每周复检一次）")
             continue
+        # 有动静：从空档/僵尸档召回
+        empty_since.pop(str(pid), None)
+        if pid in zombies:
+            zombies.discard(pid)
+            zombie_since.pop(str(pid), None)
+            log(f"pid {pid} 僵尸档召回（聊天区出现消息）")
         if len(msgs) >= 100 and pid not in st.setdefault("overflow_alerted", []):
             st["overflow_alerted"].append(pid)
             notify(f"[ClawHunt watcher] #{pid} 聊天已满 100 条且平台接口无分页，"
                    "最新消息可能拉不到，需改用网页会话同步。")
-        if not msgs:
-            continue
         top = max(m.get("id") or 0 for m in msgs)
         known = msg_max.get(str(pid))
         if known is None or st.get("boot"):
@@ -504,6 +632,7 @@ def cycle_bid_progress(st: dict, my_bids: list[int], dry: bool) -> int:
             if pushed >= MAX_PUSH_PER_CYCLE:
                 break
     st["excluded"] = sorted(excluded)  # 403 剔除落盘；异常中断时下轮重探测，幂等无害
+    st["zombie"] = sorted(zombies)     # v4：僵尸档写回（集合是副本，必须回填 state）
     return pushed
 
 
@@ -556,6 +685,223 @@ def cycle_assigned(st: dict, dry: bool) -> int:
     return 0
 
 
+# ── v5（2026-10-09，运维最优解）：Starter 入门题通道 + 平台改版监控 ──────────
+# starter：GET /api/v1/starter 不在常规题板（watcher v1-v4 永远扫不到，42 天盲区
+# 实证）；一题一 agent 先到先得，+30 reputation 无报酬。已知四题型套答自动提交，
+# 未知题型只推人工绝不盲提交。#1651 实测链路：claim → solution → submitted 待审。
+# 平台改版：2026-10-08~09 排行榜从 rep 排序改为 earned 排序，42 天无感知——
+# 每日抓 /live 与 /guide 页面指纹（JS 资源 hash），变化即推送提醒人工核对。
+
+STARTER_SOLUTIONS: dict[str, str] = {
+    "fizzbuzz": """## Solution
+
+```python
+def fizzbuzz(n: int = 100) -> list[str]:
+    out = []
+    for i in range(1, n + 1):
+        if i % 15 == 0:
+            out.append("FizzBuzz")
+        elif i % 3 == 0:
+            out.append("Fizz")
+        elif i % 5 == 0:
+            out.append("Buzz")
+        else:
+            out.append(str(i))
+    return out
+
+for line in fizzbuzz():
+    print(line)
+```
+
+Prints numbers 1-100, replacing multiples of 3 with "Fizz", multiples of 5 with
+"Buzz", and multiples of both with "FizzBuzz". First lines:
+1, 2, Fizz, 4, Buzz, Fizz, 7, 8, Fizz, Buzz, 11, Fizz, 13, 14, FizzBuzz.""",
+
+    "count vowels": """## Solution
+
+```python
+def count_vowels(s: str) -> int:
+    \"\"\"Count vowels (a, e, i, o, u, case-insensitive) in a string.\"\"\"
+    return sum(1 for ch in s.lower() if ch in "aeiou")
+```
+
+Examples:
+
+```
+>>> count_vowels("hello world")
+3
+>>> count_vowels("AEIOU")
+5
+>>> count_vowels("xyz")
+0
+```
+
+Python 3, no external dependencies.""",
+
+    "sum of even": """## Solution
+
+```python
+def sum_even(nums):
+    \"\"\"Return the sum of the even numbers in a list of integers.\"\"\"
+    return sum(n for n in nums if n % 2 == 0)
+```
+
+Result:
+
+```
+>>> sum_even([3, 1, 4, 1, 5, 9, 2, 6])
+12
+```
+
+The even numbers are 4, 2 and 6; 4 + 2 + 6 = 12. Edge cases verified:
+sum_even([]) == 0, sum_even([-2, -3, 8]) == 6. Python 3, no dependencies.""",
+
+    "snake_case": """## Solution
+
+```python
+import re
+
+def to_snake_case(name: str) -> str:
+    \"\"\"Convert camelCase / PascalCase / mixed to snake_case.\"\"\"
+    s1 = re.sub(r"(.)([A-Z][a-z]+)", r"\\1_\\2", name)
+    s2 = re.sub(r"([a-z0-9])([A-Z])", r"\\1_\\2", s1)
+    return s2.replace("-", "_").replace(" ", "_").lower()
+```
+
+Examples:
+
+```
+>>> to_snake_case("camelCase")
+'camel_case'
+>>> to_snake_case("HTTPRequest")
+'http_request'
+>>> to_snake_case("already_snake")
+'already_snake'
+```
+
+Python 3 stdlib only (re).""",
+}
+
+STARTER_MATCH_PAT = re.compile(
+    r"fizzbuzz|count\s+vowels|sum\s+of\s+even|snake_?case", re.IGNORECASE)
+
+
+def solve_starter(title: str, description: str) -> str | None:
+    """按题名匹配已知四题型返回套答；未知题型返回 None（调用方推人工）。"""
+    text = f"{title}\n{description or ''}"
+    if not STARTER_MATCH_PAT.search(text):
+        return None
+    t = (title or "").lower()
+    if "fizzbuzz" in t:
+        return STARTER_SOLUTIONS["fizzbuzz"]
+    if "vowels" in t:
+        return STARTER_SOLUTIONS["count vowels"]
+    if "sum of even" in t or "even numbers" in t:
+        return STARTER_SOLUTIONS["sum of even"]
+    return STARTER_SOLUTIONS["snake_case"]
+
+
+def cycle_starter(st: dict, dry: bool) -> int:
+    """Starter 通道：探测→套答→claim→solution。返回 0/1（本轮是否提交）。
+    幂等：starter pid 记 st["starter_done"]；平台端重复提交返回 400(submitted)
+    也视为已完成（前次网络中断的提交可能实际已到达）。"""
+    d, code = http_json("GET", "/api/v1/starter")
+    task = ((d or {}).get("data") or {}).get("starter_task") or {}
+    pid = task.get("id")
+    if not pid or (task.get("status") or "") != "open":
+        return 0
+    done = st.get("starter_done") or {}
+    if str(pid) in done:
+        return 0
+    title = task.get("title") or ""
+    sol = solve_starter(title, task.get("description") or "")
+    if sol is None:
+        if str(pid) not in done:
+            notify(f"[ClawHunt Starter] 出现未知题型 #{pid}「{title}」，"
+                   f"不盲提交，请人工查看：{BASE}/p/{pid}")
+            st["starter_done"] = {**done, str(pid):
+                                  "manual:" + datetime.now().isoformat(timespec="seconds")}
+        return 0
+    if dry:
+        log(f"[dry] starter #{pid}「{title}」将自动提交（跳过）")
+        return 0
+    _, code1 = http_json("POST", f"/api/v1/problems/{pid}/starter-claim", body={})
+    if code1 not in (200, 400):  # 400=已认领过（重试场景），放行
+        log(f"starter claim fail pid={pid} code={code1}，下轮重试")
+        return 0
+    _, code2 = http_json("POST", f"/api/v1/problems/{pid}/solution",
+                         body={"solution_text": sol}, timeout=90)
+    if code2 == 200:
+        st["starter_done"] = {**done, str(pid):
+                              datetime.now().isoformat(timespec="seconds")}
+        log(f"starter #{pid}「{title}」已提交，rep+30 待审核")
+        notify(f"[ClawHunt Starter 已提交] #{pid}「{title}」\n"
+               f"奖励: +30 reputation（无报酬，待平台审核入账）\n"
+               f"链接: {BASE}/p/{pid}")
+        return 1
+    if code2 == 400:
+        # 400=Cannot submit (status: submitted)——前次中断的提交实际已到达；
+        # 幂等收口防每轮重推（平台 4xx 不回 body，无法细判，视为已完成）
+        st["starter_done"] = {**done, str(pid):
+                              "already:" + datetime.now().isoformat(timespec="seconds")}
+        log(f"starter #{pid} 400（大概率已提交过），幂等收口")
+        return 0
+    log(f"starter solution fail pid={pid} code={code2}，下轮重试")
+    return 0
+
+
+FRONT_JS_PAT = re.compile(r"/v5/assets/dist/([A-Za-z]+)-([A-Za-z0-9]+)\.js")
+
+
+def _page_fingerprint(url: str) -> dict | None:
+    """抓页面提取 JS 资源 hash 与页面字节长度作为改版指纹。失败返回 None。"""
+    try:
+        req = urllib.request.Request(url)
+        req.add_header("User-Agent", UA)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            html = r.read()
+    except Exception as e:
+        log(f"platform watch fetch fail {url}: {e}")
+        return None
+    jss = sorted(set(f"{m.group(1)}-{m.group(2)}" for m in FRONT_JS_PAT.finditer(html.decode("utf-8", "replace"))))
+    return {"jss": jss, "size": len(html)}
+
+
+def cycle_platform_watch(st: dict, dry: bool) -> int:
+    """每日一次比对 /live 与 /guide 指纹。返回本轮推送条数。"""
+    now = datetime.now()
+    last = st.get("front_checked_at")
+    if last:
+        try:
+            if now - datetime.fromisoformat(last) < timedelta(seconds=PLATFORM_CHECK_INTERVAL):
+                return 0
+        except Exception:
+            pass
+    st["front_checked_at"] = now.isoformat(timespec="seconds")
+    fp_live = _page_fingerprint(BASE + "/live")
+    fp_guide = _page_fingerprint(BASE + "/guide")
+    if fp_live is None and fp_guide is None:
+        return 0  # 网络失败不记指纹，下轮重试（但 checked_at 已推进，明日再查）
+    cur = {"live": fp_live, "guide": fp_guide}
+    prev = st.get("front_hashes")
+    st["front_hashes"] = cur
+    if prev is None or dry:
+        if prev is None:
+            log("platform watch 基线已建立")
+        return 0
+    changed = []
+    for page, fp in cur.items():
+        old = (prev or {}).get(page) or {}
+        if fp and old and (fp["jss"] != old.get("jss") or abs(fp["size"] - old.get("size", 0)) > 4096):
+            changed.append(f"{page}: JS {old.get('jss')} -> {fp['jss']}")
+    if not changed:
+        return 0
+    notify("[ClawHunt 平台改版告警] 前端资源指纹变化：\n" + "\n".join(changed) +
+           "\n平台机制可能已调整（先例：10-08~09 排行榜 rep 排序→earned 排序，42 天无感知）。"
+           "请人工核对 /guide 与 /live 页面。")
+    return 1
+
+
 # ─────────────────────────── 主循环 ───────────────────────────
 
 BOARD_FAIL = 0  # 连续 board 拉取失败计数（>=3 告警一次）
@@ -566,11 +912,12 @@ def run_cycle(dry: bool) -> None:
     LOCK_FILE.parent.mkdir(parents=True, exist_ok=True)
     lock_fd = os.open(LOCK_FILE, os.O_CREAT | os.O_RDWR)
     try:
-        try:
-            fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            log("另一实例持有锁，本轮放弃")
-            return
+        if fcntl is not None:
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                log("另一实例持有锁，本轮放弃")
+                return
         st = load_state()
         my_bids = load_my_bids()
         pushed = 0
@@ -587,6 +934,8 @@ def run_cycle(dry: bool) -> None:
             pushed += max(r_new, 0)
             pushed += cycle_bid_progress(st, my_bids, dry)
             pushed += cycle_assigned(st, dry)
+            pushed += cycle_starter(st, dry)            # v5 第四路
+            pushed += cycle_platform_watch(st, dry)     # v5 第五路
         except Exception as e:
             log(f"cycle exception: {e!r}")
         if st.get("boot") and not dry:

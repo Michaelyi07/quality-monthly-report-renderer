@@ -119,12 +119,54 @@ def test_bid_receipt_equal_false_when_mismatch(tmp_path, monkeypatch):
     assert rec["equal_price"] is False  # unequal-ok 越过的偏离必须留痕
 
 
+def test_revise_gate_inside_function_passes_equal(tmp_path, monkeypatch):
+    """/v2026-10-09 闸门下沉：revise_bid 内部强制等额校验（批处理直调无法绕过）。"""
+    def fake_request(method, path, body=None, timeout=30):
+        if method == "GET":
+            return 200, {"id": 1524, "status": "bidding", "price": 1900}
+        return 200, {"success": True, "data": {}}
+    monkeypatch.setattr(bid_locker, "_request", fake_request)
+    monkeypatch.setattr(bid_locker, "OUTBOX", str(tmp_path))
+    assert bid_locker.revise_bid(1524, 11700, {"amount": 1900}, dry=False) is True
+    rec = json.load(open(os.path.join(str(tmp_path), "bids",
+                                      os.listdir(os.path.join(str(tmp_path), "bids"))[0]),
+                          encoding="utf-8"))
+    assert rec["posted_price_cents"] == 1900 and rec["equal_price"] is True
+
+
+def test_revise_gate_inside_blocks_mismatch(tmp_path, monkeypatch):
+    """/假阴性守护：非等额 revise 在函数内被拦，PATCH 绝不发出。"""
+    calls = []
+    def fake_request(method, path, body=None, timeout=30):
+        calls.append(method)
+        if method == "GET":
+            return 200, {"id": 1524, "status": "bidding", "price": 1900}
+        return 200, {"success": True, "data": {}}
+    monkeypatch.setattr(bid_locker, "_request", fake_request)
+    monkeypatch.setattr(bid_locker, "OUTBOX", str(tmp_path))
+    assert bid_locker.revise_bid(1524, 11700, {"amount": 2000}, dry=False) is False
+    assert "PATCH" not in calls, "非等额改价竟然发出了 PATCH！"
+
+
+def test_revise_gate_zero_price_skips(tmp_path, monkeypatch):
+    """/无 escrow 单（挂价 0）放行，不卡死 #1462 类历史单。"""
+    def fake_request(method, path, body=None, timeout=30):
+        if method == "GET":
+            return 200, {"id": 1462, "status": "bidding", "price": 0}
+        return 200, {"success": True, "data": {}}
+    monkeypatch.setattr(bid_locker, "_request", fake_request)
+    monkeypatch.setattr(bid_locker, "OUTBOX", str(tmp_path))
+    assert bid_locker.revise_bid(1462, 10645, {"amount": 1300}, dry=False) is True
+
+
 def test_revise_receipt_records_posted_price(tmp_path, monkeypatch):
     monkeypatch.setattr(bid_locker, "_request",
-                        lambda m, p, body=None, timeout=30: (200, {"success": True, "data": {}}))
+                        lambda m, p, body=None, timeout=30: (
+                            (200, {"id": 1524, "status": "bidding", "price": 1900})
+                            if m == "GET" else
+                            (200, {"success": True, "data": {}})))
     monkeypatch.setattr(bid_locker, "OUTBOX", str(tmp_path))
-    assert bid_locker.revise_bid(1524, 11700, {"amount": 1900}, dry=False,
-                                 posted_price=1900) is True
+    assert bid_locker.revise_bid(1524, 11700, {"amount": 1900}, dry=False) is True
     rec = json.load(open(os.path.join(str(tmp_path), "bids",
                                       os.listdir(os.path.join(str(tmp_path), "bids"))[0]),
                           encoding="utf-8"))

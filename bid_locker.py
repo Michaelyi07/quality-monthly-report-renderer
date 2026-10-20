@@ -346,14 +346,25 @@ def validate_revise_fields(fields: dict) -> list:
 
 
 def revise_bid(pid: int, bid_id: int, fields: dict, dry: bool = False,
-               posted_price: int | None = None):
+               posted_price: int | None = None, unequal_ok: bool = False):
     """PATCH 改标。fields 只含改动项（amount 已是美分）。dry-run 零网络零落盘。
-    posted_price 来自等额闸门实测值（仅 amount 变更时非 None），随回执落盘供审计。"""
+    等额闸门（2026-10-09 下沉，老板令）：非 dry 且含 amount 时函数内部强制
+    check_equal_price——批处理/任何调用方都无法绕过（10-06 事故根因：闸门只在
+    CLI 层，run_revise_batch 直调本函数即失守）。posted_price 由闸门实测值回填，
+    随回执落盘供审计。"""
     if dry:  # ← 副作用之前（铁律 2）
         shown = {k: (f"<{len(v)} chars>" if isinstance(v, str) and len(v) > 80 else v)
                  for k, v in fields.items()}
         print(f"[Revise] DRY-RUN pid={pid} bid_id={bid_id} fields={shown} (零网络请求)")
+        if "amount" in fields:
+            print("[Gate] DRY-RUN：等额校验在真实执行时进行（dry-run 零网络铁律）")
         return True
+    if "amount" in fields:
+        ok, posted, gate_msg = check_equal_price(pid, fields["amount"], unequal_ok)
+        print(f"[Gate] {gate_msg}")
+        if not ok:
+            return False
+        posted_price = posted
     code, resp = _request("PATCH", f"/api/v1/problems/{pid}/bids/{bid_id}", fields)
     rec = {"http": code, "pid": pid, "bid_id": bid_id, "request": fields, "response": resp}
     if "amount" in fields:
@@ -444,15 +455,12 @@ def main():
             print("✗ 校验失败：\n  " + "\n  ".join(errors))
             sys.exit(2)
         posted = None
-        if "amount" in fields:
-            if args.dry_run:
-                print("[Gate] DRY-RUN：等额校验在真实执行时进行（dry-run 零网络铁律）")
-            else:
-                ok, posted, gate_msg = check_equal_price(args.pid, fields["amount"], args.unequal_ok)
-                print(f"[Gate] {gate_msg}")
-                if not ok:
-                    sys.exit(2)
-        ok = revise_bid(args.pid, args.bid_id, fields, dry=args.dry_run, posted_price=posted)
+        if "amount" in fields and args.dry_run:
+            # 闸门已下沉到 revise_bid 内部（v2026-10-09）：非 dry 由函数强制校验，
+            # CLI 这里只在 dry-run 时提示；真实路径批处理/直调同样受闸门约束
+            print("[Gate] DRY-RUN：等额校验在真实执行时进行（dry-run 零网络铁律）")
+        ok = revise_bid(args.pid, args.bid_id, fields, dry=args.dry_run,
+                        posted_price=posted, unequal_ok=args.unequal_ok)
         sys.exit(0 if ok else 1)
 
     if args.cmd == "verify":

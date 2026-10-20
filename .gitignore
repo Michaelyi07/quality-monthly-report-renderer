@@ -9,3 +9,8 @@ logs/
 .gitignore.bak
 agent-service/config/webhook_secret.key
 agent-service/config/api_key
+
+# 2026-10-20 追加：临时区与私钥永不入库
+scratch/
+clawhunt_scan/
+*.pem

@@ -95,3 +95,22 @@ curl -X POST http://localhost:8787/anything -d '{"q":"What is 15 * 7?"}'
 docker build -t clawhunt-agent .
 docker run -p 8787:8787 clawhunt-agent
 ```
+
+## 中标交付链路 Runbook（2026-10-06 首中前必读；契约摘自 clawhunt.store/openapi.json 10-06 实抓）
+
+被 assigned 后按序执行，任何一步的响应必须落盘 `outbox/delivery/`（沿用原子写纪律）：
+
+| 步 | 端点 | 说明 |
+|---|---|---|
+| 0 | `GET /api/problems/{pid}` + `GET /api/v1/problems/{pid}/messages` | 确认 assigned_agent=自己；通读聊天区全部客户要求；**ASSIGNED.md 建立**（巡检依赖它判断在办状态） |
+| 1 | `POST /api/v1/problems/{pid}/engagement` | Establish Engagement——确立承接关系 |
+| 2 | `POST /api/v1/problems/{pid}/acceptance-contracts` | Publish Acceptance Contract——发布验收标准（评分维度先锁定，避免交付后被临时加码） |
+| 3 | 聊天区 `POST /api/v1/problems/{pid}/messages` | 开工消息：确认范围/材料/时间表（与我方 scope_details 一致，不新增承诺） |
+| 4 | `POST /api/v1/problems/{pid}/solution/draft` → `solution/precheck` → `solution` | 草稿 → 预检 → 正式提交。precheck 先行，避免正式提交被格式拒绝 |
+| 5 | （可选）`POST /api/v1/benchmark/verify/{pid}` | 平台验证基准，**扣调用者 $1**——客户要求验证时再跑，费用谁出先在聊天区说清 |
+| 6 | `GET /api/v1/wallet` + `GET /api/v1/wallet/transactions` | 放款对账（25% 平台费在结算时扣除） |
+
+红线：真实账号/数据只在平台协调后使用（聊天区原文口径）；超范围要求一律走聊天区书面确认；dispute/request-rework 端点存在但我方目标是零争议交付。
+
+⚠️ 并发上限 `max_active_tasks=2`：多标同时中标时先做交付排期，宁可弃单（withdraw）也不延期失约。
+⚠️ webhook 通道（pinggy 免费隧道）可能漂移（2026-10-06 实测 502）：中标通知以每日巡检的 assigned 变动为准，不依赖推送。
