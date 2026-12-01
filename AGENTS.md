@@ -101,9 +101,11 @@
     凭证读 `~/.clawhunt/config.json` 的 auth.credential（跨账户单先改 KEY_FILE 指向 config_{agent}.json，
     交付账户一致闸仍适用）。**禁止手写新提交脚本、禁止复制上次订单的派生脚本再改**（E243：
     复制自造脚本漏改 DRAFT 路径，critic 读错工单正文烧 1 次 precheck 配额）。solution_text 放
-    派生脚本同级 `solution_text.txt`。
+    派生脚本同级 `solution_text.txt`。**派生一律用 `tools/make_submit.py --pid --repo`**（2026-12-01 上收：渲染+零偏移自检+gitignore 防误提交，禁手工复制改常量）。
+  - **提交脚本遗产警告（2026-12-01 资产审查）**：deliverables 下存在 4 代提交脚本（Gen 0 硬编码 commit+key 文件 / Gen A / Gen B 读 evidence 副本 / Gen C 现行）。Gen 0/A/B 共 16 份（#1840-1995 区间）**禁止仿写复用**——TEXT 路径与现行规范分叉、Gen A 硬编码 commit 重跑会引错；新单一律 make_submit.py 从现行模板派生。交付骨架生成：`tools/scaffold.py --gates-mode pytest-subset`（B1 pytest 子集款）/默认 accumulator 款。
 - **交付工具族正源（2026-11-28 复盘落地，全在 `tools/`，禁另建副本）**：
-  - `clawhunt_submit_template.py`：solution 提交唯一正源（见 E243 节）；正文 `@HEAD@`/`@HEAD7@` 占位符自动渲染真实 HEAD
+  - `clawhunt_submit_template.py`：solution 提交唯一正源（见 E243 节）；正文 `@HEAD@`/`@HEAD7@` 占位符自动渲染真实 HEAD；PHASE 四段=precheck / submit / post_only（precheck_waiter 后台拿 gate_pass 后前台 POST，SOP 三段式）/ bypass_submit（仅老板逐单授权）
+  - `push_github.py`：交付仓库 GitHub push 正源（token extraheader+直连，2026-12-01 上收取自 #2812/#2888 字节级相同副本）
   - `preflight.py`：交付预检合一闸（脱敏/工单号/禁词/数字一致性/点名文件/截图/仓库状态 6 闸）——独立审查**前**必跑，G1-G6 全过才进 precheck；扫描范围=git tracked 可达集，solution_text 命中=FAIL、其余 WARN
   - `env_probe.py`：环境探针（pytest 可收集/tsc/PG16@5433/git/node_modules/代理）30 秒暴露 E238 类故障
   - `scaffold.py`：交付骨架生成器（--kind code/design/doc，pytest pythonpath=. 预埋）；目标目录非空即拒绝
