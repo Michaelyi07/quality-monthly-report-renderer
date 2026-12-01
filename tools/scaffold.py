@@ -112,8 +112,7 @@ def main() -> None:
         summary = lines[-1] if lines else "(no output)"
         ok = r.returncode == 0
         ok_all = ok_all and ok
-        print(f"[{'PASS' if ok else 'FAIL'}] {name}
-       {summary}")
+        print(f"[{'PASS' if ok else 'FAIL'}] {name}\\n       {summary}")
     print("=" * 60)
     print("ALL GATES:", "PASS" if ok_all else "FAIL")
     sys.exit(0 if ok_all else 1)
