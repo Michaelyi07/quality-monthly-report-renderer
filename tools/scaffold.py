@@ -201,7 +201,7 @@ def main():
     (base / ".gitignore").write_text(GITIGNORE, encoding="utf-8")
     vg = VERIFY_GATES
     if a.gates_mode == "pytest-subset":
-        vg = VERIFY_GATES_PYTEST.replace("TEST_FILE", a.pytest_file)
+        vg = VERIFY_GATES_PYTEST.replace("TEST_FILE", repr(a.pytest_file))
     (base / "verify_gates.py").write_text(vg, encoding="utf-8")
     (base / "README.md").write_text(
         README.format(title=a.title, one_liner=a.one_liner), encoding="utf-8")
