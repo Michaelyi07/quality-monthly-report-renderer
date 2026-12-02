@@ -30,9 +30,3 @@ def test_template_contains_no_literal_numbers():
         text = text.replace(label, "")
     digits = re.findall(r"\d", text)
     assert not digits, f"hand-written digits found in template: {digits}"
-
-
-def test_rendered_report_numbers_come_from_expressions_only():
-    """Every digit in the rendered DOCX is traceable (AC2 companion check)."""
-    from tests.conftest import docx_text, numeric_tokens  # noqa: F401
-    # full AC2 provenance walk lives in test_numbers_provenance.py

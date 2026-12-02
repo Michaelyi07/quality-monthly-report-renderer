@@ -43,6 +43,7 @@ def render_markdown(model, out_path: Path) -> Path:
         ["工具", "建议数", "采纳", "修改后采纳", "拒绝", "采纳率"],
         [(r["tool"], r["suggestions"], r["accepted"], r["modified"], r["rejected"], r["rate"]) for r in model.adoption_rows],
     ))
+    md.append(f"{model.adoption_footnote}\n")
     md.append("建议拒绝原因分布：\n")
     md.append(_table(["拒绝原因", "次数"], [(r["reason"], r["count"]) for r in model.rejection_rows]))
     md.append("![拒绝原因分布](charts/rejection_reasons.png)\n")

@@ -46,8 +46,9 @@ def render_docx(model, template_path: Path, out_path: Path, workdir: Path) -> Pa
         ],
         "p0_items": model.p0_items,
         "adoption_rows": [
-            {k: _rt(v) for k, v in r.items()} for r in model.adoption_rows
+            {k: _rt(v, r.get("low", False)) for k, v in r.items()} for r in model.adoption_rows
         ],
+        "adoption_footnote": RichText(model.adoption_footnote, color=GRAY, italic=True),
         "rejection_rows": [
             {k: _rt(v) for k, v in r.items()} for r in model.rejection_rows
         ],

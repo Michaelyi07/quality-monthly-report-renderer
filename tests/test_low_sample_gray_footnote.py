@@ -16,6 +16,14 @@ def _capability_table(doc):
     raise AssertionError("capability table not found")
 
 
+def _adoption_table(doc):
+    for t in doc.tables:
+        headers = [c.text.strip() for c in t.rows[0].cells]
+        if headers[:2] == ["工具", "建议数"]:
+            return t
+    raise AssertionError("adoption table not found")
+
+
 def _row_run_colors(table):
     colors = {}
     for row in table.rows[1:]:
@@ -62,3 +70,25 @@ def test_low_sample_footnote_text(main_render):
     assert "†" in all_text, "footnote marker missing"
     threshold = main_render["model"].low_sample_threshold
     assert f"样本量低于阈值 {threshold}" in all_text, "footnote text missing threshold"
+
+
+def test_low_sample_row_gray_in_adoption_table(main_render):
+    """范围句「low_sample 数据在表格中灰色显示并加脚注」覆盖所有按工具的表格。"""
+    doc = Document(str(main_render["docx"]))
+    table = _adoption_table(doc)
+    colors = _row_run_colors(table)
+    low_tools = [r["tool"] for r in main_render["model"].adoption_rows if r["low"]]
+    normal_tools = [r["tool"] for r in main_render["model"].adoption_rows if not r["low"]]
+    assert low_tools, "fixture must contain at least one low-sample tool"
+    for name in low_tools:
+        assert name in colors, f"low-sample tool missing from adoption table: {name}"
+        non_null = [c for c in colors[name] if c is not None]
+        assert non_null and all(c == GRAY for c in non_null), (
+            f"low-sample adoption row not gray: {name} colors={colors[name]}"
+        )
+    for name in normal_tools:
+        assert name in colors
+        assert all(c != GRAY for c in colors[name]), f"normal adoption row gray: {name}"
+    all_text = "\n".join(p.text for p in doc.paragraphs)
+    threshold = main_render["model"].low_sample_threshold
+    assert f"样本量低于阈值 {threshold}" in all_text, "adoption footnote missing"

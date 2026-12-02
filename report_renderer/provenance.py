@@ -26,19 +26,5 @@ class Provenance:
             self.bindings.setdefault(tok, []).append(source)
         return s
 
-    def register_dataset(self, doc, prefix: str) -> None:
-        """Register every leaf of a dataset document under JSON-pointer paths."""
-        def walk(node, path: str) -> None:
-            if isinstance(node, dict):
-                for k, v in node.items():
-                    walk(v, f"{path}/{k}")
-            elif isinstance(node, list):
-                for i, v in enumerate(node):
-                    walk(v, f"{path}/{i}")
-            else:
-                self.register(node, f"{prefix}#{path}")
-
-        walk(doc, "")
-
     def missing(self, tokens) -> List[str]:
         return [t for t in tokens if t not in self.bindings]

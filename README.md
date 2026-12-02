@@ -26,7 +26,8 @@ programmatically from the datasets and traceable to a dataset pointer
 7. 附录 — metric definitions, data-as-of timestamp, suite version list.
 
 `low_sample` rows (sample size below the dataset threshold) render in gray with
-a footnote marker (†) and an explanatory footnote under the table.
+a footnote marker (†) and an explanatory footnote under the table — in both the
+capability-evaluation table and the adoption table.
 
 ## Quickstart
 
@@ -61,7 +62,9 @@ JSON files; no other integration is required:
 - `data/eval041_dataset.json` — capability dataset: `meta` (period,
   data-as-of, suite versions), `metric_definitions`, `low_sample_threshold`,
   `tools[]` (name, sample_size, pass_rate, weekly trend, adoption stats incl.
-  rejection reasons).
+  rejection reasons). Contract note: the trend chart uses the first tool's
+  `trend` week sequence as the shared X axis — all tools must share the same
+  week sequence.
 - `data/eval042_attributions.json` — attributions: `guardrails`
   (p0_failures, optional p0_items, p1_failures, redteam_cases, findings[]),
   `degradation_events[]`, `top_failure_modes[]`.

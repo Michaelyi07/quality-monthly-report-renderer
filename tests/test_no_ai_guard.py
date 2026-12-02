@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import socket
+import subprocess
 
 import pytest
 
@@ -11,8 +12,13 @@ def block_network(monkeypatch):
     def _blocked(*args, **kwargs):
         raise AssertionError("network access attempted during rendering")
 
+    def _blocked_subprocess(*args, **kwargs):
+        raise AssertionError("subprocess spawn attempted during rendering")
+
     monkeypatch.setattr(socket, "socket", _blocked)
     monkeypatch.setattr(socket, "create_connection", _blocked)
+    monkeypatch.setattr(subprocess, "Popen", _blocked_subprocess)
+    monkeypatch.setattr(subprocess, "run", _blocked_subprocess)
     yield
 
 

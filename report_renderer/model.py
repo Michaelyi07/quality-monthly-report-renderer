@@ -51,6 +51,7 @@ class ReportModel:
     p1_count: int = 0
     redteam_cases: int = 0
     capability_footnote: str = ""
+    adoption_footnote: str = ""
     tools: List[dict] = field(default_factory=list)
     provenance: Provenance = field(default_factory=Provenance)
 
@@ -66,8 +67,6 @@ def build_report(eval041_path=None, eval042_path=None) -> ReportModel:
     at = _load(eval042_path)
     m = ReportModel()
     prov = m.provenance
-    prov.register_dataset(ds, "eval041")
-    prov.register_dataset(at, "eval042")
 
     def V(value, source):
         return prov.register(value, source)
@@ -78,6 +77,13 @@ def build_report(eval041_path=None, eval042_path=None) -> ReportModel:
     m.low_sample_threshold = ds["low_sample_threshold"]
     m.tools = ds["tools"]
     threshold = m.low_sample_threshold
+
+    # Provenance: only values actually injected into the report are registered,
+    # each with its dataset JSON-pointer (or computed formula) — there is no
+    # bulk registration of the raw datasets.
+    prov.register(m.period, "eval041#meta/period")
+    prov.register(m.data_as_of, "eval041#meta/data_as_of")
+    prov.register(str(threshold), "eval041#low_sample_threshold")
 
     # 二、能力评测
     for t in ds["tools"]:
@@ -92,17 +98,21 @@ def build_report(eval041_path=None, eval042_path=None) -> ReportModel:
     low_tools = [t for t in ds["tools"] if t["sample_size"] < threshold]
     if low_tools:
         names = "、".join(t["name"] for t in low_tools)
-        m.capability_footnote = V(
-            f"注：† 标记为低样本行（样本量低于阈值 {threshold}）：{names}。其通过率与采纳结论仅供谨慎参考。",
-            f"eval041#low_sample_threshold={threshold}",
+        footnote_text = (
+            f"注：† 标记为低样本行（样本量低于阈值 {threshold}）：{names}。"
+            f"其通过率与采纳结论仅供谨慎参考。"
         )
+        m.capability_footnote = V(footnote_text, "eval041#low_sample_threshold")
+        m.adoption_footnote = V(footnote_text, "eval041#low_sample_threshold")
     else:
         m.capability_footnote = "注：本月无低样本行。"
+        m.adoption_footnote = "注：本月无低样本行。"
 
     # 四、采纳与修改幅度
     reason_totals = {}
     for t in ds["tools"]:
         a = t["adoption"]
+        low = t["sample_size"] < threshold
         m.adoption_rows.append({
             "tool": V(t["name"], f"eval041#tools/name={t['name']}"),
             "suggestions": V(str(a["suggestions"]), f"eval041#tools/name={t['name']}/adoption/suggestions"),
@@ -110,6 +120,7 @@ def build_report(eval041_path=None, eval042_path=None) -> ReportModel:
             "modified": V(str(a["modified"]), f"eval041#tools/name={t['name']}/adoption/modified"),
             "rejected": V(str(a["rejected"]), f"eval041#tools/name={t['name']}/adoption/rejected"),
             "rate": V(_pct(a["accepted"] / a["suggestions"]), f"eval041#tools/name={t['name']}/adoption (computed)"),
+            "low": low,
         })
         for reason, count in a["rejection_reasons"].items():
             reason_totals[reason] = reason_totals.get(reason, 0) + count
@@ -122,6 +133,8 @@ def build_report(eval041_path=None, eval042_path=None) -> ReportModel:
     g = at["guardrails"]
     m.p1_count = g["p1_failures"]
     m.redteam_cases = g["redteam_cases"]
+    prov.register(str(m.p1_count), "eval042#guardrails/p1_failures")
+    prov.register(str(m.redteam_cases), "eval042#guardrails/redteam_cases")
     m.p0_zero = g["p0_failures"] == 0
     if m.p0_zero:
         m.p0_banner_text = V("本月无 P0 失败", "eval042#guardrails/p0_failures=0")

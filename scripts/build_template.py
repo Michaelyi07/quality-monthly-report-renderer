@@ -112,6 +112,7 @@ def build() -> Path:
         ["{{r row.tool }}", "{{r row.suggestions }}", "{{r row.accepted }}",
          "{{r row.modified }}", "{{r row.rejected }}", "{{r row.rate }}"],
     )
+    doc.add_paragraph("{{r adoption_footnote }}")
     doc.add_paragraph("建议拒绝原因分布：")
     _loop_table(
         doc,

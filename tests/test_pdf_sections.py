@@ -89,7 +89,7 @@ def _rendered_strings(model) -> list:
 
 def test_pdf_has_seven_headings_in_order(main_render):
     if main_render["pdf"] is None:
-        pytest.skip("LibreOffice not available in this environment")
+        pytest.fail("LibreOffice (soffice) not available - AC1 requires a real LibreOffice-rendered PDF; set LIBREOFFICE_PATH")
     text = _normalize(_pdf_text_ordered(main_render["pdf"]))
     positions = []
     for h in SECTIONS:
@@ -101,7 +101,7 @@ def test_pdf_has_seven_headings_in_order(main_render):
 
 def test_pdf_chinese_roundtrip_no_mojibake(main_render):
     if main_render["pdf"] is None:
-        pytest.skip("LibreOffice not available in this environment")
+        pytest.fail("LibreOffice (soffice) not available - AC1 requires a real LibreOffice-rendered PDF; set LIBREOFFICE_PATH")
     raw = _pdf_text_pdfminer(main_render["pdf"])
     assert "\ufffd" not in raw, "Unicode replacement character found (mojibake)"
     assert "�" not in raw
@@ -119,7 +119,7 @@ def test_pdf_chinese_roundtrip_no_mojibake(main_render):
 def test_pdf_conclusion_paragraphs_contiguous(main_render):
     """Paragraph text (no table interleave) must survive strict containment."""
     if main_render["pdf"] is None:
-        pytest.skip("LibreOffice not available in this environment")
+        pytest.fail("LibreOffice (soffice) not available - AC1 requires a real LibreOffice-rendered PDF; set LIBREOFFICE_PATH")
     text = _normalize(_pdf_text_ordered(main_render["pdf"]))
     for fact in main_render["model"].conclusion_facts:
         assert _normalize(fact) in text, f"conclusion fact garbled in PDF: {fact}"
