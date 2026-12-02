@@ -1,0 +1,133 @@
+{
+  "meta": {
+    "period": "2026-11",
+    "data_as_of": "2026-11-30",
+    "suite_versions": {
+      "python": "3.13.14",
+      "matplotlib": "3.11.2",
+      "docxtpl": "0.20.2",
+      "python-docx": "1.2.0",
+      "pdfminer.six": "20260107",
+      "pymupdf": "2.2",
+      "LibreOffice": "26.8.3",
+      "pytest": "9.2.0"
+    }
+  },
+  "metric_definitions": {
+    "pass_rate": "通过率 = 一次通过用例数 ÷ 总用例数",
+    "sample_size": "样本量 = 当月该工具的评测用例数",
+    "adoption_rate": "采纳率 = 被采纳建议数 ÷ 建议总数",
+    "low_sample_threshold": "低样本阈值：样本量低于该值的行按低样本样式（灰色+脚注）展示"
+  },
+  "low_sample_threshold": 20,
+  "tools": [
+    {
+      "name": "代码补全助手",
+      "sample_size": 240,
+      "pass_rate": 0.912,
+      "trend": [
+        {"week": "W44", "pass_rate": 0.883},
+        {"week": "W45", "pass_rate": 0.895},
+        {"week": "W46", "pass_rate": 0.902},
+        {"week": "W47", "pass_rate": 0.912}
+      ],
+      "adoption": {
+        "suggestions": 180,
+        "accepted": 150,
+        "modified": 12,
+        "rejected": 18,
+        "rejection_reasons": {"需求理解偏差": 8, "代码风格不符": 6, "上下文缺失": 4}
+      }
+    },
+    {
+      "name": "文档写作助手",
+      "sample_size": 160,
+      "pass_rate": 0.856,
+      "trend": [
+        {"week": "W44", "pass_rate": 0.831},
+        {"week": "W45", "pass_rate": 0.844},
+        {"week": "W46", "pass_rate": 0.838},
+        {"week": "W47", "pass_rate": 0.856}
+      ],
+      "adoption": {
+        "suggestions": 120,
+        "accepted": 96,
+        "modified": 10,
+        "rejected": 14,
+        "rejection_reasons": {"需求理解偏差": 5, "文风不符": 5, "事实核对未通过": 4}
+      }
+    },
+    {
+      "name": "SQL 生成器",
+      "sample_size": 96,
+      "pass_rate": 0.771,
+      "trend": [
+        {"week": "W44", "pass_rate": 0.75},
+        {"week": "W45", "pass_rate": 0.763},
+        {"week": "W46", "pass_rate": 0.78},
+        {"week": "W47", "pass_rate": 0.771}
+      ],
+      "adoption": {
+        "suggestions": 64,
+        "accepted": 44,
+        "modified": 8,
+        "rejected": 12,
+        "rejection_reasons": {"Schema 理解错误": 7, "性能不可接受": 5}
+      }
+    },
+    {
+      "name": "知识库问答",
+      "sample_size": 132,
+      "pass_rate": 0.833,
+      "trend": [
+        {"week": "W44", "pass_rate": 0.812},
+        {"week": "W45", "pass_rate": 0.82},
+        {"week": "W46", "pass_rate": 0.829},
+        {"week": "W47", "pass_rate": 0.833}
+      ],
+      "adoption": {
+        "suggestions": 90,
+        "accepted": 72,
+        "modified": 6,
+        "rejected": 12,
+        "rejection_reasons": {"引用来源错误": 6, "答案不完整": 4, "知识过期": 2}
+      }
+    },
+    {
+      "name": "CRM 商机摘要",
+      "sample_size": 88,
+      "pass_rate": 0.795,
+      "trend": [
+        {"week": "W44", "pass_rate": 0.78},
+        {"week": "W45", "pass_rate": 0.788},
+        {"week": "W46", "pass_rate": 0.791},
+        {"week": "W47", "pass_rate": 0.795}
+      ],
+      "adoption": {
+        "suggestions": 60,
+        "accepted": 45,
+        "modified": 5,
+        "rejected": 10,
+        "rejection_reasons": {"字段抽取错误": 5, "摘要过简": 3, "其他": 2}
+      }
+    },
+    {
+      "name": "会议纪要助手",
+      "sample_size": 12,
+      "pass_rate": 0.667,
+      "trend": [
+        {"week": "W44", "pass_rate": 0.6},
+        {"week": "W45", "pass_rate": 0.667},
+        {"week": "W46", "pass_rate": 0.6},
+        {"week": "W47", "pass_rate": 0.667}
+      ],
+      "adoption": {
+        "suggestions": 15,
+        "accepted": 8,
+        "modified": 2,
+        "rejected": 5,
+        "rejection_reasons": {"要点遗漏": 3, "时间线错乱": 2}
+      }
+    }
+  ]
+}

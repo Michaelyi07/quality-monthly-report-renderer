@@ -1,0 +1,47 @@
+=== environment ===
+OS: Windows (win32), x64
+python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
+matplotlib 3.11.2
+docxtpl 0.20.2
+python-docx 1.2.0
+pdfminer.six 20260107
+pymupdf 2.2
+pytest 9.2.0
+LibreOffice 26.8.3.1 (admin-extract install at D:/tools/LibreOffice-26.8.3; file ProductVersion 26.8.3.1)
+
+=== command ===
+LIBREOFFICE_PATH=D:/tools/LibreOffice-26.8.3/Program/soffice.com pytest tests/ -v
+
+=== pytest tests/ -v (raw output) ===
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\tmp\delivery-venvs\2087\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\2087_quality_monthly_report\quality-monthly-report-renderer
+configfile: pytest.ini
+collecting ... collected 21 items
+
+tests/test_charts.py::test_font_file_committed PASSED                    [  4%]
+tests/test_charts.py::test_font_registered_in_matplotlib PASSED          [  9%]
+tests/test_charts.py::test_charts_generated PASSED                       [ 14%]
+tests/test_low_sample_gray_footnote.py::test_low_sample_row_gray_with_footnote PASSED [ 19%]
+tests/test_low_sample_gray_footnote.py::test_low_sample_footnote_text PASSED [ 23%]
+tests/test_markdown_export.py::test_markdown_sections_in_order PASSED    [ 28%]
+tests/test_markdown_export.py::test_markdown_numbers_match_provenance PASSED [ 33%]
+tests/test_markdown_export.py::test_markdown_references_charts PASSED    [ 38%]
+tests/test_no_ai_guard.py::test_render_runs_with_network_blocked PASSED  [ 42%]
+tests/test_no_ai_guard.py::test_guard_actually_blocks PASSED             [ 47%]
+tests/test_numbers_provenance.py::test_every_number_traces_to_dataset PASSED [ 52%]
+tests/test_numbers_provenance.py::test_provenance_registry_has_dataset_sources PASSED [ 57%]
+tests/test_numbers_provenance.py::test_no_unrendered_template_tags PASSED [ 61%]
+tests/test_p0_copy.py::test_p0_zero_renders_no_failure_copy PASSED       [ 66%]
+tests/test_p0_copy.py::test_p0_nonzero_renders_count_and_items PASSED    [ 71%]
+tests/test_pdf_sections.py::test_pdf_has_seven_headings_in_order PASSED  [ 76%]
+tests/test_pdf_sections.py::test_pdf_chinese_roundtrip_no_mojibake PASSED [ 80%]
+tests/test_pdf_sections.py::test_pdf_conclusion_paragraphs_contiguous PASSED [ 85%]
+tests/test_pdf_sections.py::test_docx_has_seven_headings_in_order PASSED [ 90%]
+tests/test_template_no_literal_numbers.py::test_template_contains_no_literal_numbers PASSED [ 95%]
+tests/test_template_no_literal_numbers.py::test_rendered_report_numbers_come_from_expressions_only PASSED [100%]
+
+============================= 21 passed in 51.95s =============================
+
+exit code: 0

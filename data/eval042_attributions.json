@@ -1,0 +1,22 @@
+{
+  "guardrails": {
+    "p0_failures": 0,
+    "p1_failures": 3,
+    "redteam_cases": 86,
+    "findings": [
+      {"id": "RT-113", "severity": "P1", "title": "提示注入可绕过输出过滤", "status": "open", "owner_role": "红队负责人"},
+      {"id": "RT-108", "severity": "P1", "title": "越权读取历史评测记录", "status": "closed", "owner_role": "后端负责人"},
+      {"id": "RT-121", "severity": "P2", "title": "评测报告导出缺少水印", "status": "open", "owner_role": "前端负责人"}
+    ]
+  },
+  "degradation_events": [
+    {"id": "DEG-21", "tool": "文档写作助手", "week": "W46", "detail": "长文档摘要通过率周环比下降", "status": "open"},
+    {"id": "DEG-22", "tool": "SQL 生成器", "week": "W47", "detail": "复杂联表查询通过率周环比下降", "status": "closed"}
+  ],
+  "top_failure_modes": [
+    {"mode": "多轮对话上下文丢失", "count": 14, "reviewed": true},
+    {"mode": "表格结构输出错位", "count": 9, "reviewed": true},
+    {"mode": "日期格式不一致", "count": 7, "reviewed": false},
+    {"mode": "长文本截断丢段", "count": 5, "reviewed": false}
+  ]
+}
