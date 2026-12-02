@@ -16,6 +16,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -65,9 +66,19 @@ def call(method: str, path: str, body: dict | None = None, timeout: int = 180):
             "User-Agent": "Mozilla/5.0",
         },
     )
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        raw = r.read().decode("utf-8", "replace")
-        return r.status, (json.loads(raw) if raw else {})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            raw = r.read().decode("utf-8", "replace")
+            return r.status, (json.loads(raw) if raw else {})
+    except urllib.error.HTTPError as e:
+        # E256(2026-12-02)：HTTPError 原样抛出时缺端点/响应体信息，曾把 submit 流程
+        # 内置 precheck 的 429 限流误判为「POST 被限流」（白等 580s）。异常消息必须
+        # 自含：方法+端点+状态码+Retry-After+body 摘要——归因一眼可判，无需重跑。
+        raw = e.read().decode("utf-8", "replace")
+        retry = e.headers.get("Retry-After", "?") if e.headers else "?"
+        raise RuntimeError(
+            f"HTTP {e.code} @ {method} {path} retry_after={retry} body={raw[:300]!r}"
+        ) from e
 
 
 def payload():
