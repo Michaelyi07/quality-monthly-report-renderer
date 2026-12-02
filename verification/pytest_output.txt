@@ -1,5 +1,5 @@
 === environment ===
-OS: Windows (win32), x64
+OS: Windows (win32) x64
 python 3.13.14 (main, Jun 11 2026, 04:04:46) [MSC v.1944 64 bit (AMD64)]
 matplotlib 3.11.2
 docxtpl 0.20.2
@@ -7,16 +7,16 @@ python-docx 1.2.0
 pdfminer.six 20260107
 pymupdf 2.2
 pytest 9.2.0
-LibreOffice 26.8.3.1 (admin-extract install at D:/tools/LibreOffice-26.8.3; file ProductVersion 26.8.3.1)
+LibreOffice 26.8.3.1 (headless; file ProductVersion 26.8.3.1), via LIBREOFFICE_PATH=soffice.com
 
 === command ===
-LIBREOFFICE_PATH=D:/tools/LibreOffice-26.8.3/Program/soffice.com pytest tests/ -v
+LIBREOFFICE_PATH=.../soffice.com pytest tests/ -v   (run from repo root)
 
 === pytest tests/ -v (raw output) ===
 ============================= test session starts =============================
-platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\tmp\delivery-venvs\2087\Scripts\python.exe
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- (venv python)
 cachedir: .pytest_cache
-rootdir: D:\WorkBuddyProjects\clawhunt\deliverables\2087_quality_monthly_report\quality-monthly-report-renderer
+rootdir: (repo root)
 configfile: pytest.ini
 collecting ... collected 21 items
 
@@ -42,6 +42,6 @@ tests/test_pdf_sections.py::test_docx_has_seven_headings_in_order PASSED [ 90%]
 tests/test_template_no_literal_numbers.py::test_template_contains_no_literal_numbers PASSED [ 95%]
 tests/test_template_no_literal_numbers.py::test_rendered_report_numbers_come_from_expressions_only PASSED [100%]
 
-============================= 21 passed in 51.95s =============================
+============================= 21 passed in 25.34s =============================
 
 exit code: 0

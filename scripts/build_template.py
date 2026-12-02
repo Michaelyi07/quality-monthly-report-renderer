@@ -54,6 +54,12 @@ def _loop_table(doc, headers, row_ctx, n_ctx_cols) -> None:
 def build() -> Path:
     doc = Document()
 
+    # Slightly tighter margins so the appendix version table does not spill a
+    # near-blank last page.
+    for section in doc.sections:
+        section.top_margin = Pt(62)
+        section.bottom_margin = Pt(62)
+
     _set_font(doc.styles["Normal"], 10.5)
     _set_font(doc.styles["Title"], 18, bold=True)
     _set_font(doc.styles["Heading 1"], 14, bold=True)
@@ -149,6 +155,17 @@ def build() -> Path:
     )
 
     TEMPLATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    # Drop trailing empty paragraphs (python-docx/Word keep one after the last
+    # table; it would produce a blank trailing PDF page).
+    from docx.oxml.ns import qn as _qn
+    body = doc.element.body
+    for el in reversed(list(body)):
+        if el.tag == _qn("w:p") and not "".join(el.itertext()).strip():
+            body.remove(el)
+        elif el.tag == _qn("w:sectPr"):
+            continue
+        else:
+            break
     doc.save(str(TEMPLATE_PATH))
     return TEMPLATE_PATH
 
