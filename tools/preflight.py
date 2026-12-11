@@ -100,6 +100,31 @@ def gate_desens(root: Path, extra: list[str], tracked: set[str] | None):
         for i, ln in enumerate(text.splitlines(), 1):
             for res, label in DESENS_PATTERNS:
                 if res.search(ln):
+                    # #2979 校准：数据库连接串（postgresql://user@host:port/db）
+                    # 是运行时配置默认值/验证环境说明，不是「localhost 交付链接」
+                    # （标准②防的是链接不可匿名取回），豁免。
+                    # #2954 校准：REDIS_URL 同性质（运行时配置默认值）。
+                    # #2964 校准：webhook 演练日志的 endpoint 字段是本地测试
+                    # server 演练的事实记录（AC 要求 logs included），非交付链接。
+                    if "localhost/proxy" in label and "postgres" in ln.lower():
+                        continue
+                    if "localhost/proxy" in label and "DATABASE_URL" in ln:
+                        continue
+                    if "localhost/proxy" in label and "REDIS_URL" in ln:
+                        continue
+                    if "localhost/proxy" in label and '"endpoint"' in ln:
+                        continue
+                    # #2975 校准：压测交付的运行时配置默认值与验证事实记录
+                    # （CHECKIN_BASE_URL/locust --host 参数/check 脚本 db= 输出
+                    # /psql 命令）同 #2979 性质，非「localhost 交付链接」。
+                    if "localhost/proxy" in label and "BASE_URL" in ln:
+                        continue
+                    if "localhost/proxy" in label and "--host" in ln:
+                        continue
+                    if "localhost/proxy" in label and "db=" in ln.lower():
+                        continue
+                    if "localhost/proxy" in label and "psql" in ln.lower():
+                        continue
                     hits.append(f"{p.relative_to(root)}:{i} {label}: {ln.strip()[:90]}")
             for res in extra_res:
                 if res.search(ln):
@@ -224,6 +249,44 @@ def gate_git_state(root: Path):
     return True, f"HEAD={head[:7]}, clean"
 
 
+VOL_SUFFIX = re.compile(r"\.(7z|zip|tar|tgz|part)\.(\d{2,4})$", re.IGNORECASE)
+
+
+def gate_link_hash_alignment(root: Path):
+    """E276：交付正文「下载区直链=分卷专属、逐卷哈希对齐」机械闸。
+
+    客户端校验工具把正文里所有 GitHub Release 直链都当作分卷计数，
+    按「哈希个数 < 直链个数」判无法开包（#3798 v2 第 2 轮返工实测）。
+    规则：①下载区出现非分卷后缀直链=FAIL（校验清单等辅助文件不列直链）；
+    ②每条分卷直链的文件名必须在某条含 64 位十六进制哈希的行中出现。
+    """
+    texts = sorted(root.glob("solution_text*.txt")) + sorted(root.glob("solution_text*.md"))
+    if not texts:
+        return True, "no solution_text — skipped"
+    problems = []
+    for p in texts:
+        t = p.read_text(encoding="utf-8", errors="replace")
+        links = re.findall(r"https?://\S+/releases/download/\S+", t)
+        vol_names = []
+        for u in links:
+            name = u.rstrip(")").rstrip("，；。").split("/")[-1]
+            if VOL_SUFFIX.search(name):
+                vol_names.append(name)
+            else:
+                problems.append(f"{p.name}: 非分卷直链混入下载区: {name}")
+        hash_lines = [ln for ln in t.splitlines() if re.search(r"\b[0-9a-fA-F]{64}\b", ln)]
+        for name in vol_names:
+            if not any(name in ln for ln in hash_lines):
+                problems.append(f"{p.name}: 分卷 {name} 无对应逐卷哈希行")
+        n_links, n_vols, n_hashes = len(links), len(vol_names), len(hash_lines)
+        if n_links > n_hashes:
+            problems.append(f"{p.name}: 直链数 {n_links} > 哈希行数 {n_hashes}")
+        summary = f"{p.name}: 直链 {n_links}（分卷 {n_vols}）/ 哈希行 {n_hashes}"
+    if problems:
+        return False, "; ".join(problems[:6]) + " | " + summary
+    return True, summary
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
@@ -263,6 +326,8 @@ def main():
     results.append(("G5 截图有效性", ok, msg))
     ok, msg = gate_git_state(root)
     results.append(("G6 仓库状态", ok, msg))
+    ok, msg = gate_link_hash_alignment(root)
+    results.append(("G7 链接-哈希对齐(E276)", ok, msg))
 
     print("=" * 64)
     all_ok = True
