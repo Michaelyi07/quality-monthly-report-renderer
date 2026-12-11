@@ -632,19 +632,37 @@ def fetch_outcomes_delta():
                     "outcome": fb.get("outcome"), "fingerprints": fps}
         corpus["known_patterns"] = sorted(known)
         save_corpus(corpus)
-        new_decided, new_patterns, new_items = [], [], []
+        new_decided, new_patterns, new_items, resync_items = [], [], [], []
     else:
-        items, errors = _pull_feed(max_pages=20)  # 增量：1-2 页即停（watermark 之下弃收）
+        items, errors = _pull_feed(max_pages=50)  # E259：拉满窗口（~1000 项），老 bid 定局也扫
         if errors and not items:
             return False, None, None, f"feed 拉取失败：{errors}"
         new_items = [i for i in items
                      if isinstance(i.get("bid_id"), int) and i["bid_id"] > watermark]
-        new_decided = [i for i in new_items if i.get("decided")]
+        # E259（2026-12-08 实锤：16 张今晨定局漏检）——水位只拦新 bid_id，
+        # 水位之下的 pending 老标被裁决时增量会漏。窗口内已定局但语料库没有的一并补录。
+        resync_items = [i for i in items
+                        if i.get("decided") and isinstance(i.get("bid_id"), int)
+                        and str(i["bid_id"]) not in corpus.get("entries", {})
+                        and not (isinstance(i.get("bid_id"), int) and i["bid_id"] > watermark)]
+        new_decided = [i for i in new_items if i.get("decided")] + resync_items
         new_patterns = []
         for i in new_decided:
             fb = i.get("feedback") or {}
             fps = _fingerprint(fb)
-            unseen = [p for p in fps if p not in known]
+            # E288（2026-12-11 #4592 投前对账误报）：check:{id}:{status} 是回执
+            # 描述性状态——已知 check id 的新状态组合（如 acceptance:passed）不是
+            # 死因，只入语料库不告警；未见过的 check **id**（如 security_scan 出现
+            # =平台新闸类目）仍告警。真死因键=price_position:/reason:/outcome:。
+            unseen = []
+            for p in fps:
+                if p in known:
+                    continue
+                if p.startswith("check:"):
+                    prefix = p[:p.index(":", 6) + 1]  # "check:<id>:"
+                    if any(k.startswith(prefix) for k in known):
+                        continue  # 已知检查项的新状态组合：记录、不告警
+                unseen.append(p)
             if unseen:
                 new_patterns.append({"bid_id": i["bid_id"],
                                      "pid": (i.get("problem") or {}).get("id"),
@@ -653,9 +671,11 @@ def fetch_outcomes_delta():
                 "pid": (i.get("problem") or {}).get("id"),
                 "outcome": fb.get("outcome"), "fingerprints": fps}
             known.update(fps)
-        if new_items:
-            corpus["watermark_bid_id"] = max(watermark,
-                                             max(i["bid_id"] for i in new_items))
+        above_wm = [i["bid_id"] for i in new_items
+                    if isinstance(i.get("bid_id"), int) and i["bid_id"] > watermark]
+        if new_items or resync_items:
+            if above_wm:
+                corpus["watermark_bid_id"] = max(watermark, max(above_wm))
             corpus["known_patterns"] = sorted(known)
             save_corpus(corpus)
     # 汇总（含 lessons 聚合，1 GET）
@@ -665,6 +685,7 @@ def fetch_outcomes_delta():
                "watermark_bid_id": corpus.get("watermark_bid_id"),
                "corpus_decided": len(corpus.get("entries") or {}),
                "new_pulled": len(new_items), "new_decided": len(new_decided),
+               "resynced_below_watermark": len(resync_items),
                "new_death_patterns": new_patterns,
                "feed_errors": errors,
                "lessons_window": lessons.get("window")}
