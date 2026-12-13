@@ -1,0 +1,22 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="settings-title">设置</view>
+  <view class="card" id="settings-list" style="padding: 0;">
+    <view class="cell" id="settings-notify-row">
+      <text class="cell-label" id="settings-notify-label">接收活动通知</text>
+      <view class="switch {{notifyOn ? 'switch-on' : ''}} tap-check" id="settings-switch-notify" aria-role="switch" aria-checked="{{notifyOn}}" aria-label="接收活动通知开关" bindtap="onTap" data-act="notify">
+        <view class="switch-knob"></view>
+      </view>
+    </view>
+    <view class="cell" id="settings-font-row">
+      <text class="cell-label" id="settings-font-label">字号适配</text>
+      <text class="t-text-secondary" id="settings-font-value">跟随微信字体设置（{{fs}} 倍）</text>
+    </view>
+    <view class="cell" id="settings-cache-row">
+      <text class="cell-label" id="settings-cache-label">清除本地缓存</text>
+      <button class="t-button t-button-small tap-check" id="settings-btn-cache" bindtap="onTap" data-act="cache" aria-label="清除本地缓存">清除</button>
+    </view>
+  </view>
+  <view class="card">
+    <button class="t-button t-button-danger settings-logout tap-check" id="settings-btn-logout" bindtap="onTap" data-act="logout" aria-label="退出登录">退出登录</button>
+  </view>
+</view>

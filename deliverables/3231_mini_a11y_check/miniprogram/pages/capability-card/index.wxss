@@ -1,0 +1,3 @@
+.cap-tags { display: flex; flex-wrap: wrap; gap: 10rpx; margin-top: 14rpx; }
+.cap-tag { background: #e7f0ff; color: #0052d9; border: 1rpx solid #b5ccf5; padding: 8rpx 18rpx; }
+.cap-contact { width: 240rpx; height: 80rpx; padding: 0; margin: 0 auto; display: flex; }

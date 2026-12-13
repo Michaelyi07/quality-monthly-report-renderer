@@ -1,0 +1,23 @@
+{
+  "description": "Fictional member-space mini program a11y/large-font check fixture",
+  "appid": "wxfb0f532d608bee54",
+  "projectname": "member-space-mini-a11y",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "./",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": false,
+    "packNpmManually": false,
+    "babelSetting": {
+      "ignore": [],
+      "disablePlugins": [],
+      "outputPath": ""
+    },
+    "minifyWXML": true
+  },
+  "libVersion": "3.18.1",
+  "condition": {}
+}

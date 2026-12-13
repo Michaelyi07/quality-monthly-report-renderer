@@ -1,0 +1,32 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="opp-title">商机详情</view>
+  <view class="card">
+    <view class="card-title clamp2 text-check" id="opp-title-text" style="height: 96rpx;">
+      <view class="txt-inner-block" id="opp-title-text-inner">某新能源车企零部件年度采购合作机会（结构件方向）</view>
+    </view>
+    <view class="t-text-secondary text-check" id="opp-industry" style="margin-top: 10rpx;">
+      <view class="txt-inner-block" id="opp-industry-inner">行业：新能源汽车零部件</view>
+    </view>
+    <view class="t-text-secondary text-check" id="opp-scale">
+      <view class="txt-inner-block" id="opp-scale-inner">规模：年采购额约 800 万元（示例）</view>
+    </view>
+    <view class="t-text-secondary text-check" id="opp-mode">
+      <view class="txt-inner-block" id="opp-mode-inner">合作方式：年度框架 + 单项订单</view>
+    </view>
+    <view class="t-text-secondary text-check" id="opp-region">
+      <view class="txt-inner-block" id="opp-region-inner">区域：华东</view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="card-title" id="opp-desc-title">需求描述</view>
+    <view class="t-text clamp3 text-check" id="opp-desc" style="margin-top: 10rpx; height: 150rpx;">
+      <view class="txt-inner-block" id="opp-desc-inner">采购方为整车一级供应商，正在建立结构件合格供应商名录。要求具备 IATF 16949 认证、规模化产能与准时交付记录。首批为试制订单，通过后转入年度框架。示例信息，仅用于流程演示。</view>
+    </view>
+  </view>
+  <view class="bottom-bar" id="opp-bar">
+    <button class="t-icon-btn tap-check" id="opp-btn-share" bindtap="onTap" data-act="share" aria-label="转发商机">
+      <text class="share-icon" aria-hidden="true">⇗</text>
+    </button>
+    <button class="t-button t-button-primary opp-intent tap-check" id="opp-btn-intent" bindtap="onTap" data-act="intent" aria-label="表达合作意向">表达合作意向</button>
+  </view>
+</view>

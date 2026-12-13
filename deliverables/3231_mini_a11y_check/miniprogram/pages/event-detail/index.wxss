@@ -1,0 +1,6 @@
+.hero-img { width: 702rpx; height: 240rpx; border-radius: 12rpx; margin: 20rpx 24rpx; display: block; }
+.bottom-bar { padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); }
+.t-icon-btn { margin-right: 8rpx; }
+.fav-icon { font-size: calc(44rpx * var(--fs)); color: var(--td-text-secondary); }
+.fav-on { color: var(--td-warning-color); }
+.eventdetail-signup { flex: 1; height: 80rpx; padding: 0; }

@@ -1,0 +1,19 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="capability-title">企业能力卡</view>
+  <view class="card card-check" id="capability-main" style="height: 400rpx; overflow: hidden;">
+    <view class="card-inner" id="capability-main-inner">
+      <view class="card-title ellipsis text-check" id="capability-company">
+        <view class="txt-inner" id="capability-company-inner">示例制造有限公司</view>
+      </view>
+      <view class="t-text-secondary clamp2 text-check" id="capability-intro" style="margin-top: 10rpx;">
+        <view class="txt-inner-block" id="capability-intro-inner">精密零部件加工与装配，具备 IATF 16949 体系认证，月产能 12 万件，支持小批量试制。</view>
+      </view>
+      <view class="cap-tags" id="capability-tags">
+        <view class="chip cap-tag" wx:for="{{tags}}" wx:key="idx" id="capability-tag-{{index}}" aria-label="能力标签：{{item}}">{{item}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="card">
+    <button class="t-button t-button-primary cap-contact tap-check" id="capability-btn-contact" bindtap="onTap" data-act="contact" aria-label="联系这家企业">联系对方</button>
+  </view>
+</view>

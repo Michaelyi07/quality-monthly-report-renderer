@@ -1,0 +1,9 @@
+{
+  "name": "a11y-largefont-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "miniprogram-automator harness for large-font / reader / color checks",
+  "dependencies": {
+    "miniprogram-automator": "0.13.0"
+  }
+}

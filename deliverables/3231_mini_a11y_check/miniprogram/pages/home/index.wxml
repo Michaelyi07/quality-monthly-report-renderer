@@ -1,0 +1,51 @@
+<view class="page" style="--fs: {{fs}}">
+  <image class="banner-img" id="home-banner" src="/assets/banner.png" mode="aspectFill"></image>
+  <view class="grid4 card-check" id="home-entries">
+    <view class="card-inner" id="home-entries-inner">
+      <view class="grid4-flex">
+        <button class="entry tap-check" id="home-entry-events" bindtap="onTap" data-act="go-event-list">
+          <text class="entry-icon" aria-hidden="true">🗓</text>
+          <text class="entry-text">活动报名</text>
+        </button>
+        <button class="entry tap-check" id="home-entry-match" bindtap="onTap" data-act="go-match">
+          <text class="entry-icon" aria-hidden="true">🔗</text>
+          <text class="entry-text">资源对接</text>
+        </button>
+        <button class="entry tap-check" id="home-entry-card" bindtap="onTap" data-act="go-card">
+          <text class="entry-icon" aria-hidden="true">💳</text>
+          <text class="entry-text">我的卡片</text>
+        </button>
+        <button class="entry tap-check" id="home-entry-help" bindtap="onTap" data-act="go-help">
+          <text class="entry-icon" aria-hidden="true">❓</text>
+          <text class="entry-text">帮助中心</text>
+        </button>
+      </view>
+    </view>
+  </view>
+  <view class="t-section" id="home-latest-title">最新活动</view>
+  <block wx:for="{{events}}" wx:key="id" wx:for-item="e" wx:for-index="i">
+    <view class="card card-check" id="event-card-{{i}}" style="height: 340rpx; overflow: hidden;">
+      <view class="card-inner" id="event-card-{{i}}-inner">
+        <view class="event-top">
+          <view class="card-title ellipsis text-check" id="event-title-{{i}}" style="flex: 1;">
+            <view class="txt-inner" id="event-title-{{i}}-inner">{{e.title}}</view>
+          </view>
+          <view class="chip" id="event-state-{{i}}" aria-label="报名状态：{{e.stateLabel}}" style="background: {{e.stateColor}};">
+            <text class="chip-icon" aria-hidden="true">{{e.stateIcon}}</text>
+            <text>{{e.stateLabel}}</text>
+          </view>
+        </view>
+        <view class="t-text-secondary ellipsis text-check" id="event-time-{{i}}">
+          <view class="txt-inner" id="event-time-{{i}}-inner">时间：{{e.time}}</view>
+        </view>
+        <view class="t-text-secondary ellipsis text-check" id="event-place-{{i}}">
+          <view class="txt-inner" id="event-place-{{i}}-inner">地点：{{e.place}}</view>
+        </view>
+        <view class="t-text-secondary ellipsis text-check" id="event-quota-{{i}}">
+          <view class="txt-inner" id="event-quota-{{i}}-inner">{{e.quota}}</view>
+        </view>
+        <button class="t-button t-button-primary t-button-small tap-check" id="event-signup-{{i}}" bindtap="onTap" data-act="signup" data-i="{{i}}" aria-label="报名 {{e.title}}">立即报名</button>
+      </view>
+    </view>
+  </block>
+</view>

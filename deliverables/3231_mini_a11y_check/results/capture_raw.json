@@ -1,0 +1,2374 @@
+{
+  "platforms": {
+    "ios": {
+      "fontSizeSetting": 25.5,
+      "scale": 1.5,
+      "minTapPx": 44,
+      "pages": {
+        "home": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "event-title-0",
+                "w": 254,
+                "h": 35,
+                "iw": 336,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 263.9,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 266.4,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 90.2,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-1",
+                "w": 254.6,
+                "h": 35,
+                "iw": 336,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 263.9,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 195,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 100.7,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [
+              {
+                "id": "home-entries",
+                "w": 390,
+                "h": 121,
+                "iw": 390,
+                "ih": 97,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-0",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 151.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-1",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 151.8,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "home-entry-events",
+                "w": 97.5,
+                "h": 97
+              },
+              {
+                "id": "home-entry-match",
+                "w": 97.5,
+                "h": 97
+              },
+              {
+                "id": "home-entry-card",
+                "w": 97.5,
+                "h": 97
+              },
+              {
+                "id": "home-entry-help",
+                "w": 97.5,
+                "h": 97
+              },
+              {
+                "id": "event-signup-0",
+                "w": 98,
+                "h": 29
+              },
+              {
+                "id": "event-signup-1",
+                "w": 98,
+                "h": 29
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "home-entry-events",
+              "w": 97.5,
+              "h": 96.984375,
+              "handlerFired": true
+            },
+            {
+              "id": "home-entry-match",
+              "w": 97.5,
+              "h": 96.984375,
+              "handlerFired": true
+            },
+            {
+              "id": "home-entry-card",
+              "w": 97.5,
+              "h": 96.984375,
+              "handlerFired": true
+            },
+            {
+              "id": "home-entry-help",
+              "w": 97.5,
+              "h": 96.984375,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-0",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-1",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/home.ios.max.png"
+        },
+        "event-list": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "event-title-0",
+                "w": 254,
+                "h": 35,
+                "iw": 336,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 263.9,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 266.4,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 90.2,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-1",
+                "w": 251,
+                "h": 35,
+                "iw": 432,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 263.9,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 136.5,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 78,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-2",
+                "w": 254.3,
+                "h": 35,
+                "iw": 288,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-2",
+                "w": 342,
+                "h": 29.3,
+                "iw": 263.9,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-2",
+                "w": 342,
+                "h": 29.3,
+                "iw": 267.8,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-2",
+                "w": 342,
+                "h": 29.3,
+                "iw": 90.2,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-3",
+                "w": 254.6,
+                "h": 35,
+                "iw": 336,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-3",
+                "w": 342,
+                "h": 29.3,
+                "iw": 263.9,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-3",
+                "w": 342,
+                "h": 29.3,
+                "iw": 195,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-3",
+                "w": 342,
+                "h": 29.3,
+                "iw": 100.7,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [
+              {
+                "id": "eventlist-tabs",
+                "w": 390,
+                "h": 57.8,
+                "iw": 366,
+                "ih": 49.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-0",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 151.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-1",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 151.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-2",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 151.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-3",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 151.8,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "eventlist-tab-all",
+                "w": 49,
+                "h": 49.8
+              },
+              {
+                "id": "eventlist-tab-open",
+                "w": 71.5,
+                "h": 49.8
+              },
+              {
+                "id": "eventlist-tab-done",
+                "w": 71.5,
+                "h": 49.8
+              },
+              {
+                "id": "event-signup-0",
+                "w": 98,
+                "h": 29
+              },
+              {
+                "id": "event-signup-1",
+                "w": 98,
+                "h": 29
+              },
+              {
+                "id": "event-signup-2",
+                "w": 98,
+                "h": 29
+              },
+              {
+                "id": "event-signup-3",
+                "w": 98,
+                "h": 29
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "eventlist-tab-all",
+              "w": 49,
+              "h": 49.75,
+              "handlerFired": true
+            },
+            {
+              "id": "eventlist-tab-open",
+              "w": 71.5,
+              "h": 49.75,
+              "handlerFired": true
+            },
+            {
+              "id": "eventlist-tab-done",
+              "w": 71.5,
+              "h": 49.75,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-0",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-1",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-2",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-3",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/event-list.ios.max.png"
+        },
+        "event-detail": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "eventdetail-title",
+                "w": 342,
+                "h": 49,
+                "iw": 342,
+                "ih": 70,
+                "wOver": false,
+                "hOver": true
+              },
+              {
+                "id": "eventdetail-time",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "eventdetail-place",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "eventdetail-quota",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "eventdetail-desc",
+                "w": 342,
+                "h": 78,
+                "iw": 342,
+                "ih": 94.5,
+                "wOver": false,
+                "hOver": true
+              }
+            ],
+            "cards": [],
+            "taps": [
+              {
+                "id": "eventdetail-btn-fav",
+                "w": 45,
+                "h": 45
+              },
+              {
+                "id": "eventdetail-btn-signup",
+                "w": 317,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "eventdetail-btn-fav",
+              "w": 45,
+              "h": 45,
+              "handlerFired": true
+            },
+            {
+              "id": "eventdetail-btn-signup",
+              "w": 317,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/event-detail.ios.max.png"
+        },
+        "registration": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [],
+            "cards": [],
+            "taps": [
+              {
+                "id": "reg-count-minus",
+                "w": 33.3,
+                "h": 29
+              },
+              {
+                "id": "reg-count-plus",
+                "w": 39.5,
+                "h": 29
+              },
+              {
+                "id": "reg-btn-submit",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "reg-count-minus",
+              "w": 33.34375,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "reg-count-plus",
+              "w": 39.5,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "reg-btn-submit",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/registration.ios.max.png"
+        },
+        "member-card": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [],
+            "cards": [
+              {
+                "id": "membercard-actions",
+                "w": 366,
+                "h": 65,
+                "iw": 342,
+                "ih": 41,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "membercard-btn-show",
+                "w": 124,
+                "h": 41
+              },
+              {
+                "id": "membercard-btn-refresh",
+                "w": 73,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "membercard-btn-show",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            },
+            {
+              "id": "membercard-btn-refresh",
+              "w": 73,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/member-card.ios.max.png"
+        },
+        "capability-card": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "capability-company",
+                "w": 342,
+                "h": 35,
+                "iw": 192,
+                "ih": 35,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "capability-intro",
+                "w": 342,
+                "h": 58.5,
+                "iw": 342,
+                "ih": 58.5,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [
+              {
+                "id": "capability-main",
+                "w": 366,
+                "h": 232,
+                "iw": 342,
+                "ih": 180.9,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "capability-btn-contact",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "capability-btn-contact",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/capability-card.ios.max.png"
+        },
+        "resource-match": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "match-demand",
+                "w": 342,
+                "h": 58.5,
+                "iw": 342,
+                "ih": 58.5,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "match-name-0",
+                "w": 232.2,
+                "h": 35,
+                "iw": 240,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "match-tagline-0",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "match-name-1",
+                "w": 232.7,
+                "h": 35,
+                "iw": 264,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "match-tagline-1",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "match-name-2",
+                "w": 235.5,
+                "h": 35,
+                "iw": 288,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "match-tagline-2",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [],
+            "taps": [
+              {
+                "id": "match-btn-invite-0",
+                "w": 98,
+                "h": 29
+              },
+              {
+                "id": "match-btn-invite-1",
+                "w": 98,
+                "h": 29
+              },
+              {
+                "id": "match-btn-invite-2",
+                "w": 98,
+                "h": 29
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "match-btn-invite-0",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "match-btn-invite-1",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "match-btn-invite-2",
+              "w": 98,
+              "h": 29,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/resource-match.ios.max.png"
+        },
+        "opportunity-detail": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "opp-title-text",
+                "w": 342,
+                "h": 49,
+                "iw": 342,
+                "ih": 70,
+                "wOver": false,
+                "hOver": true
+              },
+              {
+                "id": "opp-industry",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-scale",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-mode",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-region",
+                "w": 342,
+                "h": 29.3,
+                "iw": 342,
+                "ih": 29.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-desc",
+                "w": 342,
+                "h": 78,
+                "iw": 342,
+                "ih": 94.5,
+                "wOver": false,
+                "hOver": true
+              }
+            ],
+            "cards": [],
+            "taps": [
+              {
+                "id": "opp-btn-share",
+                "w": 36.1,
+                "h": 45
+              },
+              {
+                "id": "opp-btn-intent",
+                "w": 329.9,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "opp-btn-share",
+              "w": 36.125,
+              "h": 45,
+              "handlerFired": true
+            },
+            {
+              "id": "opp-btn-intent",
+              "w": 329.875,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/opportunity-detail.ios.max.png"
+        },
+        "message-center": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "msg-title-text-0",
+                "w": 322,
+                "h": 32,
+                "iw": 382.5,
+                "ih": 32,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-0",
+                "w": 322,
+                "h": 24,
+                "iw": 322,
+                "ih": 24,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-title-text-1",
+                "w": 322,
+                "h": 32,
+                "iw": 360,
+                "ih": 32,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-1",
+                "w": 322,
+                "h": 26,
+                "iw": 322,
+                "ih": 26,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-title-text-2",
+                "w": 336,
+                "h": 32,
+                "iw": 337.5,
+                "ih": 32,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-2",
+                "w": 336,
+                "h": 24,
+                "iw": 336,
+                "ih": 24,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-title-text-3",
+                "w": 336,
+                "h": 32,
+                "iw": 135,
+                "ih": 32,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-3",
+                "w": 336,
+                "h": 24,
+                "iw": 336,
+                "ih": 24,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [],
+            "taps": []
+          },
+          "taps": [],
+          "screenshot": "screenshots/message-center.ios.max.png"
+        },
+        "profile": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [],
+            "cards": [
+              {
+                "id": "profile-list",
+                "w": 366,
+                "h": 308.4,
+                "iw": 366,
+                "ih": 308.4,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "profile-item-0",
+                "w": 366,
+                "h": 61.7
+              },
+              {
+                "id": "profile-item-1",
+                "w": 366,
+                "h": 61.7
+              },
+              {
+                "id": "profile-item-2",
+                "w": 366,
+                "h": 61.7
+              },
+              {
+                "id": "profile-item-3",
+                "w": 366,
+                "h": 61.7
+              },
+              {
+                "id": "profile-item-4",
+                "w": 366,
+                "h": 61.7
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "profile-item-0",
+              "w": 366,
+              "h": 61.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-1",
+              "w": 366,
+              "h": 61.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-2",
+              "w": 366,
+              "h": 61.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-3",
+              "w": 366,
+              "h": 61.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-4",
+              "w": 366,
+              "h": 61.6875,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/profile.ios.max.png"
+        },
+        "settings": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [],
+            "cards": [],
+            "taps": [
+              {
+                "id": "settings-switch-notify",
+                "w": 47,
+                "h": 27
+              },
+              {
+                "id": "settings-btn-cache",
+                "w": 59,
+                "h": 29
+              },
+              {
+                "id": "settings-btn-logout",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "settings-switch-notify",
+              "w": 47,
+              "h": 27,
+              "handlerFired": true
+            },
+            {
+              "id": "settings-btn-cache",
+              "w": 59,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "settings-btn-logout",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/settings.ios.max.png"
+        },
+        "help": {
+          "ok": true,
+          "fs": 1.5,
+          "fontSizeSetting": 25.5,
+          "platform": "ios",
+          "checkResults": {
+            "texts": [],
+            "cards": [],
+            "taps": [
+              {
+                "id": "faq-q-0",
+                "w": 342,
+                "h": 35.7
+              },
+              {
+                "id": "faq-q-1",
+                "w": 342,
+                "h": 35.7
+              },
+              {
+                "id": "faq-q-2",
+                "w": 342,
+                "h": 35.7
+              },
+              {
+                "id": "help-btn-service",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "faq-q-0",
+              "w": 342,
+              "h": 35.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "faq-q-1",
+              "w": 342,
+              "h": 35.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "faq-q-2",
+              "w": 342,
+              "h": 35.6875,
+              "handlerFired": true
+            },
+            {
+              "id": "help-btn-service",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/help.ios.max.png"
+        }
+      }
+    },
+    "android": {
+      "fontSizeSetting": 26,
+      "scale": 1.625,
+      "minTapPx": 48,
+      "pages": {
+        "home": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "event-title-0",
+                "w": 247.3,
+                "h": 38,
+                "iw": 365.1,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 286.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 289.5,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 98,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-1",
+                "w": 248.6,
+                "h": 38,
+                "iw": 365.1,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 286.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 211.9,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 109.5,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [
+              {
+                "id": "home-entries",
+                "w": 390,
+                "h": 128.3,
+                "iw": 390,
+                "ih": 104.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-0",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 162.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-1",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 162.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "home-entry-events",
+                "w": 97.5,
+                "h": 104.3
+              },
+              {
+                "id": "home-entry-match",
+                "w": 97.5,
+                "h": 104.3
+              },
+              {
+                "id": "home-entry-card",
+                "w": 97.5,
+                "h": 104.3
+              },
+              {
+                "id": "home-entry-help",
+                "w": 97.5,
+                "h": 104.3
+              },
+              {
+                "id": "event-signup-0",
+                "w": 104.8,
+                "h": 29
+              },
+              {
+                "id": "event-signup-1",
+                "w": 104.8,
+                "h": 29
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "home-entry-events",
+              "w": 97.5,
+              "h": 104.265625,
+              "handlerFired": true
+            },
+            {
+              "id": "home-entry-match",
+              "w": 97.5,
+              "h": 104.265625,
+              "handlerFired": true
+            },
+            {
+              "id": "home-entry-card",
+              "w": 97.5,
+              "h": 104.265625,
+              "handlerFired": true
+            },
+            {
+              "id": "home-entry-help",
+              "w": 97.5,
+              "h": 104.265625,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-0",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-1",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/home.android.max.png"
+        },
+        "event-list": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "event-title-0",
+                "w": 247.3,
+                "h": 38,
+                "iw": 365.1,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 286.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 289.5,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 98,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-1",
+                "w": 244.8,
+                "h": 38,
+                "iw": 469.5,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 286.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 148.3,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 84.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-2",
+                "w": 248.3,
+                "h": 38,
+                "iw": 313,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-2",
+                "w": 342,
+                "h": 31.8,
+                "iw": 286.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-2",
+                "w": 342,
+                "h": 31.8,
+                "iw": 291,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-2",
+                "w": 342,
+                "h": 31.8,
+                "iw": 98,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-title-3",
+                "w": 248.6,
+                "h": 38,
+                "iw": 365.1,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "event-time-3",
+                "w": 342,
+                "h": 31.8,
+                "iw": 286.8,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-place-3",
+                "w": 342,
+                "h": 31.8,
+                "iw": 211.9,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-quota-3",
+                "w": 342,
+                "h": 31.8,
+                "iw": 109.5,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [
+              {
+                "id": "eventlist-tabs",
+                "w": 390,
+                "h": 60.7,
+                "iw": 366,
+                "ih": 52.7,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-0",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 162.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-1",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 162.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-2",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 162.3,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "event-card-3",
+                "w": 366,
+                "h": 200,
+                "iw": 342,
+                "ih": 162.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "eventlist-tab-all",
+                "w": 52.9,
+                "h": 52.7
+              },
+              {
+                "id": "eventlist-tab-open",
+                "w": 77.4,
+                "h": 52.7
+              },
+              {
+                "id": "eventlist-tab-done",
+                "w": 77.4,
+                "h": 52.7
+              },
+              {
+                "id": "event-signup-0",
+                "w": 104.8,
+                "h": 29
+              },
+              {
+                "id": "event-signup-1",
+                "w": 104.8,
+                "h": 29
+              },
+              {
+                "id": "event-signup-2",
+                "w": 104.8,
+                "h": 29
+              },
+              {
+                "id": "event-signup-3",
+                "w": 104.8,
+                "h": 29
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "eventlist-tab-all",
+              "w": 52.90625,
+              "h": 52.671875,
+              "handlerFired": true
+            },
+            {
+              "id": "eventlist-tab-open",
+              "w": 77.359375,
+              "h": 52.671875,
+              "handlerFired": true
+            },
+            {
+              "id": "eventlist-tab-done",
+              "w": 77.359375,
+              "h": 52.671875,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-0",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-1",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-2",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "event-signup-3",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/event-list.android.max.png"
+        },
+        "event-detail": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "eventdetail-title",
+                "w": 342,
+                "h": 49,
+                "iw": 342,
+                "ih": 76,
+                "wOver": false,
+                "hOver": true
+              },
+              {
+                "id": "eventdetail-time",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "eventdetail-place",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "eventdetail-quota",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "eventdetail-desc",
+                "w": 342,
+                "h": 78,
+                "iw": 342,
+                "ih": 102.7,
+                "wOver": false,
+                "hOver": true
+              }
+            ],
+            "cards": [],
+            "taps": [
+              {
+                "id": "eventdetail-btn-fav",
+                "w": 47.9,
+                "h": 47.9
+              },
+              {
+                "id": "eventdetail-btn-signup",
+                "w": 314.1,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "eventdetail-btn-fav",
+              "w": 47.875,
+              "h": 47.859375,
+              "handlerFired": true
+            },
+            {
+              "id": "eventdetail-btn-signup",
+              "w": 314.125,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/event-detail.android.max.png"
+        },
+        "registration": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [],
+            "cards": [],
+            "taps": [
+              {
+                "id": "reg-count-minus",
+                "w": 34.5,
+                "h": 29
+              },
+              {
+                "id": "reg-count-plus",
+                "w": 41.2,
+                "h": 29
+              },
+              {
+                "id": "reg-btn-submit",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "reg-count-minus",
+              "w": 34.5,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "reg-count-plus",
+              "w": 41.203125,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "reg-btn-submit",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/registration.android.max.png"
+        },
+        "member-card": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [],
+            "cards": [
+              {
+                "id": "membercard-actions",
+                "w": 366,
+                "h": 67.3,
+                "iw": 342,
+                "ih": 43.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "membercard-btn-show",
+                "w": 124,
+                "h": 41
+              },
+              {
+                "id": "membercard-btn-refresh",
+                "w": 76.9,
+                "h": 43.3
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "membercard-btn-show",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            },
+            {
+              "id": "membercard-btn-refresh",
+              "w": 76.90625,
+              "h": 43.34375,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/member-card.android.max.png"
+        },
+        "capability-card": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "capability-company",
+                "w": 342,
+                "h": 38,
+                "iw": 208.6,
+                "ih": 38,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "capability-intro",
+                "w": 342,
+                "h": 63.6,
+                "iw": 342,
+                "ih": 63.6,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [
+              {
+                "id": "capability-main",
+                "w": 366,
+                "h": 232,
+                "iw": 342,
+                "ih": 193.3,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "capability-btn-contact",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "capability-btn-contact",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/capability-card.android.max.png"
+        },
+        "resource-match": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "match-demand",
+                "w": 342,
+                "h": 63.6,
+                "iw": 342,
+                "ih": 63.6,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "match-name-0",
+                "w": 222.7,
+                "h": 38,
+                "iw": 260.8,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "match-tagline-0",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "match-name-1",
+                "w": 223.2,
+                "h": 38,
+                "iw": 286.9,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "match-tagline-1",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "match-name-2",
+                "w": 226.2,
+                "h": 38,
+                "iw": 313,
+                "ih": 38,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "match-tagline-2",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [],
+            "taps": [
+              {
+                "id": "match-btn-invite-0",
+                "w": 104.8,
+                "h": 29
+              },
+              {
+                "id": "match-btn-invite-1",
+                "w": 104.8,
+                "h": 29
+              },
+              {
+                "id": "match-btn-invite-2",
+                "w": 104.8,
+                "h": 29
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "match-btn-invite-0",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "match-btn-invite-1",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "match-btn-invite-2",
+              "w": 104.765625,
+              "h": 29,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/resource-match.android.max.png"
+        },
+        "opportunity-detail": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "opp-title-text",
+                "w": 342,
+                "h": 49,
+                "iw": 342,
+                "ih": 76,
+                "wOver": false,
+                "hOver": true
+              },
+              {
+                "id": "opp-industry",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-scale",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-mode",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-region",
+                "w": 342,
+                "h": 31.8,
+                "iw": 342,
+                "ih": 31.8,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "opp-desc",
+                "w": 342,
+                "h": 78,
+                "iw": 342,
+                "ih": 102.7,
+                "wOver": false,
+                "hOver": true
+              }
+            ],
+            "cards": [],
+            "taps": [
+              {
+                "id": "opp-btn-share",
+                "w": 38.2,
+                "h": 47.9
+              },
+              {
+                "id": "opp-btn-intent",
+                "w": 327.8,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "opp-btn-share",
+              "w": 38.21875,
+              "h": 47.859375,
+              "handlerFired": true
+            },
+            {
+              "id": "opp-btn-intent",
+              "w": 327.78125,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/opportunity-detail.android.max.png"
+        },
+        "message-center": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [
+              {
+                "id": "msg-title-text-0",
+                "w": 322,
+                "h": 35,
+                "iw": 415.7,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-0",
+                "w": 322,
+                "h": 26,
+                "iw": 322,
+                "ih": 26,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-title-text-1",
+                "w": 322,
+                "h": 35,
+                "iw": 391.2,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-1",
+                "w": 322,
+                "h": 29,
+                "iw": 322,
+                "ih": 29,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-title-text-2",
+                "w": 336,
+                "h": 35,
+                "iw": 366.8,
+                "ih": 35,
+                "wOver": true,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-2",
+                "w": 336,
+                "h": 26,
+                "iw": 336,
+                "ih": 26,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-title-text-3",
+                "w": 336,
+                "h": 35,
+                "iw": 146.7,
+                "ih": 35,
+                "wOver": false,
+                "hOver": false
+              },
+              {
+                "id": "msg-time-3",
+                "w": 336,
+                "h": 26,
+                "iw": 336,
+                "ih": 26,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "cards": [],
+            "taps": []
+          },
+          "taps": [],
+          "screenshot": "screenshots/message-center.android.max.png"
+        },
+        "profile": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [],
+            "cards": [
+              {
+                "id": "profile-list",
+                "w": 366,
+                "h": 323.9,
+                "iw": 366,
+                "ih": 323.9,
+                "wOver": false,
+                "hOver": false
+              }
+            ],
+            "taps": [
+              {
+                "id": "profile-item-0",
+                "w": 366,
+                "h": 64.8
+              },
+              {
+                "id": "profile-item-1",
+                "w": 366,
+                "h": 64.8
+              },
+              {
+                "id": "profile-item-2",
+                "w": 366,
+                "h": 64.8
+              },
+              {
+                "id": "profile-item-3",
+                "w": 366,
+                "h": 64.8
+              },
+              {
+                "id": "profile-item-4",
+                "w": 366,
+                "h": 64.8
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "profile-item-0",
+              "w": 366,
+              "h": 64.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-1",
+              "w": 366,
+              "h": 64.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-2",
+              "w": 366,
+              "h": 64.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-3",
+              "w": 366,
+              "h": 64.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "profile-item-4",
+              "w": 366,
+              "h": 64.78125,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/profile.android.max.png"
+        },
+        "settings": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [],
+            "cards": [],
+            "taps": [
+              {
+                "id": "settings-switch-notify",
+                "w": 47,
+                "h": 27
+              },
+              {
+                "id": "settings-btn-cache",
+                "w": 62.4,
+                "h": 29
+              },
+              {
+                "id": "settings-btn-logout",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "settings-switch-notify",
+              "w": 47,
+              "h": 27,
+              "handlerFired": true
+            },
+            {
+              "id": "settings-btn-cache",
+              "w": 62.390625,
+              "h": 29,
+              "handlerFired": true
+            },
+            {
+              "id": "settings-btn-logout",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/settings.android.max.png"
+        },
+        "help": {
+          "ok": true,
+          "fs": 1.63,
+          "fontSizeSetting": 26,
+          "platform": "android",
+          "checkResults": {
+            "texts": [],
+            "cards": [],
+            "taps": [
+              {
+                "id": "faq-q-0",
+                "w": 342,
+                "h": 38.8
+              },
+              {
+                "id": "faq-q-1",
+                "w": 342,
+                "h": 38.8
+              },
+              {
+                "id": "faq-q-2",
+                "w": 342,
+                "h": 38.8
+              },
+              {
+                "id": "help-btn-service",
+                "w": 124,
+                "h": 41
+              }
+            ]
+          },
+          "taps": [
+            {
+              "id": "faq-q-0",
+              "w": 342,
+              "h": 38.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "faq-q-1",
+              "w": 342,
+              "h": 38.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "faq-q-2",
+              "w": 342,
+              "h": 38.78125,
+              "handlerFired": true
+            },
+            {
+              "id": "help-btn-service",
+              "w": 124,
+              "h": 41,
+              "handlerFired": true
+            }
+          ],
+          "screenshot": "screenshots/help.android.max.png"
+        }
+      }
+    }
+  },
+  "errors": [],
+  "devtools": {
+    "SDKVersion": "3.18.1",
+    "platform": "devtools",
+    "version": "8.0.5"
+  }
+}

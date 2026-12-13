@@ -1,0 +1,29 @@
+<view class="page" style="--fs: {{fs}}">
+  <image class="hero-img" id="eventdetail-hero" src="/assets/hero.png" mode="aspectFill" aria-hidden="true"></image>
+  <view class="card">
+    <view class="card-title clamp2 text-check" id="eventdetail-title" style="height: 96rpx;">
+      <view class="txt-inner-block" id="eventdetail-title-inner">会员企业供需对接会（第六期）：制造与检测专场</view>
+    </view>
+    <view class="t-text-secondary text-check" id="eventdetail-time" style="margin-top: 12rpx;">
+      <view class="txt-inner-block" id="eventdetail-time-inner">时间：2026-12-20 14:00-17:00</view>
+    </view>
+    <view class="t-text-secondary text-check" id="eventdetail-place">
+      <view class="txt-inner-block" id="eventdetail-place-inner">地点：园区会议中心 B1 报告厅</view>
+    </view>
+    <view class="t-text-secondary text-check" id="eventdetail-quota">
+      <view class="txt-inner-block" id="eventdetail-quota-inner">名额：限额 80 家，每家企业 2 人</view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="card-title" id="eventdetail-desc-title">活动介绍</view>
+    <view class="t-text clamp3 text-check" id="eventdetail-desc" style="margin-top: 10rpx; height: 150rpx;">
+      <view class="txt-inner-block" id="eventdetail-desc-inner">本期对接会聚焦制造与检测领域，已有 32 家会员企业报名。现场按行业分桌洽谈，配备供需清单手册。参会企业请提前 15 分钟签到，携带最新企业简介与需求清单。活动全程不收取任何费用，名额以报名审核通过为准。</view>
+    </view>
+  </view>
+  <view class="bottom-bar" id="eventdetail-bar">
+    <button class="t-icon-btn tap-check" id="eventdetail-btn-fav" bindtap="onTap" data-act="fav">
+      <text class="fav-icon {{favOn ? 'fav-on' : ''}}" aria-hidden="true">☆</text>
+    </button>
+    <button class="t-button t-button-primary eventdetail-signup tap-check" id="eventdetail-btn-signup" bindtap="onTap" data-act="signup" aria-label="立即报名本场活动">立即报名</button>
+  </view>
+</view>

@@ -1,0 +1,228 @@
+{
+  "reader": "VoiceOver",
+  "platform": "ios",
+  "fontSizeSetting": 25.5,
+  "method": "mini-program runtime element semantic enumeration (aria-label / visible text / aria-hidden via class selectors); spoken_text derived as label+role; no physical VoiceOver/TalkBack session on this Windows host — limitation stated in README",
+  "pages": [
+    {
+      "page_id": "home",
+      "ac_name": "homepage",
+      "route": "pages/home/index",
+      "elements": [
+        {
+          "element_id": "event-signup-0",
+          "selector": ".t-button",
+          "role": "button",
+          "accessible_label": "报名 会员企业供需对接会（第六期）",
+          "visible_text": "立即报名",
+          "spoken_text": "报名 会员企业供需对接会（第六期）, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "event-signup-1",
+          "selector": ".t-button",
+          "role": "button",
+          "accessible_label": "报名 新春会员联谊暨资源互换茶话会",
+          "visible_text": "立即报名",
+          "spoken_text": "报名 新春会员联谊暨资源互换茶话会, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "home-entry-events",
+          "selector": ".entry",
+          "role": "button",
+          "accessible_label": null,
+          "visible_text": "🗓活动报名",
+          "spoken_text": "🗓活动报名, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "home-entry-match",
+          "selector": ".entry",
+          "role": "button",
+          "accessible_label": null,
+          "visible_text": "🔗资源对接",
+          "spoken_text": "🔗资源对接, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "home-entry-card",
+          "selector": ".entry",
+          "role": "button",
+          "accessible_label": null,
+          "visible_text": "💳我的卡片",
+          "spoken_text": "💳我的卡片, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "home-entry-help",
+          "selector": ".entry",
+          "role": "button",
+          "accessible_label": null,
+          "visible_text": "❓帮助中心",
+          "spoken_text": "❓帮助中心, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "home-banner",
+          "selector": ".banner-img",
+          "role": "image",
+          "accessible_label": null,
+          "visible_text": null,
+          "spoken_text": null,
+          "decorative": false,
+          "result": "informative_image_no_description"
+        }
+      ]
+    },
+    {
+      "page_id": "event-detail",
+      "ac_name": "event details",
+      "route": "pages/event-detail/index",
+      "elements": [
+        {
+          "element_id": "eventdetail-btn-signup",
+          "selector": ".t-button",
+          "role": "button",
+          "accessible_label": "立即报名本场活动",
+          "visible_text": "立即报名",
+          "spoken_text": "立即报名本场活动, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "eventdetail-btn-fav",
+          "selector": ".t-icon-btn",
+          "role": "button",
+          "accessible_label": null,
+          "visible_text": "☆",
+          "spoken_text": null,
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "unlabeled_interactive"
+        },
+        {
+          "element_id": "eventdetail-hero",
+          "selector": ".hero-img",
+          "role": "image",
+          "accessible_label": null,
+          "visible_text": null,
+          "spoken_text": null,
+          "decorative": true,
+          "result": "decorative_hidden"
+        }
+      ]
+    },
+    {
+      "page_id": "registration",
+      "ac_name": "registration",
+      "route": "pages/registration/index",
+      "elements": [
+        {
+          "element_id": "reg-count-minus",
+          "selector": ".t-button",
+          "role": "button",
+          "accessible_label": "减少随行人数",
+          "visible_text": "−",
+          "spoken_text": "减少随行人数, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "reg-count-plus",
+          "selector": ".t-button",
+          "role": "button",
+          "accessible_label": "增加随行人数",
+          "visible_text": "＋",
+          "spoken_text": "增加随行人数, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "reg-btn-submit",
+          "selector": ".t-button",
+          "role": "button",
+          "accessible_label": "提交报名",
+          "visible_text": "提交报名",
+          "spoken_text": "提交报名, 按钮",
+          "state": {
+            "aria-checked": null,
+            "aria-expanded": null
+          },
+          "result": "pass"
+        },
+        {
+          "element_id": "reg-status-pending",
+          "selector": ".reg-chip",
+          "role": "text",
+          "accessible_label": "报名状态：待审核",
+          "visible_text": "◷待审核",
+          "spoken_text": "报名状态：待审核, 文本",
+          "result": "pass"
+        },
+        {
+          "element_id": "reg-status-confirmed",
+          "selector": ".reg-chip",
+          "role": "text",
+          "accessible_label": "报名状态：已报名",
+          "visible_text": "✔已报名",
+          "spoken_text": "报名状态：已报名, 文本",
+          "result": "pass"
+        },
+        {
+          "element_id": "reg-status-cancelled",
+          "selector": ".reg-chip",
+          "role": "text",
+          "accessible_label": "报名状态：已取消",
+          "visible_text": "✖已取消",
+          "spoken_text": "报名状态：已取消, 文本",
+          "result": "pass"
+        },
+        {
+          "element_id": "reg-status-full",
+          "selector": ".reg-chip",
+          "role": "text",
+          "accessible_label": "报名状态：已满员",
+          "visible_text": "⊘已满员",
+          "spoken_text": "报名状态：已满员, 文本",
+          "result": "pass"
+        }
+      ]
+    }
+  ]
+}

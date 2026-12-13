@@ -1,0 +1,5 @@
+.profile-user { display: flex; align-items: center; }
+.profile-avatar { width: 96rpx; height: 96rpx; border-radius: 50%; margin-right: 20rpx; flex: none; }
+.profile-item { width: 100%; text-align: left; border: none; border-radius: 0; background: #fff; padding: 26rpx 24rpx; display: flex; justify-content: space-between; align-items: center; line-height: 1.4; }
+.profile-item::after { border: none; }
+.profile-chevron { color: var(--td-gray-color-4); font-size: calc(34rpx * var(--fs)); }

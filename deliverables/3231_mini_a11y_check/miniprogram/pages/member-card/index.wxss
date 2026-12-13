@@ -1,0 +1,8 @@
+.member-main { background: linear-gradient(135deg, #0052d9, #266fe8); color: #fff; }
+.member-company { color: #fff; font-size: calc(32rpx * var(--fs)); }
+.member-level { color: rgba(255,255,255,.9); margin-top: 8rpx; font-size: calc(26rpx * var(--fs)); }
+.member-qr { width: 120rpx; height: 120rpx; margin-top: 16rpx; }
+.member-stats { display: flex; justify-content: space-between; }
+.stat-col { display: flex; flex-direction: column; }
+.member-actions-flex { display: flex; gap: 12rpx; }
+.member-show { width: 240rpx; height: 80rpx; padding: 0; }

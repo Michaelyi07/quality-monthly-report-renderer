@@ -1,0 +1,15 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="help-title">帮助中心</view>
+  <view class="card" wx:for="{{faqs}}" wx:key="idx" wx:for-item="f" wx:for-index="i" id="faq-{{i}}">
+    <button class="faq-q tap-check" id="faq-q-{{i}}" aria-expanded="{{f.open}}" bindtap="onFaq" data-i="{{i}}" aria-label="常见问题：{{f.q}}">
+      <text class="cell-label" id="faq-q-text-{{i}}">{{f.q}}</text>
+      <text class="faq-arrow" aria-hidden="true">{{f.open ? '⌄' : '›'}}</text>
+    </button>
+    <view class="t-text-secondary faq-a text-check" wx:if="{{f.open}}" id="faq-a-{{i}}">
+      <view class="txt-inner-block" id="faq-a-{{i}}-inner">{{f.a}}</view>
+    </view>
+  </view>
+  <view class="card">
+    <button class="t-button t-button-primary help-service tap-check" id="help-btn-service" bindtap="onTap" data-act="service" aria-label="联系客服">联系客服</button>
+  </view>
+</view>

@@ -1,0 +1,70 @@
+{
+  "platform": "android",
+  "states": [
+    {
+      "key": "pending",
+      "label": "待审核",
+      "icon": "◷",
+      "color": "#e37318"
+    },
+    {
+      "key": "confirmed",
+      "label": "已报名",
+      "icon": "✔",
+      "color": "#2ba471"
+    },
+    {
+      "key": "cancelled",
+      "label": "已取消",
+      "icon": "✖",
+      "color": "#d54941"
+    },
+    {
+      "key": "full",
+      "label": "已满员",
+      "icon": "⊘",
+      "color": "#6b6b6b"
+    }
+  ],
+  "pairs": [
+    {
+      "pair": "pending|confirmed",
+      "textDistinct": true,
+      "iconDistinct": true,
+      "colorDistinct": true
+    },
+    {
+      "pair": "pending|cancelled",
+      "textDistinct": true,
+      "iconDistinct": true,
+      "colorDistinct": true
+    },
+    {
+      "pair": "pending|full",
+      "textDistinct": true,
+      "iconDistinct": true,
+      "colorDistinct": true
+    },
+    {
+      "pair": "confirmed|cancelled",
+      "textDistinct": true,
+      "iconDistinct": true,
+      "colorDistinct": true
+    },
+    {
+      "pair": "confirmed|full",
+      "textDistinct": true,
+      "iconDistinct": true,
+      "colorDistinct": true
+    },
+    {
+      "pair": "cancelled|full",
+      "textDistinct": true,
+      "iconDistinct": true,
+      "colorDistinct": true
+    }
+  ],
+  "pass": true,
+  "conclusion": "PASS",
+  "gray_screenshot": "screenshots/registration.android.max.gray.png"
+}

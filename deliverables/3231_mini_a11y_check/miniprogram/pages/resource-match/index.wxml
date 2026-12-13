@@ -1,0 +1,26 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="match-title">资源对接</view>
+  <view class="card">
+    <view class="card-title" id="match-demand-title">我的需求</view>
+    <view class="t-text-secondary text-check" id="match-demand" style="margin-top: 8rpx;">
+      <view class="txt-inner-block" id="match-demand-inner">寻找华东地区具备表面处理产线的加工配套企业</view>
+    </view>
+  </view>
+  <block wx:for="{{matches}}" wx:key="id" wx:for-item="m" wx:for-index="i">
+    <view class="card" id="match-item-{{i}}">
+      <view class="match-top">
+        <view class="card-title ellipsis text-check" id="match-name-{{i}}" style="flex: 1;">
+          <view class="txt-inner" id="match-name-{{i}}-inner">{{m.name}}</view>
+        </view>
+        <text class="t-text match-score" id="match-score-{{i}}" aria-label="匹配度 {{m.score}}%">匹配度 {{m.score}}%</text>
+      </view>
+      <view class="t-text-secondary text-check" id="match-tagline-{{i}}" style="margin-top: 6rpx;">
+        <view class="txt-inner-block" id="match-tagline-{{i}}-inner">{{m.tagline}}</view>
+      </view>
+      <view class="match-bar" id="match-bar-{{i}}" aria-label="匹配度进度条 {{m.score}}%">
+        <view class="match-bar-fill" style="width: {{m.score}}%;"></view>
+      </view>
+      <button class="t-button t-button-primary t-button-small tap-check" id="match-btn-invite-{{i}}" bindtap="onTap" data-act="invite" data-i="{{i}}" aria-label="邀请 {{m.name}} 对接">邀请对接</button>
+    </view>
+  </block>
+</view>

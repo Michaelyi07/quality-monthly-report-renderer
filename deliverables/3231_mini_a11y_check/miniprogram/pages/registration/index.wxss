@@ -1,0 +1,8 @@
+.stepper { display: flex; align-items: center; }
+.count-value { margin: 0 20rpx; min-width: 40rpx; text-align: center; }
+.agree-row { display: flex; align-items: flex-start; }
+.agree-text { flex: 1; margin-left: 12rpx; }
+.reg-submit { width: 240rpx; height: 80rpx; padding: 0; margin: 24rpx auto 0; display: flex; }
+.states-wrap { margin-top: 14rpx; }
+.states-flex { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.reg-chip { padding: 10rpx 20rpx; }

@@ -1,0 +1,18 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="profile-title">我的</view>
+  <view class="card profile-user" id="profile-user">
+    <image class="profile-avatar" id="profile-avatar" src="/assets/avatar.png" aria-hidden="true"></image>
+    <view>
+      <view class="card-title" id="profile-name">张示例</view>
+      <view class="t-text-note" id="profile-company">示例制造有限公司 · 理事会员</view>
+    </view>
+  </view>
+  <view class="card profile-list card-check" id="profile-list" style="padding: 0;">
+    <view class="card-inner" id="profile-list-inner">
+      <button class="cell profile-item tap-check" wx:for="{{items}}" wx:key="idx" id="profile-item-{{index}}" bindtap="onTap" data-act="item" data-i="{{index}}">
+        <text class="cell-label" id="profile-label-{{index}}">{{item}}</text>
+        <text class="profile-chevron" aria-hidden="true">›</text>
+      </button>
+    </view>
+  </view>
+</view>

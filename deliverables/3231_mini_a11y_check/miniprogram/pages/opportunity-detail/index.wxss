@@ -1,0 +1,3 @@
+.bottom-bar { padding-bottom: calc(16rpx + env(safe-area-inset-bottom)); }
+.share-icon { font-size: calc(44rpx * var(--fs)); color: var(--td-text-secondary); }
+.opp-intent { flex: 1; height: 80rpx; padding: 0; }

@@ -1,0 +1,78 @@
+/* app.wxss — TDesign 小程序视觉 token + 大字号适配基建
+   --fs = fontSizeSetting / 平台标准字号（页根节点由页面 JS 注入 style="--fs: {{fs}}"）
+   文本尺寸一律 calc(Nrpx * var(--fs))：文本随微信字体设置放大；
+   容器/高度只用 Nrpx：随屏宽缩放、不随字号缩放 —— 真实大字号压力场景 */
+page {
+  --td-brand-color: #0052d9;
+  --td-brand-color-light: #266fe8;
+  --td-success-color: #2ba471;
+  --td-warning-color: #e37318;
+  --td-error-color: #d54941;
+  --td-gray-color-1: #f3f3f3;
+  --td-gray-color-4: #c5c5c5;
+  --td-text-primary: rgba(0, 0, 0, 0.9);
+  --td-text-secondary: rgba(0, 0, 0, 0.6);
+  --td-text-placeholder: rgba(0, 0, 0, 0.4);
+  --td-border: #e7e7e7;
+  --fs: 1;
+  background: var(--td-gray-color-1);
+  color: var(--td-text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Segoe UI", Roboto, "MiSans", sans-serif;
+}
+.card {
+  background: #fff;
+  border-radius: 12rpx;
+  margin: 20rpx 24rpx;
+  padding: 24rpx;
+}
+.card-title { font-size: calc(32rpx * var(--fs)); font-weight: 600; color: var(--td-text-primary); }
+.t-text { font-size: calc(28rpx * var(--fs)); line-height: 1.5; color: var(--td-text-primary); }
+.t-text-secondary { font-size: calc(26rpx * var(--fs)); color: var(--td-text-secondary); line-height: 1.5; }
+.t-text-note { font-size: calc(24rpx * var(--fs)); color: var(--td-text-placeholder); }
+.t-section { font-size: calc(30rpx * var(--fs)); font-weight: 600; margin: 28rpx 24rpx 8rpx; color: var(--td-text-primary); }
+.ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.clamp2 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.clamp3 { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.txt-inner { display: inline-block; }
+.txt-inner-block { display: block; }
+.card-inner { display: block; }
+.t-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 10rpx; font-size: calc(30rpx * var(--fs));
+  padding: 14rpx 28rpx; background: #f0f0f0; color: var(--td-text-primary);
+  border: none; line-height: 1.2;
+}
+.t-button::after { border: none; }
+.t-button-primary { background: var(--td-brand-color); color: #fff; }
+.t-button-danger { background: var(--td-error-color); color: #fff; }
+.t-button-block { width: 300rpx; height: 80rpx; padding: 0; }
+.t-button-small { height: 56rpx; padding: 0 20rpx; font-size: calc(26rpx * var(--fs)); }
+.t-icon { display: inline-flex; align-items: center; }
+.t-icon-btn { background: none; border: none; padding: 12rpx; display: inline-flex; align-items: center; line-height: 1; }
+.t-icon-btn::after { border: none; }
+.t-icon-img { width: 44rpx; height: 44rpx; }
+.chip {
+  display: inline-flex; align-items: center;
+  border-radius: 999rpx; padding: 6rpx 16rpx;
+  font-size: calc(24rpx * var(--fs)); color: #fff; line-height: 1.4;
+}
+.chip-icon { margin-right: 6rpx; font-size: calc(24rpx * var(--fs)); line-height: 1.4; }
+.cell {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 26rpx 24rpx; background: #fff; border-bottom: 1rpx solid var(--td-border);
+}
+.cell-label { font-size: calc(30rpx * var(--fs)); color: var(--td-text-primary); }
+.input-row {
+  display: flex; align-items: center; background: #fff;
+  border-bottom: 1rpx solid var(--td-border); padding: 20rpx 24rpx;
+}
+.input-row-label { font-size: calc(30rpx * var(--fs)); width: 160rpx; flex: none; color: var(--td-text-primary); }
+.input-row input { flex: 1; font-size: calc(30rpx * var(--fs)); }
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+  border-top: 1rpx solid var(--td-border);
+  display: flex; align-items: center; padding: 16rpx 24rpx;
+  padding-bottom: calc(16rpx + env(safe-area-inset-bottom));
+}
+.fixture-note { margin: 8rpx 24rpx; }
+.gray-mode { filter: grayscale(1); }

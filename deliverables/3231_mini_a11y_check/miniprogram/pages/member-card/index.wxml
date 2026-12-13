@@ -1,0 +1,28 @@
+<view class="page" style="--fs: {{fs}}">
+  <view class="t-section" id="membercard-title">我的会员卡</view>
+  <view class="card member-main" id="membercard-main">
+    <view class="t-text member-company" id="membercard-company">示例制造有限公司</view>
+    <view class="t-text member-level" id="membercard-level">级别：理事会员 · 编号 MS-2026-0108</view>
+    <image class="member-qr" id="membercard-qr" src="/assets/qr.png" aria-hidden="true"></image>
+  </view>
+  <view class="card">
+    <view class="member-stats">
+      <view class="stat-col">
+        <view class="t-text" id="membercard-points">1280 积分</view>
+        <view class="t-text-note" id="membercard-points-label">可用积分</view>
+      </view>
+      <view class="stat-col">
+        <view class="t-text" id="membercard-coupons">3 张</view>
+        <view class="t-text-note" id="membercard-coupons-label">可用券</view>
+      </view>
+    </view>
+  </view>
+  <view class="card member-actions card-check" id="membercard-actions">
+    <view class="card-inner" id="membercard-actions-inner">
+      <view class="member-actions-flex">
+        <button class="t-button t-button-primary member-show tap-check" id="membercard-btn-show" bindtap="onTap" data-act="show" aria-label="出示会员二维码">出示二维码</button>
+        <button class="t-button tap-check" id="membercard-btn-refresh" bindtap="onTap" data-act="refresh" aria-label="刷新二维码">刷新</button>
+      </view>
+    </view>
+  </view>
+</view>

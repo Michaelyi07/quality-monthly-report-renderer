@@ -1,0 +1,8 @@
+.banner-img { width: 702rpx; height: 240rpx; border-radius: 12rpx; margin: 20rpx 24rpx; display: block; }
+.grid4 { padding: 24rpx 0; }
+.grid4-flex { display: flex; }
+.entry { flex: 1; display: flex; flex-direction: column; align-items: center; background: none; border: none; padding: 8rpx 0; line-height: 1.4; }
+.entry::after { border: none; }
+.entry-icon { font-size: calc(52rpx * var(--fs)); }
+.entry-text { font-size: calc(26rpx * var(--fs)); color: var(--td-text-primary); margin-top: 10rpx; }
+.event-top { display: flex; justify-content: space-between; align-items: flex-start; }
