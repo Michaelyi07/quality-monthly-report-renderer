@@ -23,6 +23,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function main() {
   const mp = await getSession();
+  let anyFail = false;
   for (const pname of Object.keys(PLATFORMS)) {
     const cfg = PLATFORMS[pname];
     const page = await mp.reLaunch('/pages/registration/index?__fs=' + cfg.fontSizeSetting + '&__platform=' + cfg.devicePlatform);
@@ -58,8 +59,9 @@ async function main() {
     };
     fs.writeFileSync(path.join(ROOT, 'results', 'color', pname + '.json'), JSON.stringify(out, null, 2));
     console.log(pname + ' color check: ' + out.conclusion);
+    if (out.conclusion !== 'PASS') anyFail = true;
   }
   await closeSession(mp);
-  process.exit(0);
+  process.exit(anyFail ? 1 : 0);
 }
 main().catch((e) => { console.error('FATAL', e); process.exit(1); });

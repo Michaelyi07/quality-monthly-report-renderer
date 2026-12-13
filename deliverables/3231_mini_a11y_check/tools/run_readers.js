@@ -115,6 +115,7 @@ async function main() {
       await sleep(10000);
     }
   }
+  let pagesFail = false;
   for (const pname of Object.keys(PLATFORMS)) {
     const cfg = PLATFORMS[pname];
     const out = {
@@ -136,8 +137,9 @@ async function main() {
     }
     fs.writeFileSync(path.join(ROOT, 'results', 'readers', pname + '.json'), JSON.stringify(out, null, 2));
     console.log(pname + ' readers done, pages=' + out.pages.length);
+    if (out.pages.some((pg) => pg.error)) pagesFail = true;
   }
   await closeSession(mp);
-  process.exit(0);
+  process.exit(pagesFail ? 1 : 0);
 }
 main().catch((e) => { console.error('FATAL', e); process.exit(1); });

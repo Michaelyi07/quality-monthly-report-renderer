@@ -17,7 +17,7 @@
 | 项 | 版本/值 |
 |---|---|
 | 宿主 | Windows 10 Pro 22H2 (build 19045) |
-| 微信开发者工具（Stable） | 2.02.2609250（E:\WechatDevTools，CLI/HTTP 服务端口开启） |
+| 微信开发者工具（Stable） | 2.02.2612010（官方版本 API 确认的最新 stable，E:\WechatDevTools，CLI/HTTP 服务端口开启） |
 | 小程序基础库 | 3.18.1 |
 | 自动化驱动 | miniprogram-automator 0.13.0（Node v22.23.4），`cli auto --auto-port 9420` |
 | AppID | wxfb0f532d608bee54（交付方自有的测试小程序） |

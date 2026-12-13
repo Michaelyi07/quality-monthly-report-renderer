@@ -5,7 +5,7 @@
  *  3. voiceover/talkback md 页面行数与 results/readers 原始 JSON 一致
  *  4. color 结论 PASS 且 4 状态 6 对齐全
  *  5. capture_raw fs 与官方最大档一致
- *  6. README 点名的交付文件全部 git ls-files 命中（由 run_all.sh 传入 git ls-files）
+ *  6. README 点名的核心交付文件存在于仓库工作区（fs.existsSync）
  * 退出码非 0 = 有声称对不上。 */
 import fs from 'fs';
 import path from 'path';

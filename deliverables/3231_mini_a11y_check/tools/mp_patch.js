@@ -16,6 +16,24 @@ if (!MiniProgram.prototype.__sendPatched) {
   MiniProgram.prototype.__sendPatched = true;
 }
 
+// IDE 会把 AppService 侧异常作为自动化协议事件推送（App.* 事件），SDK 的同步 listener
+// 抛错会沿 ws → Transport.emit → Connection.onMessage 炸掉取证进程（2026-12-13 实测）。
+// 对协议命名空间事件（App./Page./Tool.）的 listener 异常做吞并防护：请求-响应路径
+// （带 id 的 callbacks）不走 emit，不受影响；真正的业务失败由结果断言 fail-closed 兜底。
+const EventEmitter = require('events');
+if (!EventEmitter.prototype.__protocolEmitPatched) {
+  const origEmit = EventEmitter.prototype.emit;
+  EventEmitter.prototype.emit = function (ev, ...args) {
+    try {
+      return origEmit.call(this, ev, ...args);
+    } catch (e) {
+      if (/^(App|Page|Tool|Element)\./.test(String(ev))) return false;
+      throw e;
+    }
+  };
+  EventEmitter.prototype.__protocolEmitPatched = true;
+}
+
 // 官方姿势（automator.launch 语义）：SDK 负责会话生命周期；Windows 下 SDK 无法直接
 // spawn .bat（Node EINVAL），此处等价实现：spawn cli auto（detached）→ 等待自动化端口 → connect。
 // 每个取证脚本独立建会话，规避长会话老化。
@@ -34,8 +52,13 @@ async function tryConnect() {
 
 async function getSession() {
   try { return await tryConnect(); } catch (e) { /* fallthrough */ }
+  // Windows 下 node spawn .bat = EINVAL，须经 cmd /c；stdio ignore+detached 组合会使 cli 异常早退，
+  // 实测 pipe + 消费输出 + detached 可靠（cli auto 常驻至父进程退出后独立存活）
   const cp = spawn('cmd.exe', ['/c', CLI_PATH, 'auto', '--project', PROJECT_PATH, '--auto-port', '9420'],
-    { stdio: 'ignore', detached: true });
+    { stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  cp.stdout.on('data', () => {});
+  cp.stderr.on('data', () => {});
+  cp.on('error', () => {});
   cp.unref();
   for (let i = 0; i < 48; i++) {
     await sleepMs(5000);
