@@ -2,7 +2,7 @@
 
 对会员小程序做**系统大字号（iOS 与 Android 各开启微信最大字号）显示检查**：文字截断、按钮可点性、卡片溢出；**读屏（VoiceOver、TalkBack）主要按钮与图片说明**；**颜色是否唯一信息区分方式（报名状态）**。产出 24 张大字号截图、双端读屏检查记录、色彩独立性结论与 87 条问题清单。
 
-- 问题清单（87 条，P0×2 / P1×79 / P2×6，9 字段逐条）：[`issues.md`](issues.md)
+- 问题清单（87 条，P0×2 / P1×77 / P2×8，9 字段逐条）：[`issues.md`](issues.md)
 - VoiceOver（iOS 端）检查记录：[`voiceover_checks.md`](voiceover_checks.md)
 - TalkBack（Android 端）检查记录：[`talkback_checks.md`](talkback_checks.md)
 - 色彩独立性结论（PASS，含灰度截图对）：[`color_independence_conclusion.md`](color_independence_conclusion.md)
@@ -101,7 +101,7 @@ ALL CLAIMS VERIFIED
 2. **检查基建可移植**：`miniprogram/utils/checks.js`（SelectorQuery 截断/点击目标测量）、`miniprogram/utils/font.js`（fontSizeSetting 解析与 lastTap 状态记录）与 `tools/` 三脚本可直接复制进真实工程；仅需给待查节点加 `text-check`/`card-check`/`tap-check` 类名。
 3. **无障碍属性约定**：读屏检查依赖 WXML 的 `aria-label` / `aria-hidden` 属性（基础库对 aria-* 透传）；真实工程同口径标注即可复用 run_readers.js。
 4. **报名状态 token 正源**：`miniprogram/utils/status.js`（四态文本/图标/颜色），真实工程应保持该单一正源并维持「文本+图标+颜色」三通道。
-5. **已发现问题清单**（issues.md 87 条）即真实 S3-MINI 同构页面的整改清单：P0×2（收藏图标按钮无标签）、P1×79（标题截断 32、段落裁切 4、过小点击目标 51、横幅图片无描述 2）、P2×6（钳制段落）——按 element_id 定位。
+5. **已发现问题清单**（issues.md 87 条）即真实 S3-MINI 同构页面的整改清单：P0×2（收藏图标按钮无标签）、P1×77（单行标题截断 24、过小点击目标 51、横幅图片无描述 2）、P2×8（多行钳制段落裁切）——按 element_id 定位。
 
 ## 边界与声明
 
