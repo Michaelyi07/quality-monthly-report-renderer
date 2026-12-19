@@ -3,22 +3,22 @@
   <view class="grid4 card-check" id="home-entries">
     <view class="card-inner" id="home-entries-inner">
       <view class="grid4-flex">
-        <button class="entry tap-check" id="home-entry-events" bindtap="onTap" data-act="go-event-list">
+        <t-button class=" tap-check" id="home-entry-events" bindtap="onTap" data-act="go-event-list">
           <text class="entry-icon" aria-hidden="true">🗓</text>
           <text class="entry-text">活动报名</text>
-        </button>
-        <button class="entry tap-check" id="home-entry-match" bindtap="onTap" data-act="go-match">
+        </t-button>
+        <t-button class=" tap-check" id="home-entry-match" bindtap="onTap" data-act="go-match">
           <text class="entry-icon" aria-hidden="true">🔗</text>
           <text class="entry-text">资源对接</text>
-        </button>
-        <button class="entry tap-check" id="home-entry-card" bindtap="onTap" data-act="go-card">
+        </t-button>
+        <t-button class=" tap-check" id="home-entry-card" bindtap="onTap" data-act="go-card">
           <text class="entry-icon" aria-hidden="true">💳</text>
           <text class="entry-text">我的卡片</text>
-        </button>
-        <button class="entry tap-check" id="home-entry-help" bindtap="onTap" data-act="go-help">
+        </t-button>
+        <t-button class=" tap-check" id="home-entry-help" bindtap="onTap" data-act="go-help">
           <text class="entry-icon" aria-hidden="true">❓</text>
           <text class="entry-text">帮助中心</text>
-        </button>
+        </t-button>
       </view>
     </view>
   </view>
@@ -30,10 +30,10 @@
           <view class="card-title ellipsis text-check" id="event-title-{{i}}" style="flex: 1;">
             <view class="txt-inner" id="event-title-{{i}}-inner">{{e.title}}</view>
           </view>
-          <view class="chip" id="event-state-{{i}}" aria-label="报名状态：{{e.stateLabel}}" style="background: {{e.stateColor}};">
+          <t-tag class="chip" id="event-state-{{i}}" aria-label="报名状态：{{e.stateLabel}}" theme="{{e.stateTheme}}" variant="light">
             <text class="chip-icon" aria-hidden="true">{{e.stateIcon}}</text>
             <text>{{e.stateLabel}}</text>
-          </view>
+          </t-tag>
         </view>
         <view class="t-text-secondary ellipsis text-check" id="event-time-{{i}}">
           <view class="txt-inner" id="event-time-{{i}}-inner">时间：{{e.time}}</view>
@@ -44,7 +44,7 @@
         <view class="t-text-secondary ellipsis text-check" id="event-quota-{{i}}">
           <view class="txt-inner" id="event-quota-{{i}}-inner">{{e.quota}}</view>
         </view>
-        <button class="t-button t-button-primary t-button-small tap-check" id="event-signup-{{i}}" bindtap="onTap" data-act="signup" data-i="{{i}}" aria-label="报名 {{e.title}}">立即报名</button>
+        <t-button class="tap-check" theme="primary" size="small" id="event-signup-{{i}}" bindtap="onTap" data-act="signup" data-i="{{i}}" aria-label="报名 {{e.title}}">立即报名</t-button>
       </view>
     </view>
   </block>

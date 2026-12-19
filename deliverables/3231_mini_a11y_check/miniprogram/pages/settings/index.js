@@ -11,6 +11,10 @@ Page({
   onReady() {
     measurePage(this).then((r) => this.setData({ checkResults: r }));
   },
+  onNotifyChange(e) {
+    touch(this, 'settings-switch-notify');
+    this.setData({ notifyOn: !!(e && e.detail && e.detail.value) });
+  },
   onTap(e) {
     const act = e.currentTarget.dataset.act;
     if (act === 'notify') {

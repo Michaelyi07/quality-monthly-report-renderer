@@ -9,10 +9,7 @@
   </view>
   <view class="card profile-list card-check" id="profile-list" style="padding: 0;">
     <view class="card-inner" id="profile-list-inner">
-      <button class="cell profile-item tap-check" wx:for="{{items}}" wx:key="idx" id="profile-item-{{index}}" bindtap="onTap" data-act="item" data-i="{{index}}">
-        <text class="cell-label" id="profile-label-{{index}}">{{item}}</text>
-        <text class="profile-chevron" aria-hidden="true">›</text>
-      </button>
+      <t-cell class="profile-item tap-check" wx:for="{{items}}" wx:key="idx" id="profile-item-{{index}}" title="{{item}}" arrow hover bind:click="onTap" data-act="item" data-i="{{index}}" />
     </view>
   </view>
 </view>

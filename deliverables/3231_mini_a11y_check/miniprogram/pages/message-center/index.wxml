@@ -1,17 +1,15 @@
 <view class="page" style="--fs: {{fs}}">
   <view class="t-section" id="msg-title">消息中心</view>
   <block wx:for="{{messages}}" wx:key="id" wx:for-item="m" wx:for-index="i">
-    <view class="cell msg-row" id="msg-row-{{i}}">
-      <image class="msg-icon" id="msg-icon-{{i}}" src="/assets/msgicon.png" aria-hidden="true"></image>
-      <view class="msg-body">
-        <view class="cell-label ellipsis text-check" id="msg-title-text-{{i}}">
-          <view class="txt-inner" id="msg-title-text-{{i}}-inner">{{m.title}}</view>
-        </view>
-        <view class="t-text-note text-check" id="msg-time-{{i}}" style="margin-top: 4rpx;">
-          <view class="txt-inner-block" id="msg-time-{{i}}-inner">{{m.time}}</view>
-        </view>
+    <t-cell class="msg-row" id="msg-row-{{i}}" hover>
+      <image slot="left-icon" class="msg-icon" id="msg-icon-{{i}}" src="/assets/msgicon.png" aria-hidden="true"></image>
+      <view slot="title" class="cell-label ellipsis text-check" id="msg-title-text-{{i}}">
+        <view class="txt-inner" id="msg-title-text-{{i}}-inner">{{m.title}}</view>
       </view>
-      <view wx:if="{{m.unread}}" class="msg-dot" id="msg-dot-{{i}}"></view>
-    </view>
+      <view slot="description" class="t-text-note text-check" id="msg-time-{{i}}" style="margin-top: 4rpx;">
+        <view class="txt-inner-block" id="msg-time-{{i}}-inner">{{m.time}}</view>
+      </view>
+      <view wx:if="{{m.unread}}" slot="right-icon" class="msg-dot" id="msg-dot-{{i}}"></view>
+    </t-cell>
   </block>
 </view>

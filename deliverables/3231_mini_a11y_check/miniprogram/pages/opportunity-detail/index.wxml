@@ -24,9 +24,9 @@
     </view>
   </view>
   <view class="bottom-bar" id="opp-bar">
-    <button class="t-icon-btn tap-check" id="opp-btn-share" bindtap="onTap" data-act="share" aria-label="转发商机">
+    <t-button class=" tap-check" id="opp-btn-share" bindtap="onTap" data-act="share" aria-label="转发商机">
       <text class="share-icon" aria-hidden="true">⇗</text>
-    </button>
-    <button class="t-button t-button-primary opp-intent tap-check" id="opp-btn-intent" bindtap="onTap" data-act="intent" aria-label="表达合作意向">表达合作意向</button>
+    </t-button>
+    <t-button class=" tap-check" theme="primary" id="opp-btn-intent" bindtap="onTap" data-act="intent" aria-label="表达合作意向">表达合作意向</t-button>
   </view>
 </view>

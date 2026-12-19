@@ -17,7 +17,8 @@ Page({
       id, title, time, place, quota,
       stateLabel: STATUS[state].label,
       stateIcon: STATUS[state].icon,
-      stateColor: STATUS[state].color
+      stateColor: STATUS[state].color,
+      stateTheme: STATUS[state].tagTheme
     });
     this.setData({
       events: [

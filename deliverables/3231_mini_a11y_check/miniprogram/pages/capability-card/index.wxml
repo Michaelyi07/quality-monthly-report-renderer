@@ -14,6 +14,6 @@
     </view>
   </view>
   <view class="card">
-    <button class="t-button t-button-primary cap-contact tap-check" id="capability-btn-contact" bindtap="onTap" data-act="contact" aria-label="联系这家企业">联系对方</button>
+    <t-button class=" tap-check" theme="primary" id="capability-btn-contact" bindtap="onTap" data-act="contact" aria-label="联系这家企业">联系对方</t-button>
   </view>
 </view>

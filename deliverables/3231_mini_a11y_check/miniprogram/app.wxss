@@ -36,32 +36,12 @@ page {
 .txt-inner { display: inline-block; }
 .txt-inner-block { display: block; }
 .card-inner { display: block; }
-.t-button {
-  display: inline-flex; align-items: center; justify-content: center;
-  border-radius: 10rpx; font-size: calc(30rpx * var(--fs));
-  padding: 14rpx 28rpx; background: #f0f0f0; color: var(--td-text-primary);
-  border: none; line-height: 1.2;
-}
-.t-button::after { border: none; }
-.t-button-primary { background: var(--td-brand-color); color: #fff; }
-.t-button-danger { background: var(--td-error-color); color: #fff; }
-.t-button-block { width: 300rpx; height: 80rpx; padding: 0; }
-.t-button-small { height: 56rpx; padding: 0 20rpx; font-size: calc(26rpx * var(--fs)); }
 .t-icon { display: inline-flex; align-items: center; }
 .t-icon-btn { background: none; border: none; padding: 12rpx; display: inline-flex; align-items: center; line-height: 1; }
 .t-icon-btn::after { border: none; }
 .t-icon-img { width: 44rpx; height: 44rpx; }
-.chip {
-  display: inline-flex; align-items: center;
-  border-radius: 999rpx; padding: 6rpx 16rpx;
-  font-size: calc(24rpx * var(--fs)); color: #fff; line-height: 1.4;
-}
-.chip-icon { margin-right: 6rpx; font-size: calc(24rpx * var(--fs)); line-height: 1.4; }
-.cell {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 26rpx 24rpx; background: #fff; border-bottom: 1rpx solid var(--td-border);
-}
 .cell-label { font-size: calc(30rpx * var(--fs)); color: var(--td-text-primary); }
+.chip-icon { margin-right: 6rpx; font-size: calc(24rpx * var(--fs)); line-height: 1.4; }
 .input-row {
   display: flex; align-items: center; background: #fff;
   border-bottom: 1rpx solid var(--td-border); padding: 20rpx 24rpx;

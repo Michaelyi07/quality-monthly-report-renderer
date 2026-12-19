@@ -1,29 +1,23 @@
 <view class="page" style="--fs: {{fs}}">
   <view class="t-section" id="reg-title">报名信息</view>
   <view class="card">
-    <view class="input-row">
-      <label class="input-row-label" for="reg-name" id="reg-name-label">姓名</label>
-      <input id="reg-name" type="text" placeholder="请输入姓名" value="{{name}}" bindinput="onName" />
-    </view>
-    <view class="input-row">
-      <label class="input-row-label" for="reg-phone" id="reg-phone-label">手机号</label>
-      <input id="reg-phone" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhone" />
-    </view>
+    <t-input class="input-row" id="reg-name" label="姓名" placeholder="请输入姓名" value="{{name}}" bind:change="onName" />
+    <t-input class="input-row" id="reg-phone" type="number" label="手机号" placeholder="请输入手机号" value="{{phone}}" bind:change="onPhone" />
     <view class="input-row">
       <label class="input-row-label" for="reg-count" id="reg-count-label">随行人数</label>
       <view class="stepper">
-        <button class="t-button t-button-small tap-check" id="reg-count-minus" bindtap="onTap" data-act="minus" aria-label="减少随行人数">−</button>
+        <t-button class="tap-check" size="small" variant="outline" id="reg-count-minus" bindtap="onTap" data-act="minus" aria-label="减少随行人数">−</t-button>
         <text class="t-text count-value" id="reg-count-value" aria-label="随行人数 {{count}} 人">{{count}}</text>
-        <button class="t-button t-button-small tap-check" id="reg-count-plus" bindtap="onTap" data-act="plus" aria-label="增加随行人数">＋</button>
+        <t-button class="tap-check" size="small" variant="outline" id="reg-count-plus" bindtap="onTap" data-act="plus" aria-label="增加随行人数">＋</t-button>
       </view>
     </view>
   </view>
   <view class="card">
-    <view class="agree-row">
-      <checkbox checked="{{agreed}}" bindtap="onAgree" id="reg-agree" aria-label="同意活动参与须知" />
-      <text class="t-text-secondary agree-text" id="reg-agree-text" bindtap="onAgree">我已阅读并同意《活动参与须知》</text>
+    <view class="agree-row tap-check" id="reg-agree" aria-label="同意活动参与须知">
+      <t-checkbox class="agree-checkbox" checked="{{agreed}}" bind:change="onAgree" />
+      <text class="t-text-secondary agree-text" id="reg-agree-text" bindtap="onAgreeTap">我已阅读并同意《活动参与须知》</text>
     </view>
-    <button class="t-button t-button-primary reg-submit tap-check" id="reg-btn-submit" bindtap="onTap" data-act="submit" aria-label="提交报名">提交报名</button>
+    <t-button class=" tap-check" theme="primary" id="reg-btn-submit" bindtap="onTap" data-act="submit" aria-label="提交报名">提交报名</t-button>
   </view>
   <view class="card" id="reg-states-card">
     <view class="card-title" id="reg-states-title">报名状态说明（四种状态示例）</view>

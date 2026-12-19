@@ -21,9 +21,9 @@
     </view>
   </view>
   <view class="bottom-bar" id="eventdetail-bar">
-    <button class="t-icon-btn tap-check" id="eventdetail-btn-fav" bindtap="onTap" data-act="fav">
+    <t-button class=" tap-check" id="eventdetail-btn-fav" bindtap="onTap" data-act="fav">
       <text class="fav-icon {{favOn ? 'fav-on' : ''}}" aria-hidden="true">☆</text>
-    </button>
-    <button class="t-button t-button-primary eventdetail-signup tap-check" id="eventdetail-btn-signup" bindtap="onTap" data-act="signup" aria-label="立即报名本场活动">立即报名</button>
+    </t-button>
+    <t-button class=" tap-check" theme="primary" id="eventdetail-btn-signup" bindtap="onTap" data-act="signup" aria-label="立即报名本场活动">立即报名</t-button>
   </view>
 </view>

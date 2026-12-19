@@ -2,9 +2,9 @@
   <view class="tabs card-check" id="eventlist-tabs">
     <view class="card-inner" id="eventlist-tabs-inner">
       <view class="tabs-flex">
-        <button class="tab tap-check {{activeTab === 'all' ? 'tab-on' : ''}}" id="eventlist-tab-all" bindtap="onTab" data-tab="all" aria-label="筛选全部活动">全部</button>
-        <button class="tab tap-check {{activeTab === 'open' ? 'tab-on' : ''}}" id="eventlist-tab-open" bindtap="onTab" data-tab="open" aria-label="筛选报名中活动">报名中</button>
-        <button class="tab tap-check {{activeTab === 'done' ? 'tab-on' : ''}}" id="eventlist-tab-done" bindtap="onTab" data-tab="done" aria-label="筛选已结束活动">已结束</button>
+        <t-button class=" tap-check" variant="{{activeTab === 'all' ? 'base' : 'outline'}}" theme="{{activeTab === 'all' ? 'primary' : 'default'}}" id="eventlist-tab-all" bindtap="onTab" data-tab="all" aria-label="筛选全部活动">全部</t-button>
+        <t-button class=" tap-check" variant="{{activeTab === 'open' ? 'base' : 'outline'}}" theme="{{activeTab === 'open' ? 'primary' : 'default'}}" id="eventlist-tab-open" bindtap="onTab" data-tab="open" aria-label="筛选报名中活动">报名中</t-button>
+        <t-button class=" tap-check" variant="{{activeTab === 'done' ? 'base' : 'outline'}}" theme="{{activeTab === 'done' ? 'primary' : 'default'}}" id="eventlist-tab-done" bindtap="onTab" data-tab="done" aria-label="筛选已结束活动">已结束</t-button>
       </view>
     </view>
   </view>
@@ -15,10 +15,10 @@
           <view class="card-title ellipsis text-check" id="event-title-{{i}}" style="flex: 1;">
             <view class="txt-inner" id="event-title-{{i}}-inner">{{e.title}}</view>
           </view>
-          <view class="chip" id="event-state-{{i}}" aria-label="报名状态：{{e.stateLabel}}" style="background: {{e.stateColor}};">
+          <t-tag class="chip" id="event-state-{{i}}" aria-label="报名状态：{{e.stateLabel}}" theme="{{e.stateTheme}}" variant="light">
             <text class="chip-icon" aria-hidden="true">{{e.stateIcon}}</text>
             <text>{{e.stateLabel}}</text>
-          </view>
+          </t-tag>
         </view>
         <view class="t-text-secondary ellipsis text-check" id="event-time-{{i}}">
           <view class="txt-inner" id="event-time-{{i}}-inner">时间：{{e.time}}</view>
@@ -29,7 +29,7 @@
         <view class="t-text-secondary ellipsis text-check" id="event-quota-{{i}}">
           <view class="txt-inner" id="event-quota-{{i}}-inner">{{e.quota}}</view>
         </view>
-        <button class="t-button t-button-primary t-button-small tap-check" id="event-signup-{{i}}" bindtap="onTap" data-act="signup" data-i="{{i}}" aria-label="报名 {{e.title}}">立即报名</button>
+        <t-button class="tap-check" theme="primary" size="small" id="event-signup-{{i}}" bindtap="onTap" data-act="signup" data-i="{{i}}" aria-label="报名 {{e.title}}">立即报名</t-button>
       </view>
     </view>
   </block>

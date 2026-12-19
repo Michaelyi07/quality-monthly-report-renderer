@@ -20,8 +20,8 @@
   <view class="card member-actions card-check" id="membercard-actions">
     <view class="card-inner" id="membercard-actions-inner">
       <view class="member-actions-flex">
-        <button class="t-button t-button-primary member-show tap-check" id="membercard-btn-show" bindtap="onTap" data-act="show" aria-label="出示会员二维码">出示二维码</button>
-        <button class="t-button tap-check" id="membercard-btn-refresh" bindtap="onTap" data-act="refresh" aria-label="刷新二维码">刷新</button>
+        <t-button class=" tap-check" theme="primary" id="membercard-btn-show" bindtap="onTap" data-act="show" aria-label="出示会员二维码">出示二维码</t-button>
+        <t-button class="tap-check" variant="outline" id="membercard-btn-refresh" bindtap="onTap" data-act="refresh" aria-label="刷新二维码">刷新</t-button>
       </view>
     </view>
   </view>

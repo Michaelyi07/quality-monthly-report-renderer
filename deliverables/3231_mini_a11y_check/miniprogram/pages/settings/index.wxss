@@ -1,5 +1,1 @@
-.switch { width: 92rpx; height: 52rpx; border-radius: 999rpx; background: var(--td-gray-color-4); position: relative; transition: background .2s; }
-.switch-on { background: var(--td-success-color); }
-.switch-knob { position: absolute; top: 6rpx; left: 6rpx; width: 40rpx; height: 40rpx; background: #fff; border-radius: 50%; transition: left .2s; }
-.switch-on .switch-knob { left: 46rpx; }
 .settings-logout { width: 240rpx; height: 80rpx; padding: 0; margin: 0 auto; display: flex; }

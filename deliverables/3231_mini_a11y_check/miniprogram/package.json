@@ -1,0 +1,9 @@
+{
+  "name": "member-space-mini-a11y",
+  "version": "1.0.0",
+  "description": "TDesign-based fixture (rework round 1)",
+  "dependencies": {
+    "tdesign-miniprogram": "^1.18.1",
+    "tslib": "^2.9.1"
+  }
+}

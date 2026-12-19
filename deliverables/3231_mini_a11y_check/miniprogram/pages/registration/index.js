@@ -25,7 +25,8 @@ Page({
   },
   onName(e) { this.setData({ name: e.detail.value }); },
   onPhone(e) { this.setData({ phone: e.detail.value }); },
-  onAgree() { touch(this, 'reg-agree'); this.setData({ agreed: !this.data.agreed }); },
+  onAgree(e) { touch(this, 'reg-agree'); this.setData({ agreed: !!(e && e.detail && e.detail.checked) }); },
+  onAgreeTap() { touch(this, 'reg-agree'); this.setData({ agreed: !this.data.agreed }); },
   onTap(e) {
     const act = e.currentTarget.dataset.act;
     if (act === 'plus') {
