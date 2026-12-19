@@ -6,3 +6,15 @@
 .entry-icon { font-size: calc(52rpx * var(--fs)); }
 .entry-text { font-size: calc(26rpx * var(--fs)); color: var(--td-text-primary); margin-top: 10rpx; }
 .event-top { display: flex; justify-content: space-between; align-items: flex-start; }
+
+/* 采集脚手架浮层（返工轮 1，真机检查采集用） */
+.debug-nav-mask { position: fixed; left: 0; top: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.55); z-index: 9999; }
+.debug-nav { position: absolute; left: 5%; top: 160rpx; width: 90%;
+  background: #fff; border-radius: 16rpx; padding: 24rpx; box-sizing: border-box; }
+.debug-nav-title { font-size: calc(30rpx * var(--fs)); font-weight: 600;
+  margin-bottom: 16rpx; color: #333; }
+.debug-nav-item { display: block; width: 100%; margin: 10rpx 0; padding: 18rpx 24rpx;
+  font-size: calc(30rpx * var(--fs)); background: #f2f5ff; color: var(--td-brand-color, #0052d9);
+  border-radius: 10rpx; text-align: left; line-height: 1.4; }
+.debug-nav-close { background: #eee; color: #666; }

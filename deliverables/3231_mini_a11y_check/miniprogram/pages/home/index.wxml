@@ -1,5 +1,5 @@
 <view class="page" style="--fs: {{fs}}">
-  <image class="banner-img" id="home-banner" src="/assets/banner.png" mode="aspectFill"></image>
+  <image class="banner-img" id="home-banner" src="/assets/banner.png" mode="aspectFill" bindtap="onBannerTap"></image>
   <view class="grid4 card-check" id="home-entries">
     <view class="card-inner" id="home-entries-inner">
       <view class="grid4-flex">
@@ -49,3 +49,13 @@
     </view>
   </block>
 </view>
+  <!-- 采集脚手架（返工轮 1）：连点 banner 5 次弹出页面跳转浮层，仅供真机检查采集使用 -->
+  <view class="debug-nav-mask" wx:if="{{debugNavOpen}}" bindtap="onDebugNavClose">
+    <view class="debug-nav" catchtap="noop">
+      <view class="debug-nav-title">检查采集导航（脚手架）</view>
+      <button class="debug-nav-item" wx:for="{{debugPages}}" wx:key="idx"
+              id="debugnav-{{item}}"
+              bindtap="onDebugNav" data-page="{{item}}">{{item}}</button>
+      <button class="debug-nav-item debug-nav-close" bindtap="onDebugNavClose">关闭浮层</button>
+    </view>
+  </view>

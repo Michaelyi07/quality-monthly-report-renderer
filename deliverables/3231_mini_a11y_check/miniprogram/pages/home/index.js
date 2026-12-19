@@ -9,7 +9,11 @@ Page({
     fs: 1,
     platform: '',
     checkResults: null,
-    events: []
+    events: [],
+    debugNavOpen: false,
+    debugPages: ['home','event-list','event-detail','registration','member-card',
+      'capability-card','resource-match','opportunity-detail','message-center',
+      'profile','settings','help']
   },
   onLoad(q) {
     this.setData(require('../../utils/font.js').resolve(q));
@@ -27,9 +31,29 @@ Page({
       ]
     });
   },
+  onShow() {
+    if (getApp().globalData.debugNavOpen) this.setData({ debugNavOpen: true });
+  },
   onReady() {
     measurePage(this).then((r) => this.setData({ checkResults: r }));
   },
+  onBannerTap() {
+    // 采集脚手架：连点 5 次 banner 弹出检查采集导航浮层
+    const n = (this.data._bannerTaps || 0) + 1;
+    this.setData({ _bannerTaps: n });
+    if (n >= 5) this.setData({ debugNavOpen: true, _bannerTaps: 0 });
+  },
+  onDebugNav(e) {
+    const page = e.currentTarget.dataset.page;
+    getApp().globalData.debugNavOpen = true;  // 跨页保持浮层
+    touch(this, 'debugnav-' + page);
+    wx.reLaunch({ url: '/pages/' + page + '/index' });
+  },
+  onDebugNavClose() {
+    getApp().globalData.debugNavOpen = false;
+    this.setData({ debugNavOpen: false });
+  },
+  noop() {},
   onTap(e) {
     const act = e.currentTarget.dataset.act;
     const i = e.currentTarget.dataset.i;

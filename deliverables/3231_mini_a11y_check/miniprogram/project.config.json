@@ -20,5 +20,15 @@
     "ignoreUploadUnusedFiles": true
   },
   "libVersion": "3.18.1",
-  "condition": {}
+  "condition": {},
+  "packOptions": {
+    "include": [],
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "/minitest"
+      }
+    ]
+  },
+  "testRoot": "minitest/"
 }

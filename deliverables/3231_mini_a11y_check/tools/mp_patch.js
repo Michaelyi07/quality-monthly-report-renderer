@@ -8,9 +8,11 @@ const MiniProgram = require('miniprogram-automator/out/MiniProgram.js').default;
 if (!MiniProgram.prototype.__sendPatched) {
   const origSend = MiniProgram.prototype.send;
   MiniProgram.prototype.send = async function (method, params = {}) {
+    // 返工轮 1：remote（真机调试扫码等待）为长等待操作，放宽到 10 分钟
+    const ms = /remote/i.test(method) ? 600000 : 45000;
     return await Promise.race([
       origSend.call(this, method, params),
-      new Promise((_, rej) => setTimeout(() => rej(new Error('automator send timeout (45s): ' + method)), 45000))
+      new Promise((_, rej) => setTimeout(() => rej(new Error('automator send timeout (' + ms + 'ms): ' + method)), ms))
     ]);
   };
   MiniProgram.prototype.__sendPatched = true;

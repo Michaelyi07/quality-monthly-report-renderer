@@ -9,7 +9,8 @@ App({
     fontSizeSetting: null,   // px，来自 wx.getAppBaseInfo()
     fontScale: 1,            // fontSizeSetting / 平台标准字号
     platform: 'devtools',    // 来自 wx.getDeviceInfo().platform（验证时 mock 为 ios/android）
-    standardFont: 16         // 平台标准字号基准（iOS 17 / Android 16，由 deviceInfo 决定）
+    standardFont: 16,        // 平台标准字号基准（iOS 17 / Android 16，由 deviceInfo 决定）
+    debugNavOpen: false      // 采集脚手架浮层状态（跨页保持）
   },
   onLaunch() {
     this.refreshFontInfo();
